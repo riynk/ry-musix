@@ -37,6 +37,7 @@ jobs:
           import re
           import shutil
           import subprocess
+          import sys
           from pathlib import Path
 
           BRANCHES = ["main", "weblate-blazify-app", "release/9.17.0", "player-configs"]
@@ -46,10 +47,16 @@ jobs:
           RAW_MANIFEST = "https://raw.githubusercontent.com/riynk/ry-musix/main/update-manifest.json"
 
           def git(*args):
-              return subprocess.run(
-                  ["git", *args], check=True, stdout=subprocess.PIPE,
-                  stderr=subprocess.PIPE
-              ).stdout.decode("utf-8", "replace")
+              proc = subprocess.run(
+                  ["git", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE
+              )
+              if proc.returncode:
+                  sys.stderr.write(proc.stderr.decode("utf-8", "replace"))
+                  sys.stderr.flush()
+                  raise subprocess.CalledProcessError(
+                      proc.returncode, ["git", *args], output=proc.stdout, stderr=proc.stderr
+                  )
+              return proc.stdout.decode("utf-8", "replace")
 
           def brand_token(match):
               value = match.group(0)
