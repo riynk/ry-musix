@@ -1,6 +1,12 @@
-# player-configs
+# Rymusix player configurations
 
-Data branch, not code. The app downloads these two files at runtime:
+This is a data-only branch of the single riynk/ry-musix repository. It is not a separate application or Gradle module.
 
-- `player_configs.json`: how to read each YouTube player script (signature and n functions, signature timestamp). A new player gets its entry here and phones pick it up without an app update.
-- `player-registry.json`: when each player was first seen, shown in the song details sheet.
+- player_configs.json: player signature and function configuration consumed by the Android source.
+- player-registry.json: metadata about known player versions.
+
+The Android app reads the owned feed from this branch:
+https://raw.githubusercontent.com/riynk/ry-musix/player-configs/player_configs.json
+
+A CDN mirror serves the same branch:
+https://cdn.jsdelivr.net/gh/riynk/ry-musix@player-configs/player_configs.json
