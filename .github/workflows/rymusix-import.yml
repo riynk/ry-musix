@@ -80,4 +80,4 @@ jobs:
           else
             git commit -m "Import Blazify Android $SOURCE_BRANCH as Rymusix"
           fi
-          git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
+          git push --force origin "HEAD:refs/heads/$SOURCE_BRANCH"
