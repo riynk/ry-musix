@@ -485,7 +485,7 @@ fun AccountSettings(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
         ) {
             Image(
-                painter = painterResource(R.drawable.developer_photo),
+                painter = painterResource(R.drawable.person),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -542,7 +542,7 @@ fun AccountSettings(
     if (showDeveloperDialog) {
         DefaultDialog(onDismiss = { showDeveloperDialog = false }) {
             Image(
-                painter = painterResource(R.drawable.developer_photo),
+                painter = painterResource(R.drawable.person),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
