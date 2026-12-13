@@ -1,8 +1,6 @@
 name: Export repository image assets
 on:
   push:
-    paths:
-      - ".github/workflows/export-repo-images.yml"
   workflow_dispatch:
 permissions:
   contents: read
