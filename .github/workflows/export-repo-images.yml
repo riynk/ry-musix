@@ -15,18 +15,30 @@ jobs:
         shell: bash
         run: |
           mkdir -p image-export
-          git ls-files -z | python3 -c 'import sys, pathlib, shutil, csv, hashlib; from pathlib import Path; root=Path("."); out=Path("image-export"); exts={".png",".jpg",".jpeg",".webp",".svg",".gif",".avif",".bmp",".ico",".tif",".tiff"}; paths=[Path(p.decode()) for p in sys.stdin.buffer.read().split(b"\\0") if p]; rows=[]; 
-          for p in paths:
-              if p.suffix.lower() in exts and p.is_file():
-                  dest=out/"images"/p
-                  dest.parent.mkdir(parents=True,exist_ok=True)
-                  shutil.copy2(p,dest)
-                  data=p.read_bytes()
-                  rows.append((p.as_posix(),len(data),hashlib.sha256(data).hexdigest()))
-          with (out/"manifest.csv").open("w",newline="",encoding="utf-8") as f:
-              w=csv.writer(f); w.writerow(["repository_path","bytes","sha256"]); w.writerows(rows)
-          (out/"README.txt").write_text("All tracked raster/vector image assets from riynk/ry-musix main. Paths are preserved under images/. manifest.csv lists every exported file. This is a complete image-asset inventory, not a visual-only match filter.\n",encoding="utf-8")
-          print(f"Exported {len(rows)} image assets")'
+          git ls-files | grep -Ei '\\.(png|jpe?g|webp|svg|gif|avif|bmp|ico|tiff?)$' > /tmp/image_paths.txt || true
+          python3 - <<'PY'
+          import csv, hashlib, shutil
+          from pathlib import Path
+          out = Path("image-export")
+          rows = []
+          for line in Path("/tmp/image_paths.txt").read_text().splitlines():
+              src = Path(line)
+              if not src.is_file():
+                  continue
+              dst = out / "images" / src
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+              data = src.read_bytes()
+              rows.append((src.as_posix(), len(data), hashlib.sha256(data).hexdigest()))
+          with (out / "manifest.csv").open("w", newline="", encoding="utf-8") as f:
+              w = csv.writer(f)
+              w.writerow(["repository_path", "bytes", "sha256"])
+              w.writerows(rows)
+          (out / "README.txt").write_text(
+              "All tracked image assets from riynk/ry-musix main. Original repository paths are preserved under images/. manifest.csv lists every exported file.\n",
+              encoding="utf-8")
+          print(f"Exported {len(rows)} image assets")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: rymusix-repository-images
