@@ -1,4 +1,4 @@
-name: Audit legacy Blazify identities
+name: Audit Rymusix identity
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlparse
 
-          BRANCHES = ["main", "player-configs", "release/9.17.0", "weblate-blazify-app"]
+          BRANCHES = ["main", "player-configs", "release/9.17.0", "weblate-rymusix-app"]
           TERM_RE = re.compile(r"blazify|blaze", re.I)
           URL_RE = re.compile(r"""https?://[^\s<>"'\x60)]+""", re.I)
           EMAIL_RE = re.compile(r"""[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}""", re.I)
@@ -167,7 +167,7 @@ jobs:
               }
               results.append(result)
 
-          report.append("# Rymusix / Blazify identity audit")
+          report.append("# Rymusix identity audit")
           report.append("")
           report.append("Scope: current destination branch snapshots; case-insensitive search for `Blazify` and `Blaze` in every tracked UTF-8 text file, plus tracked filenames and detectable raw strings in binary files. Counts are literal text occurrences, not unique identifiers.")
           report.append("")
@@ -262,7 +262,7 @@ jobs:
           python3 "$RUNNER_TEMP/audit_identity.py"
 
           {
-            echo "## Blazify / Blaze identity audit"
+            echo "## Rymusix identity audit"
             echo
             sed -n '/## Summary by branch/,/## Exact locations/p' identity-audit.md
             echo
