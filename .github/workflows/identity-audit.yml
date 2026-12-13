@@ -2,8 +2,10 @@ name: Audit Rymusix identity
 
 on:
   push:
-    paths:
-      - ".github/workflows/identity-audit.yml"
+    branches:
+      - main
+  schedule:
+    - cron: "23 3 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -149,7 +151,7 @@ jobs:
 
               result = {
                   "branch": branch, "tracked_files": len(paths),
-                  "text_files_scanned": len(paths) - sum(1 for _ in binary_hits),
+                  "text_files_scanned": sum(1 for rel in paths if (Path(rel).is_file() and b"\0" not in Path(rel).read_bytes())),
                   "blazify_occurrences": term_counts["Blazify"],
                   "blaze_occurrences": term_counts["Blaze"],
                   "total_text_occurrences": sum(term_counts.values()),
