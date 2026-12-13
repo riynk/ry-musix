@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - ".github/workflows/rymusix-build-check.yml"
 
 permissions:
   contents: read
