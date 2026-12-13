@@ -31,3 +31,5 @@ jobs:
 
       - name: Rebuild branded composite images and sync Android branches
         run: python .github/scripts/rebuild_embedded_media.py
+
+# Re-run trigger: apply the new Rymusix sketch to embedded visuals.
