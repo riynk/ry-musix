@@ -166,6 +166,8 @@ jobs:
                   "github_refs": {u: loc for u, loc in gh_locations.items()}
               }
               results.append(result)
+              for hit in hits:
+                  print(f"LEGACY_HIT {branch}:{hit['path']}:{hit['line']} category={hit['category']} text={hit['text']}")
 
           report.append("# Rymusix identity audit")
           report.append("")
