@@ -1,0 +1,83 @@
+name: Import Blazify Android branches
+
+on:
+  push:
+    paths:
+      - ".github/workflows/rymusix-import.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-android:
+    name: Import ${{ matrix.source_branch }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        source_branch:
+          - main
+          - player-configs
+          - release/9.17.0
+          - weblate-blazify-app
+
+    steps:
+      - name: Checkout destination repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download source branch ZIP
+        env:
+          SOURCE_BRANCH: ${{ matrix.source_branch }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/blazify-source"
+          curl --fail --location --retry 3 \
+            "https://codeload.github.com/rajendra7169/blazify/zip/refs/heads/${SOURCE_BRANCH}" \
+            -o "$RUNNER_TEMP/blazify-source/source.zip"
+          unzip -q "$RUNNER_TEMP/blazify-source/source.zip" -d "$RUNNER_TEMP/blazify-source/unpacked"
+          SOURCE_DIR="$(find "$RUNNER_TEMP/blazify-source/unpacked" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$SOURCE_DIR"
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github/workflows/rymusix-import.yml' \
+            "$SOURCE_DIR/" "$GITHUB_WORKSPACE/"
+
+      - name: Apply Rymusix app branding
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          settings = Path("settings.gradle.kts")
+          if settings.exists():
+              text = settings.read_text()
+              text = text.replace('rootProject.name = "Blazify"', 'rootProject.name = "Rymusix"')
+              settings.write_text(text)
+
+          app_gradle = Path("app/build.gradle.kts")
+          if app_gradle.exists():
+              text = app_gradle.read_text()
+              text = text.replace('val baseApplicationId = "com.blazify.music"', 'val baseApplicationId = "com.rymusix.music"')
+              text = text.replace('appNameOverride ?: "Blazify"', 'appNameOverride ?: "Rymusix"')
+              text = text.replace('"Blazify Debug"', '"Rymusix Debug"')
+              app_gradle.write_text(text)
+          PY
+
+      - name: Commit and push imported branch
+        env:
+          SOURCE_BRANCH: ${{ matrix.source_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "riynk"
+          git config user.email "riynkazis@gmail.com"
+          git checkout -B "$SOURCE_BRANCH"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit for $SOURCE_BRANCH"
+          else
+            git commit -m "Import Blazify Android $SOURCE_BRANCH as Rymusix"
+          fi
+          git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
