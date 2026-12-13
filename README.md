@@ -2,7 +2,7 @@
 
 Rymusix is an Android music-player project maintained by **riynk**.
 
-This repository contains the Android source adapted from an existing open-source music-player codebase. The application identity, package namespace, internal resources, branch references, and repository URLs are being migrated to Rymusix. Original license terms and upstream notices remain in [LICENSE](LICENSE) and [NOTICE](NOTICE).
+This repository contains the Android source adapted from an existing open-source music-player codebase. The application identity, package namespace, internal resources, branch references, and repository URLs have been migrated to Rymusix. Original license terms and upstream notices remain in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Repository
 
