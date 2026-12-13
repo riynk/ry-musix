@@ -68,7 +68,10 @@ jobs:
 
           def transform_text(text, path):
               keep = "__RYMUSIX_EXTERNAL_EXTRACTOR_COORDINATE__"
+              keep_api = "__RYMUSIX_UPSTREAM_EXTRACTOR_API__"
               text = text.replace("com.github.rajendra7169:BlazifyExtractor", keep)
+              # Keep the external library's public API names intact.
+              text = text.replace("BlazifyExtractor", keep_api)
 
               url_replacements = [
                   ("https://gitlab.com/hackerraja7169/blazify/-/raw/player-configs/player_configs.json",
@@ -95,6 +98,7 @@ jobs:
                   text,
               )
               text = re.sub(r"(?i)blazify|blaze", brand_token, text)
+              text = text.replace(keep_api, "BlazifyExtractor")
               text = text.replace(keep, "com.github.rajendra7169:BlazifyExtractor")
 
               if path.endswith("Updater.kt"):
@@ -306,12 +310,9 @@ jobs:
 
               for rel in tracked:
                   path = Path(rel)
-                  if rel == ".github/workflows/rymusix-import.yml":
-                      path.unlink(missing_ok=True)
-                      continue
-                  if rel == ".github/workflows/rymusix-rebrand.yml":
-                      if source_branch == "main":
-                          path.unlink(missing_ok=True)
+                  # The Actions token cannot push modifications to workflow files.
+                  # Keep automation files untouched during the source migration.
+                  if rel.startswith(".github/workflows/"):
                       continue
                   if path.name.lower().startswith(("license", "notice")):
                       continue
