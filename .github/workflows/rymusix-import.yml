@@ -2,8 +2,6 @@ name: Import Blazify Android branches
 
 on:
   push:
-    paths:
-      - ".github/workflows/rymusix-import.yml"
   workflow_dispatch:
 
 permissions:
