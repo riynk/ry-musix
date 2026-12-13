@@ -129,7 +129,10 @@ jobs:
                               continue
                           location = f"{rel}:{line_no}"
                           url_locations[url].append(location)
-                          parsed = urlparse(url)
+                          try:
+                              parsed = urlparse(url)
+                          except ValueError:
+                              continue
                           host = (parsed.netloc or "").lower()
                           if host.endswith("github.com") or host.endswith("discord.com") or host.endswith("discord.gg") or host.endswith("play.google.com") or host.endswith("youtube.com") or host.endswith("youtu.be") or host.endswith("t.me") or host.endswith("telegram.me") or host.endswith("twitter.com") or host.endswith("x.com") or host.endswith("instagram.com") or host.endswith("facebook.com") or "blazify" in host:
                               combined_urls[url].append({"branch": branch, "location": location})
