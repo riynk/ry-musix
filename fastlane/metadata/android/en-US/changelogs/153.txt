@@ -1,4 +1,4 @@
-Blazify now plays the music already on your phone. Point it at the folders your
+Rymusix now plays the music already on your phone. Point it at the folders your
 music lives in — it asks for the folders, not for the whole phone — and local
 songs sit in the library beside everything else and play the same way.
 

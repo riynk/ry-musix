@@ -6,9 +6,9 @@
         android:shortcutId="search"
         android:shortcutShortLabel="@string/search">
         <intent
-            android:action="com.blazify.music.action.SEARCH"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music" />
+            android:action="com.rymusix.music.action.SEARCH"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -16,9 +16,9 @@
         android:shortcutId="library"
         android:shortcutShortLabel="@string/filter_library">
         <intent
-            android:action="com.blazify.music.action.LIBRARY"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music" />
+            android:action="com.rymusix.music.action.LIBRARY"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -27,9 +27,9 @@
         android:shortcutShortLabel="@string/liked"
         android:shortcutLongLabel="@string/liked_songs">
         <intent
-            android:action="com.blazify.music.action.OPEN_WIDGET_TARGET"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music">
+            android:action="com.rymusix.music.action.OPEN_WIDGET_TARGET"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music">
             <extra
                 android:name="widget_target_type"
                 android:value="liked" />
@@ -42,9 +42,9 @@
         android:shortcutShortLabel="@string/offline"
         android:shortcutLongLabel="@string/downloaded_songs">
         <intent
-            android:action="com.blazify.music.action.OPEN_WIDGET_TARGET"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music">
+            android:action="com.rymusix.music.action.OPEN_WIDGET_TARGET"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music">
             <extra
                 android:name="widget_target_type"
                 android:value="downloaded" />
@@ -57,8 +57,8 @@
         android:shortcutShortLabel="@string/shortcut_shuffle"
         android:shortcutLongLabel="@string/shortcut_shuffle_long">
         <intent
-            android:action="com.blazify.music.action.SHUFFLE_LIKED"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music" />
+            android:action="com.rymusix.music.action.SHUFFLE_LIKED"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music" />
     </shortcut>
 </shortcuts>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join a room on Blazify</title>
+<title>Join a room on Rymusix</title>
 <meta name="robots" content="noindex">
 <style>
   :root { color-scheme: dark; }
@@ -38,17 +38,17 @@
 <body>
   <div class="card">
     <h1>Join the room</h1>
-    <p id="sub">Someone is listening on Blazify and wants you along.</p>
+    <p id="sub">Someone is listening on Rymusix and wants you along.</p>
     <div class="code" id="code">......</div>
-    <a class="btn primary" id="open" href="#">Open in Blazify</a>
-    <a class="btn ghost" href="https://github.com/rajendra7169/blazify/releases/latest">Get Blazify</a>
+    <a class="btn primary" id="open" href="#">Open in Rymusix</a>
+    <a class="btn ghost" href="https://github.com/riynk/ry-musix/releases/latest">Get Rymusix</a>
     <p class="note">Already have the app? The button above opens it straight at this room.</p>
   </div>
 <script>
   var code = new URLSearchParams(location.search).get('code')
           || new URLSearchParams(location.search).get('room') || '';
   code = code.trim();
-  var deepLink = 'blazify://listen?code=' + encodeURIComponent(code);
+  var deepLink = 'rymusix://listen?code=' + encodeURIComponent(code);
 
   if (code) {
     document.getElementById('code').textContent = code;

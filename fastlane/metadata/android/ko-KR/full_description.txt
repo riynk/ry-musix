@@ -1,4 +1,4 @@
-Blazify는 Kotlin과 Jetpack Compose로 만든 Android용 음악 플레이어입니다. YouTube Music에서 원하는 대로 스트리밍하고, 원하는 곡은 저장해 두었다가 인터넷이 없을 때도 오프라인으로 들을 수 있으며, 노래에 맞춰 가사가 함께 흘러갑니다. 광고도, 방해도 없고 계정도 필요하지 않습니다. 원한다면 Google로 로그인해 더 나은 곡 추천을 받을 수 있으며, 추적은 전혀 없습니다. 앱이 통신하는 모든 서비스는 '개인정보 보호' 항목에 나와 있습니다.
+Rymusix는 Kotlin과 Jetpack Compose로 만든 Android용 음악 플레이어입니다. YouTube Music에서 원하는 대로 스트리밍하고, 원하는 곡은 저장해 두었다가 인터넷이 없을 때도 오프라인으로 들을 수 있으며, 노래에 맞춰 가사가 함께 흘러갑니다. 광고도, 방해도 없고 계정도 필요하지 않습니다. 원한다면 Google로 로그인해 더 나은 곡 추천을 받을 수 있으며, 추적은 전혀 없습니다. 앱이 통신하는 모든 서비스는 '개인정보 보호' 항목에 나와 있습니다.
 
 <b>감상</b>
 
@@ -47,17 +47,17 @@ Blazify는 Kotlin과 Jetpack Compose로 만든 Android용 음악 플레이어입
 
 <b>개인정보 보호</b>
 
-Blazify에는 광고, 분석 도구, 추적 라이브러리가 일절 없습니다. 로그인은 전적으로 선택 사항입니다. 개인 YouTube Music 보관함을 제외한 모든 기능은 로그인하지 않아도 작동합니다.
+Rymusix에는 광고, 분석 도구, 추적 라이브러리가 일절 없습니다. 로그인은 전적으로 선택 사항입니다. 개인 YouTube Music 보관함을 제외한 모든 기능은 로그인하지 않아도 작동합니다.
 
-앱이 통신하는 곳은 다음과 같습니다. YouTube Music 및 Google의 동영상 서버, PipePipe의 디코더(api.pipepipe.dev, YouTube 플레이어 버전과 스크램블된 스트림 값만 전달됨), 플레이어 설정 표를 받기 위한 Blazify 자체 저장소(raw.githubusercontent.com, cdn.jsdelivr.net), 그리고 재생 중인 곡의 가사를 가져오는 가사 제공업체입니다. 그 밖의 통신은 사용자가 해당 기능을 켰을 때만 이루어집니다. 예를 들어 일본어 가사를 로마자로 표기하는 데 쓰이는 일본어 읽기 사전은 사용자가 동의한 후에만 Maven Central(repo1.maven.org)에서 한 번 다운로드됩니다.
+앱이 통신하는 곳은 다음과 같습니다. YouTube Music 및 Google의 동영상 서버, PipePipe의 디코더(api.pipepipe.dev, YouTube 플레이어 버전과 스크램블된 스트림 값만 전달됨), 플레이어 설정 표를 받기 위한 Rymusix 자체 저장소(raw.githubusercontent.com, cdn.jsdelivr.net), 그리고 재생 중인 곡의 가사를 가져오는 가사 제공업체입니다. 그 밖의 통신은 사용자가 해당 기능을 켰을 때만 이루어집니다. 예를 들어 일본어 가사를 로마자로 표기하는 데 쓰이는 일본어 읽기 사전은 사용자가 동의한 후에만 Maven Central(repo1.maven.org)에서 한 번 다운로드됩니다.
 
 한 가지는 분명히 밝혀 둡니다. 앱이 사용자 본인의 파일에 관한 정보를 외부로 보내는 유일한 경우이기 때문입니다. 휴대폰의 음악을 스캔할 때 커버 아트가 없는 파일은 이미지를 찾기 위해 곡 제목을 온라인에서 검색합니다. 이미 아트워크가 있는 파일은 절대 전송되지 않습니다. 이 기능은 끌 수 있으며, 끄더라도 비어 있는 커버를 채우지 못할 뿐입니다.
 
 <b>자유 소프트웨어</b>
 
-Blazify는 GNU General Public License v3.0에 따라 배포됩니다. 스트리밍 핵심부는 모두 GPL-3.0인 InnerTune, OuterTune, Metrolist 프로젝트의 성과를 기반으로 하며, 인터페이스, 테마, 브랜딩 및 기능 작업은 독자적으로 만든 것입니다. 자세한 내용은 소스 저장소의 NOTICE 파일을 참고하세요.
+Rymusix는 GNU General Public License v3.0에 따라 배포됩니다. 스트리밍 핵심부는 모두 GPL-3.0인 InnerTune, OuterTune, Metrolist 프로젝트의 성과를 기반으로 하며, 인터페이스, 테마, 브랜딩 및 기능 작업은 독자적으로 만든 것입니다. 자세한 내용은 소스 저장소의 NOTICE 파일을 참고하세요.
 
-Blazify는 YouTube, Google LLC 또는 그 계열사와 제휴 관계가 없으며, 이들로부터 자금 지원, 승인 또는 보증을 받지 않았습니다.
+Rymusix는 YouTube, Google LLC 또는 그 계열사와 제휴 관계가 없으며, 이들로부터 자금 지원, 승인 또는 보증을 받지 않았습니다.
 
-소스 코드, 릴리스 및 이슈 트래커: https://github.com/rajendra7169/blazify
-웹사이트: https://rajendra7169.github.io/blazify/
+소스 코드, 릴리스 및 이슈 트래커: https://github.com/riynk/ry-musix
+웹사이트: https://rajendra7169.github.io/rymusix/

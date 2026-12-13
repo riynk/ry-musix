@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.shazamkit"
+    namespace = "com.rymusix.shazamkit"
     compileSdk = 37
 
     defaultConfig {

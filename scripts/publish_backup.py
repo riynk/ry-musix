@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Copies a GitHub release of Blazify to the backup hosts and writes the
+"""Copies a GitHub release of Rymusix to the backup hosts and writes the
 website's update file.
 
 The app asks GitHub first. When GitHub cannot answer, it reads
-rajendrapandey.info.np/blazify/home.json, which this script writes: the
+github.com/riynk/ry-musix/rymusix/home.json, which this script writes: the
 version, the notes, and for each APK its address on GitLab (fast) and then on
 Codeberg (slow, last resort). The app tries them in that order and carries a
 broken download on from one to the next. Run after each GitHub release:
@@ -12,7 +12,7 @@ broken download on from one to the next. Run after each GitHub release:
 
 The tag must already be pushed to Codeberg. Notes and APKs are taken from the
 GitHub release itself, so every copy says the same thing. Tokens are read from
-~/.config/blazify-gitlab-token and ~/.config/blazify-codeberg-token and never
+~/.config/rymusix-gitlab-token and ~/.config/rymusix-codeberg-token and never
 printed. The website change is committed in ~/Documents/GitHub/rajendra-pandey-portfolio
 but not pushed; push it with the command printed at the end. (Until 2026-10-17 the site
 was ~/Documents/GitHub/portfolio-site; that folder no longer publishes anything.)
@@ -26,16 +26,16 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-GITHUB = "https://api.github.com/repos/rajendra7169/blazify"
-GITLAB_PROJECT = os.environ.get("GITLAB_PROJECT", "hackerraja7169/blazify")
+GITHUB = "https://api.github.com/repos/riynk/ry-musix"
+GITLAB_PROJECT = os.environ.get("GITLAB_PROJECT", "hackerraja7169/rymusix")
 GITLAB = "https://gitlab.com/api/v4/projects/" + urllib.parse.quote(GITLAB_PROJECT, safe="")
-CODEBERG = "https://codeberg.org/api/v1/repos/" + os.environ.get("CODEBERG_REPO", "rajaindra7169/blazify")
+CODEBERG = "https://codeberg.org/api/v1/repos/" + os.environ.get("CODEBERG_REPO", "rajaindra7169/rymusix")
 # The live site since 2026-10-17; it serves public/ as the site's root.
 SITE = Path("~/Documents/GitHub/rajendra-pandey-portfolio").expanduser()
 
 
 def token(name):
-    return Path(f"~/.config/blazify-{name}-token").expanduser().read_text().strip()
+    return Path(f"~/.config/rymusix-{name}-token").expanduser().read_text().strip()
 
 
 def call(url, data=None, method=None, headers=None, raw=False):
@@ -51,7 +51,7 @@ def call(url, data=None, method=None, headers=None, raw=False):
 
 def to_gitlab(version, apk, blob):
     """GitLab's package registry: a plain file at a fixed address, no release needed."""
-    url = f"{GITLAB}/packages/generic/blazify/{version}/{apk['name']}"
+    url = f"{GITLAB}/packages/generic/rymusix/{version}/{apk['name']}"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
             if int(r.headers.get("Content-Length", -1)) == apk["size"]:
@@ -81,7 +81,7 @@ def to_codeberg(rel, apk, blob):
     if apk["name"] in have and have[apk["name"]]["size"] == apk["size"]:
         print(f"  Codeberg {apk['name']}: already there")
         return have[apk["name"]]["browser_download_url"]
-    boundary = "blazify" + os.urandom(8).hex()
+    boundary = "rymusix" + os.urandom(8).hex()
     form = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"attachment\"; "
             f"filename=\"{apk['name']}\"\r\nContent-Type: application/vnd.android.package-archive\r\n\r\n"
             ).encode() + blob() + f"\r\n--{boundary}--\r\n".encode()
@@ -115,7 +115,7 @@ def main(tag):
         listed.append({"name": a["name"], "size": a["size"], "urls": urls})
 
     home = {
-        "_about": "Blazify's backup update source, written by scripts/publish_backup.py. The app "
+        "_about": "Rymusix's backup update source, written by scripts/publish_backup.py. The app "
                   "reads this only when GitHub cannot answer, and tries each APK's urls in order.",
         "latest": {
             "version": version,
@@ -125,15 +125,15 @@ def main(tag):
             "apks": listed,
         },
     }
-    out = SITE / "public/blazify/home.json"
+    out = SITE / "public/rymusix/home.json"
     out.write_text(json.dumps(home, indent=2, ensure_ascii=False) + "\n")
     git = ["git", "-C", str(SITE), "-c", "user.name=Rajendra Pandey",
-           "-c", "user.email=rajendrapandey199971@gmail.com"]
-    subprocess.run(git + ["add", "public/blazify/home.json"], check=True)
+           "-c", "user.email=riynkazis@gmail.com"]
+    subprocess.run(git + ["add", "public/rymusix/home.json"], check=True)
     if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode:
-        subprocess.run(git + ["commit", "-q", "-m", f"Blazify {version} on the backup hosts"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", f"Rymusix {version} on the backup hosts"], check=True)
         print("Website file committed. Publish it with:\n"
-              f"  git -C {SITE} push https://github.com/rajendra7169/portfolio.git main")
+              f"  git -C {SITE} push https://github.com/riynk/portfolio.git main")
     else:
         print("Website file already up to date")
 

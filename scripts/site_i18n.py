@@ -28,7 +28,7 @@ DOCS = ROOT / "docs"
 # home page). A page not written yet is simply skipped.
 PAGES = ["", "spotify-alternative/", "iphone/", "windows/", "linux/", "compare/"]
 STRINGS = ROOT / "website-i18n"
-SITE = "https://rajendra7169.github.io/blazify/"
+SITE = "https://rajendra7169.github.io/rymusix/"
 
 # Code, the name shown in the picker in its own language, and the page's direction.
 LANGUAGES = [

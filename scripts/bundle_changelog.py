@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO = "rajendra7169/blazify"
+REPO = "rajendra7169/rymusix"
 ASSET = Path(__file__).resolve().parent.parent / "app/src/main/assets/changelog.json"
 KEEP = 6
 

@@ -1,4 +1,4 @@
-Blazify ist ein Musikplayer für Android, entwickelt mit Kotlin und Jetpack Compose. Er streamt von YouTube Music, was du willst, speichert, was du offline hören möchtest, wenn du kein Internet hast, und zeigt den Text mit, während er gesungen wird – ohne Werbung, ohne Störungen und ohne Konto. Für bessere Song-Empfehlungen kannst du dich optional mit Google anmelden, und es gibt kein Tracking. Jeder Dienst, mit dem die App kommuniziert, ist unter Datenschutz aufgeführt.
+Rymusix ist ein Musikplayer für Android, entwickelt mit Kotlin und Jetpack Compose. Er streamt von YouTube Music, was du willst, speichert, was du offline hören möchtest, wenn du kein Internet hast, und zeigt den Text mit, während er gesungen wird – ohne Werbung, ohne Störungen und ohne Konto. Für bessere Song-Empfehlungen kannst du dich optional mit Google anmelden, und es gibt kein Tracking. Jeder Dienst, mit dem die App kommuniziert, ist unter Datenschutz aufgeführt.
 
 <b>Hören</b>
 
@@ -47,17 +47,17 @@ Blazify ist ein Musikplayer für Android, entwickelt mit Kotlin und Jetpack Comp
 
 <b>Datenschutz</b>
 
-Blazify enthält keine Werbung, keine Analysedienste und keinerlei Tracking-Bibliotheken. Die Anmeldung ist völlig freiwillig. Bis auf deine persönliche YouTube Music-Bibliothek funktioniert alles auch ohne Anmeldung.
+Rymusix enthält keine Werbung, keine Analysedienste und keinerlei Tracking-Bibliotheken. Die Anmeldung ist völlig freiwillig. Bis auf deine persönliche YouTube Music-Bibliothek funktioniert alles auch ohne Anmeldung.
 
-Die App kommuniziert mit YouTube Music und den Videoservern von Google; mit dem Decoder von PipePipe (api.pipepipe.dev), der nur die Player-Version von YouTube und die verschleierten Stream-Werte erhält; mit Blazifys eigenem Repository für eine Tabelle mit Player-Einstellungen (raw.githubusercontent.com, cdn.jsdelivr.net); und mit Songtext-Anbietern für den gerade laufenden Song. Mit allem anderen nur, wenn du es einschaltest, etwa mit dem japanischen Lesewörterbuch für japanische Songtexte in Umschrift, das einmalig und erst nach deiner Zustimmung von Maven Central (repo1.maven.org) heruntergeladen wird.
+Die App kommuniziert mit YouTube Music und den Videoservern von Google; mit dem Decoder von PipePipe (api.pipepipe.dev), der nur die Player-Version von YouTube und die verschleierten Stream-Werte erhält; mit Rymusixs eigenem Repository für eine Tabelle mit Player-Einstellungen (raw.githubusercontent.com, cdn.jsdelivr.net); und mit Songtext-Anbietern für den gerade laufenden Song. Mit allem anderen nur, wenn du es einschaltest, etwa mit dem japanischen Lesewörterbuch für japanische Songtexte in Umschrift, das einmalig und erst nach deiner Zustimmung von Maven Central (repo1.maven.org) heruntergeladen wird.
 
 Eines sei klar gesagt, denn nur hier sendet die App überhaupt etwas über deine eigenen Dateien: Wenn du die Musik auf deinem Handy scannst, wird bei jedem Stück, dessen Datei kein Cover enthält, der Titel online nachgeschlagen, damit ein Bild gefunden werden kann. Dateien, die bereits ein Cover haben, werden nie gesendet. Das lässt sich abschalten, und dann verzichtest du lediglich auf die fehlenden Cover.
 
 <b>Freie Software</b>
 
-Blazify steht unter der GNU General Public License v3.0. Der Streaming-Kern baut auf der Arbeit der Projekte InnerTune, OuterTune und Metrolist auf, alle unter GPL-3.0; Oberfläche, Themes, Branding und Funktionsentwicklung sind eigene Arbeit. Siehe die Datei NOTICE im Quellcode-Repository.
+Rymusix steht unter der GNU General Public License v3.0. Der Streaming-Kern baut auf der Arbeit der Projekte InnerTune, OuterTune und Metrolist auf, alle unter GPL-3.0; Oberfläche, Themes, Branding und Funktionsentwicklung sind eigene Arbeit. Siehe die Datei NOTICE im Quellcode-Repository.
 
-Blazify steht in keiner Verbindung zu YouTube, Google LLC oder deren verbundenen Unternehmen und wird von diesen weder finanziert noch autorisiert oder befürwortet.
+Rymusix steht in keiner Verbindung zu YouTube, Google LLC oder deren verbundenen Unternehmen und wird von diesen weder finanziert noch autorisiert oder befürwortet.
 
-Quellcode, Releases und Issue-Tracker: https://github.com/rajendra7169/blazify
-Website: https://rajendra7169.github.io/blazify/
+Quellcode, Releases und Issue-Tracker: https://github.com/riynk/ry-musix
+Website: https://rajendra7169.github.io/rymusix/

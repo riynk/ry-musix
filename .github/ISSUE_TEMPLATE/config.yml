@@ -4,14 +4,14 @@
 blank_issues_enabled: true
 contact_links:
   - name: 🗳️ Vote on what gets built next
-    url: https://github.com/rajendra7169/blazify/discussions/categories/ideas
+    url: https://github.com/riynk/ry-musix/discussions/categories/ideas
     about: Every planned feature has a post in Ideas. Upvote the ones you want most.
   - name: 🙋 Ask a question
-    url: https://github.com/rajendra7169/blazify/discussions/categories/q-a
+    url: https://github.com/riynk/ry-musix/discussions/categories/q-a
     about: Not sure how something works? Ask in Discussions.
   - name: 🖥️ Windows or Linux app
-    url: https://github.com/rajendra7169/blazify-desktop/issues
+    url: https://github.com/riynk/ry-musix-desktop/issues
     about: Problems with the desktop app go to its own tracker.
   - name: 📱 iPhone app
-    url: https://github.com/rajendra7169/blazify-ios/issues
+    url: https://github.com/riynk/ry-musix-ios/issues
     about: Problems with the iPhone app go to its own tracker.
