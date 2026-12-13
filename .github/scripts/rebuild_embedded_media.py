@@ -5,9 +5,11 @@ import subprocess, shutil, os, math
 ROOT = Path.cwd()
 TMP = Path("/tmp/rymusix-rebrand-media")
 TMP.mkdir(parents=True, exist_ok=True)
-SOURCE = ROOT / "rym_home_sketch_fitted(1).webp"
-if not SOURCE.exists():
-    raise SystemExit("Required sketch source rym_home_sketch_fitted(1).webp is missing.")
+SOURCE = TMP / "reference_sketch.webp"
+# The temporary upload was removed from the working tree after its blob was staged.
+# Read the exact original uploaded WebP blob from Git history without re-encoding it.
+with SOURCE.open("wb") as source_file:
+    subprocess.run(["git", "cat-file", "blob", "8329a08d441859a4d2a9f9f00bf62f03e93b16e8"], stdout=source_file, check=True)
 sketch = Image.open(SOURCE).convert("RGB")
 
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
