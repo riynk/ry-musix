@@ -40,10 +40,12 @@ jobs:
           unzip -q "$RUNNER_TEMP/blazify-source/source.zip" -d "$RUNNER_TEMP/blazify-source/unpacked"
           SOURCE_DIR="$(find "$RUNNER_TEMP/blazify-source/unpacked" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -n "$SOURCE_DIR"
-          rsync -a --delete \
-            --exclude='.git' \
-            --exclude='.github/workflows/rymusix-import.yml' \
-            "$SOURCE_DIR/" "$GITHUB_WORKSPACE/"
+          cp .github/workflows/rymusix-import.yml "$RUNNER_TEMP/rymusix-import.yml"
+          rm -rf .github/workflows
+          rm -rf "$SOURCE_DIR/.github/workflows"
+          rsync -a --delete --exclude='.git' "$SOURCE_DIR/" "$GITHUB_WORKSPACE/"
+          mkdir -p .github/workflows
+          cp "$RUNNER_TEMP/rymusix-import.yml" .github/workflows/rymusix-import.yml
 
       - name: Apply Rymusix app branding
         run: |
