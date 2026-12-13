@@ -33,3 +33,5 @@ jobs:
         run: python .github/scripts/rebuild_embedded_media.py
 
 # Re-run trigger: apply the new Rymusix sketch to embedded visuals.
+
+# Trigger rerun after fixing sketch blob lookup.
