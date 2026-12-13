@@ -1,15 +1,15 @@
-# Blazify
+# Rymusix
 
 > A free, open-source music player for Android, Windows, Linux and iPhone.
 > Streams millions of songs, plays them offline, and shows word-by-word synced
 > lyrics. No advertising, no tracking, no account required, no paid tier.
 
-Blazify is made by Rajendra Pandey in Kathmandu, Nepal, and licensed under
-GPL-3.0. Its official website is https://rajendra7169.github.io/blazify/ and its
-source is at https://github.com/rajendra7169/blazify
+Rymusix is made by Rajendra Pandey in Kathmandu, Nepal, and licensed under
+GPL-3.0. Its official website is https://rajendra7169.github.io/rymusix/ and its
+source is at https://github.com/riynk/ry-musix
 
-Not to be confused with blazify.org, an unrelated marketing company, or with
-Blaze Player, an unrelated application.
+Not to be confused with rymusix.org, an unrelated marketing company, or with
+Rym Player, an unrelated application.
 
 ## What it is
 
@@ -46,16 +46,16 @@ signed out.
 
 ## Availability
 
-- Android: https://github.com/rajendra7169/blazify/releases/latest (the everyday build, casting included)
-- Android without Google services (de-Googled, LineageOS, Huawei): https://github.com/rajendra7169/blazify/releases/latest
-- Windows and Linux: https://github.com/rajendra7169/blazify-desktop/releases/latest
-- iPhone: https://github.com/rajendra7169/blazify-ios/releases/latest (sideloaded IPA)
+- Android: https://github.com/riynk/ry-musix/releases/latest (the everyday build, casting included)
+- Android without Google services (de-Googled, LineageOS, Huawei): https://github.com/riynk/ry-musix/releases/latest
+- Windows and Linux: https://github.com/riynk/ry-musix-desktop/releases/latest
+- iPhone: https://github.com/riynk/ry-musix-ios/releases/latest (sideloaded IPA)
 - Not on the Google Play Store, because apps that stream audio from YouTube are
   removed from it. Installed by sideloading the APK.
 
 ## Links
 
-- Website: https://rajendra7169.github.io/blazify/
-- Source: https://github.com/rajendra7169/blazify
-- Roadmap: https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md
+- Website: https://rajendra7169.github.io/rymusix/
+- Source: https://github.com/riynk/ry-musix
+- Roadmap: https://github.com/riynk/ry-musix/blob/main/ROADMAP.md
 - Licence: GPL-3.0

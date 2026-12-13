@@ -1,4 +1,4 @@
-Blazify là trình phát nhạc dành cho thiết bị Android, được xây dựng bằng Kotlin và Jetpack Compose. Ứng dụng cho phép bạn nghe trực tuyến từ YouTube Music theo ý thích, lưu lại những bài bạn muốn để nghe ngoại tuyến khi không có Internet, và hiển thị lời bài hát chạy theo từng câu hát. Không quảng cáo, không làm phiền và không cần tài khoản. Nếu muốn, bạn có thể đăng nhập bằng Google để nhận gợi ý bài hát tốt hơn, và hoàn toàn không có theo dõi. Mọi dịch vụ mà ứng dụng kết nối đều được liệt kê trong mục Quyền riêng tư.
+Rymusix là trình phát nhạc dành cho thiết bị Android, được xây dựng bằng Kotlin và Jetpack Compose. Ứng dụng cho phép bạn nghe trực tuyến từ YouTube Music theo ý thích, lưu lại những bài bạn muốn để nghe ngoại tuyến khi không có Internet, và hiển thị lời bài hát chạy theo từng câu hát. Không quảng cáo, không làm phiền và không cần tài khoản. Nếu muốn, bạn có thể đăng nhập bằng Google để nhận gợi ý bài hát tốt hơn, và hoàn toàn không có theo dõi. Mọi dịch vụ mà ứng dụng kết nối đều được liệt kê trong mục Quyền riêng tư.
 
 <b>Nghe nhạc</b>
 
@@ -47,17 +47,17 @@ Blazify là trình phát nhạc dành cho thiết bị Android, được xây d�
 
 <b>Quyền riêng tư</b>
 
-Blazify không có quảng cáo, không có công cụ phân tích và không có bất kỳ thư viện theo dõi nào. Việc đăng nhập là hoàn toàn tùy chọn. Mọi tính năng, ngoại trừ thư viện YouTube Music cá nhân của bạn, đều hoạt động khi chưa đăng nhập.
+Rymusix không có quảng cáo, không có công cụ phân tích và không có bất kỳ thư viện theo dõi nào. Việc đăng nhập là hoàn toàn tùy chọn. Mọi tính năng, ngoại trừ thư viện YouTube Music cá nhân của bạn, đều hoạt động khi chưa đăng nhập.
 
-Ứng dụng kết nối với YouTube Music và máy chủ video của Google; với bộ giải mã của PipePipe (api.pipepipe.dev), nơi chỉ nhận phiên bản trình phát của YouTube và các giá trị luồng đã bị xáo trộn; với kho mã riêng của Blazify để lấy bảng cài đặt trình phát (raw.githubusercontent.com, cdn.jsdelivr.net); và với các nhà cung cấp lời bài hát cho bài đang phát. Mọi kết nối khác chỉ diễn ra khi bạn bật tính năng tương ứng, chẳng hạn từ điển cách đọc tiếng Nhật dùng để chuyển lời bài hát tiếng Nhật sang chữ Latinh, chỉ được tải xuống một lần từ Maven Central (repo1.maven.org) sau khi bạn đồng ý.
+Ứng dụng kết nối với YouTube Music và máy chủ video của Google; với bộ giải mã của PipePipe (api.pipepipe.dev), nơi chỉ nhận phiên bản trình phát của YouTube và các giá trị luồng đã bị xáo trộn; với kho mã riêng của Rymusix để lấy bảng cài đặt trình phát (raw.githubusercontent.com, cdn.jsdelivr.net); và với các nhà cung cấp lời bài hát cho bài đang phát. Mọi kết nối khác chỉ diễn ra khi bạn bật tính năng tương ứng, chẳng hạn từ điển cách đọc tiếng Nhật dùng để chuyển lời bài hát tiếng Nhật sang chữ Latinh, chỉ được tải xuống một lần từ Maven Central (repo1.maven.org) sau khi bạn đồng ý.
 
 Có một điều cần nói rõ, vì đây là trường hợp duy nhất ứng dụng gửi bất kỳ thông tin nào về tệp của chính bạn ra bên ngoài: khi bạn quét nhạc trên điện thoại, với những bài có tệp không chứa ảnh bìa, tên bài sẽ được tra cứu trực tuyến để tìm ảnh. Những tệp đã có ảnh bìa sẽ không bao giờ được gửi đi. Bạn có thể tắt tính năng này, và việc tắt nó chỉ khiến những ảnh bìa còn thiếu không được bổ sung.
 
 <b>Phần mềm tự do</b>
 
-Blazify được cấp phép theo GNU General Public License v3.0. Phần lõi phát trực tuyến dựa trên thành quả của các dự án InnerTune, OuterTune và Metrolist, tất cả đều theo GPL-3.0; giao diện, chủ đề, nhận diện thương hiệu và các tính năng là sản phẩm nguyên bản. Xem tệp NOTICE trong kho mã nguồn.
+Rymusix được cấp phép theo GNU General Public License v3.0. Phần lõi phát trực tuyến dựa trên thành quả của các dự án InnerTune, OuterTune và Metrolist, tất cả đều theo GPL-3.0; giao diện, chủ đề, nhận diện thương hiệu và các tính năng là sản phẩm nguyên bản. Xem tệp NOTICE trong kho mã nguồn.
 
-Blazify không liên kết với YouTube, Google LLC hoặc bất kỳ đơn vị liên kết nào của họ, và không được các bên này tài trợ, ủy quyền hay chứng thực.
+Rymusix không liên kết với YouTube, Google LLC hoặc bất kỳ đơn vị liên kết nào của họ, và không được các bên này tài trợ, ủy quyền hay chứng thực.
 
-Mã nguồn, bản phát hành và trình theo dõi lỗi: https://github.com/rajendra7169/blazify
-Trang web: https://rajendra7169.github.io/blazify/
+Mã nguồn, bản phát hành và trình theo dõi lỗi: https://github.com/riynk/ry-musix
+Trang web: https://rajendra7169.github.io/rymusix/

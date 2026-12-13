@@ -1,4 +1,4 @@
-Blazify, Kotlin ve Jetpack Compose ile geliştirilmiş, Android cihazlar için bir müzik çalardır. YouTube Music'ten dilediğiniz gibi yayın akışı sağlar, internetiniz olmadığında dinlemek istediklerinizi çevrimdışı saklar ve şarkı sözlerini söylendikleri anda takip eder; reklam yok, rahatsızlık yok, hesap zorunluluğu yok. İsterseniz daha iyi şarkı önerileri için Google ile oturum açabilirsiniz; hiçbir izleme yapılmaz. Uygulamanın iletişim kurduğu her hizmet Gizlilik bölümünde listelenmiştir.
+Rymusix, Kotlin ve Jetpack Compose ile geliştirilmiş, Android cihazlar için bir müzik çalardır. YouTube Music'ten dilediğiniz gibi yayın akışı sağlar, internetiniz olmadığında dinlemek istediklerinizi çevrimdışı saklar ve şarkı sözlerini söylendikleri anda takip eder; reklam yok, rahatsızlık yok, hesap zorunluluğu yok. İsterseniz daha iyi şarkı önerileri için Google ile oturum açabilirsiniz; hiçbir izleme yapılmaz. Uygulamanın iletişim kurduğu her hizmet Gizlilik bölümünde listelenmiştir.
 
 <b>Dinleme</b>
 
@@ -47,17 +47,17 @@ Blazify, Kotlin ve Jetpack Compose ile geliştirilmiş, Android cihazlar için b
 
 <b>Gizlilik</b>
 
-Blazify'da hiçbir türden reklam, analiz ya da izleme kitaplığı bulunmaz. Oturum açmak tamamen isteğe bağlıdır. Kişisel YouTube Music kitaplığınız dışındaki her şey oturum açmadan çalışır.
+Rymusix'da hiçbir türden reklam, analiz ya da izleme kitaplığı bulunmaz. Oturum açmak tamamen isteğe bağlıdır. Kişisel YouTube Music kitaplığınız dışındaki her şey oturum açmadan çalışır.
 
-Uygulama; YouTube Music ve Google'ın video sunucularıyla, yalnızca YouTube'un oynatıcı sürümünü ve karıştırılmış akış değerlerini alan PipePipe'ın çözücüsüyle (api.pipepipe.dev), oynatıcı ayarları tablosu için Blazify'ın kendi deposuyla (raw.githubusercontent.com, cdn.jsdelivr.net) ve çalan şarkı için şarkı sözü sağlayıcılarıyla iletişim kurar. Bunların dışındakilerle yalnızca siz açtığınızda iletişim kurar; örneğin Latin harfli Japonca sözler için kullanılan Japonca okunuş sözlüğü, yalnızca siz onay verdikten sonra Maven Central'dan (repo1.maven.org) bir kez indirilir.
+Uygulama; YouTube Music ve Google'ın video sunucularıyla, yalnızca YouTube'un oynatıcı sürümünü ve karıştırılmış akış değerlerini alan PipePipe'ın çözücüsüyle (api.pipepipe.dev), oynatıcı ayarları tablosu için Rymusix'ın kendi deposuyla (raw.githubusercontent.com, cdn.jsdelivr.net) ve çalan şarkı için şarkı sözü sağlayıcılarıyla iletişim kurar. Bunların dışındakilerle yalnızca siz açtığınızda iletişim kurar; örneğin Latin harfli Japonca sözler için kullanılan Japonca okunuş sözlüğü, yalnızca siz onay verdikten sonra Maven Central'dan (repo1.maven.org) bir kez indirilir.
 
 Açıkça belirtmeye değer bir nokta var, çünkü uygulamanın kendi dosyalarınız hakkında herhangi bir yere bilgi gönderdiği tek durum budur: telefonunuzdaki müzikleri taradığınızda, dosyasında kapak görseli bulunmayan her parçanın adı, bir görsel bulunabilmesi için çevrimiçi olarak aranır. Zaten kapak görseli olan dosyalar asla gönderilmez. Bu özellik kapatılabilir; kapatmanın tek bedeli eksik kapaklardır.
 
 <b>Özgür yazılım</b>
 
-Blazify, GNU General Public License v3.0 ile lisanslanmıştır. Akış çekirdeği, tamamı GPL-3.0 lisanslı InnerTune, OuterTune ve Metrolist projelerinin çalışmaları üzerine kuruludur; arayüz, temalar, marka kimliği ve özellik çalışmaları özgündür. Ayrıntılar için kaynak deposundaki NOTICE dosyasına bakın.
+Rymusix, GNU General Public License v3.0 ile lisanslanmıştır. Akış çekirdeği, tamamı GPL-3.0 lisanslı InnerTune, OuterTune ve Metrolist projelerinin çalışmaları üzerine kuruludur; arayüz, temalar, marka kimliği ve özellik çalışmaları özgündür. Ayrıntılar için kaynak deposundaki NOTICE dosyasına bakın.
 
-Blazify; YouTube, Google LLC veya bunların herhangi bir iştiraki ile bağlantılı değildir ve bunlar tarafından finanse edilmemekte, yetkilendirilmemekte ya da onaylanmamaktadır.
+Rymusix; YouTube, Google LLC veya bunların herhangi bir iştiraki ile bağlantılı değildir ve bunlar tarafından finanse edilmemekte, yetkilendirilmemekte ya da onaylanmamaktadır.
 
-Kaynak kod, sürümler ve hata takibi: https://github.com/rajendra7169/blazify
-Web sitesi: https://rajendra7169.github.io/blazify/
+Kaynak kod, sürümler ve hata takibi: https://github.com/riynk/ry-musix
+Web sitesi: https://rajendra7169.github.io/rymusix/

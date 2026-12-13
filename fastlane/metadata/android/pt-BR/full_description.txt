@@ -1,4 +1,4 @@
-O Blazify é um player de música para Android, feito com Kotlin e Jetpack Compose. Ele toca o que você quiser do YouTube Music, guarda o que você escolher para ouvir offline quando estiver sem internet e acompanha a letra enquanto ela é cantada, sem anúncios, sem interrupções e sem precisar de conta. Se quiser, você pode entrar com o Google para receber recomendações melhores, e não há rastreamento. Todos os serviços com que ele se comunica estão listados em Privacidade.
+O Rymusix é um player de música para Android, feito com Kotlin e Jetpack Compose. Ele toca o que você quiser do YouTube Music, guarda o que você escolher para ouvir offline quando estiver sem internet e acompanha a letra enquanto ela é cantada, sem anúncios, sem interrupções e sem precisar de conta. Se quiser, você pode entrar com o Google para receber recomendações melhores, e não há rastreamento. Todos os serviços com que ele se comunica estão listados em Privacidade.
 
 <b>Para ouvir</b>
 
@@ -47,17 +47,17 @@ O Blazify é um player de música para Android, feito com Kotlin e Jetpack Compo
 
 <b>Privacidade</b>
 
-O Blazify não tem publicidade, análises nem bibliotecas de rastreamento de nenhum tipo. Entrar com uma conta é totalmente opcional. Tudo funciona sem login, exceto sua biblioteca pessoal do YouTube Music.
+O Rymusix não tem publicidade, análises nem bibliotecas de rastreamento de nenhum tipo. Entrar com uma conta é totalmente opcional. Tudo funciona sem login, exceto sua biblioteca pessoal do YouTube Music.
 
-Ele se comunica com o YouTube Music e com os servidores de vídeo do Google; com o decodificador do PipePipe (api.pipepipe.dev), que recebe apenas a versão do player do YouTube e os valores embaralhados do stream; com o próprio repositório do Blazify, para obter uma tabela de configurações do player (raw.githubusercontent.com, cdn.jsdelivr.net); e com provedores de letras, para a música que está tocando. Com qualquer outro serviço, só quando você ativa, como o dicionário de leitura japonesa para letras em japonês romanizado, que é baixado uma única vez do Maven Central (repo1.maven.org) e somente depois que você concordar.
+Ele se comunica com o YouTube Music e com os servidores de vídeo do Google; com o decodificador do PipePipe (api.pipepipe.dev), que recebe apenas a versão do player do YouTube e os valores embaralhados do stream; com o próprio repositório do Rymusix, para obter uma tabela de configurações do player (raw.githubusercontent.com, cdn.jsdelivr.net); e com provedores de letras, para a música que está tocando. Com qualquer outro serviço, só quando você ativa, como o dicionário de leitura japonesa para letras em japonês romanizado, que é baixado uma única vez do Maven Central (repo1.maven.org) e somente depois que você concordar.
 
 Vale dizer com clareza, porque é a única vez que o app envia algo sobre os seus próprios arquivos: quando você escaneia as músicas do celular, toda faixa cujo arquivo não tem capa tem o título pesquisado online para que uma imagem seja encontrada. Arquivos que já têm capa nunca são enviados. Isso pode ser desativado, e desativar só faz você ficar sem as capas que faltam.
 
 <b>Software livre</b>
 
-O Blazify é licenciado sob a GNU General Public License v3.0. Seu núcleo de streaming se baseia no trabalho dos projetos InnerTune, OuterTune e Metrolist, todos GPL-3.0; a interface, os temas, a identidade visual e o desenvolvimento de recursos são originais. Veja o arquivo NOTICE no repositório do código-fonte.
+O Rymusix é licenciado sob a GNU General Public License v3.0. Seu núcleo de streaming se baseia no trabalho dos projetos InnerTune, OuterTune e Metrolist, todos GPL-3.0; a interface, os temas, a identidade visual e o desenvolvimento de recursos são originais. Veja o arquivo NOTICE no repositório do código-fonte.
 
-O Blazify não é afiliado, financiado, autorizado nem endossado pelo YouTube, pela Google LLC ou por qualquer uma de suas afiliadas.
+O Rymusix não é afiliado, financiado, autorizado nem endossado pelo YouTube, pela Google LLC ou por qualquer uma de suas afiliadas.
 
-Código-fonte, versões e rastreador de problemas: https://github.com/rajendra7169/blazify
-Site: https://rajendra7169.github.io/blazify/
+Código-fonte, versões e rastreador de problemas: https://github.com/riynk/ry-musix
+Site: https://rajendra7169.github.io/rymusix/

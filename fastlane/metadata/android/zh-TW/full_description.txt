@@ -1,4 +1,4 @@
-Blazify 是一款 Android 音樂播放器，以 Kotlin 與 Jetpack Compose 打造。你可以隨心串流 YouTube Music 的音樂，把想聽的歌曲存下來，沒有網路時也能離線收聽；歌詞也會跟著歌聲同步顯示。沒有廣告、沒有干擾，也不需要註冊帳號。如果想要更好的歌曲推薦，也可以選擇用 Google 帳號登入，而且完全不會追蹤你。它連線的每一項服務都列在「隱私權」一節。
+Rymusix 是一款 Android 音樂播放器，以 Kotlin 與 Jetpack Compose 打造。你可以隨心串流 YouTube Music 的音樂，把想聽的歌曲存下來，沒有網路時也能離線收聽；歌詞也會跟著歌聲同步顯示。沒有廣告、沒有干擾，也不需要註冊帳號。如果想要更好的歌曲推薦，也可以選擇用 Google 帳號登入，而且完全不會追蹤你。它連線的每一項服務都列在「隱私權」一節。
 
 <b>聆聽</b>
 
@@ -47,17 +47,17 @@ Blazify 是一款 Android 音樂播放器，以 Kotlin 與 Jetpack Compose 打�
 
 <b>隱私權</b>
 
-Blazify 不含任何廣告、分析工具或追蹤程式庫。登入完全是選用的。除了個人的 YouTube Music 音樂庫之外，所有功能都能在未登入的狀態下使用。
+Rymusix 不含任何廣告、分析工具或追蹤程式庫。登入完全是選用的。除了個人的 YouTube Music 音樂庫之外，所有功能都能在未登入的狀態下使用。
 
-它會連線至：YouTube Music 與 Google 的影片伺服器；PipePipe 的解碼服務（api.pipepipe.dev），該服務只會收到 YouTube 的播放器版本與經過加擾的串流參數值；Blazify 自己的儲存庫，用來取得播放器設定表（raw.githubusercontent.com、cdn.jsdelivr.net）；以及為正在播放的歌曲提供歌詞的歌詞供應商。其他連線只會在你開啟相關功能時才會發生，例如用於日文歌詞羅馬拼音的日文讀音字典，只有在你同意後，才會從 Maven Central（repo1.maven.org）下載一次。
+它會連線至：YouTube Music 與 Google 的影片伺服器；PipePipe 的解碼服務（api.pipepipe.dev），該服務只會收到 YouTube 的播放器版本與經過加擾的串流參數值；Rymusix 自己的儲存庫，用來取得播放器設定表（raw.githubusercontent.com、cdn.jsdelivr.net）；以及為正在播放的歌曲提供歌詞的歌詞供應商。其他連線只會在你開啟相關功能時才會發生，例如用於日文歌詞羅馬拼音的日文讀音字典，只有在你同意後，才會從 Maven Central（repo1.maven.org）下載一次。
 
 有件事值得明白說清楚，因為這是應用程式唯一會將你自己檔案的相關資訊傳送出去的情況：掃描手機中的音樂時，若曲目檔案沒有內嵌封面，應用程式會在線上查詢其標題，以便找到圖片。已有封面的檔案絕不會被傳送。這項功能可以關閉，關閉後唯一的影響就是缺少的封面不會補上。
 
 <b>自由軟體</b>
 
-Blazify 採用 GNU General Public License v3.0 授權。其串流核心建立在 InnerTune、OuterTune 與 Metrolist 專案的成果之上（皆採用 GPL-3.0）；介面、主題、品牌設計與功能開發皆為原創。詳情請參閱原始碼儲存庫中的 NOTICE 檔案。
+Rymusix 採用 GNU General Public License v3.0 授權。其串流核心建立在 InnerTune、OuterTune 與 Metrolist 專案的成果之上（皆採用 GPL-3.0）；介面、主題、品牌設計與功能開發皆為原創。詳情請參閱原始碼儲存庫中的 NOTICE 檔案。
 
-Blazify 與 YouTube、Google LLC 或其任何關係企業均無關聯，亦未獲得其資助、授權或背書。
+Rymusix 與 YouTube、Google LLC 或其任何關係企業均無關聯，亦未獲得其資助、授權或背書。
 
-原始碼、版本發布與問題回報：https://github.com/rajendra7169/blazify
-網站：https://rajendra7169.github.io/blazify/
+原始碼、版本發布與問題回報：https://github.com/riynk/ry-musix
+網站：https://rajendra7169.github.io/rymusix/

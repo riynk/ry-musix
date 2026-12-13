@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.kugou"
+    namespace = "com.rymusix.kugou"
     compileSdk = 37
 
     defaultConfig {

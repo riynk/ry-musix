@@ -10,20 +10,20 @@
 # Without this, R8 assigns short names (e.g. `j`, `k`) to renamed classes in a non-deterministic
 # order, causing byte-for-byte differences between builds. This is required for F-Droid / IzzyOnDroid
 # Reproducible Build verification. Code shrinking (dead code removal) remains fully enabled.
-# Since Blazify is fully open-source, obfuscation provides no meaningful security benefit.
+# Since Rymusix is fully open-source, obfuscation provides no meaningful security benefit.
 -dontobfuscate
 
 # WebView JavaScript interfaces
--keepclassmembers class com.blazify.music.utils.cipher.CipherWebView {
+-keepclassmembers class com.rymusix.music.utils.cipher.CipherWebView {
     @android.webkit.JavascriptInterface public *;
 }
--keepclassmembers class com.blazify.music.utils.potoken.PoTokenWebView {
+-keepclassmembers class com.rymusix.music.utils.potoken.PoTokenWebView {
     @android.webkit.JavascriptInterface public *;
 }
 
 # Keep streaming utility classes
--keep class com.blazify.music.utils.cipher.** { *; }
--keep class com.blazify.music.utils.potoken.** { *; }
+-keep class com.rymusix.music.utils.cipher.** { *; }
+-keep class com.rymusix.music.utils.potoken.** { *; }
 
 # Keep coroutine continuation for WebView callbacks
 -keepclassmembers class * {
@@ -146,11 +146,11 @@
 
 ## Queue Persistence Rules
 # Keep queue-related classes to prevent serialization issues in release builds
--keep class com.blazify.music.models.PersistQueue { *; }
--keep class com.blazify.music.models.PersistPlayerState { *; }
--keep class com.blazify.music.models.QueueData { *; }
--keep class com.blazify.music.models.QueueType { *; }
--keep class com.blazify.music.playback.queues.** { *; }
+-keep class com.rymusix.music.models.PersistQueue { *; }
+-keep class com.rymusix.music.models.PersistPlayerState { *; }
+-keep class com.rymusix.music.models.QueueData { *; }
+-keep class com.rymusix.music.models.QueueType { *; }
+-keep class com.rymusix.music.playback.queues.** { *; }
 
 # Keep serialization methods for queue persistence
 -keepclassmembers class * implements java.io.Serializable {
@@ -165,7 +165,7 @@
 -keep interface com.yalantis.ucrop** { *; }
 
 ## Google Cast Rules
--keep class com.blazify.music.cast.** { *; }
+-keep class com.rymusix.music.cast.** { *; }
 -keep class com.google.android.gms.cast.** { *; }
 -keep class androidx.mediarouter.** { *; }
 
@@ -173,8 +173,8 @@
 -dontwarn com.google.re2j.**
 
 # Vibra fingerprint library
--keep class com.blazify.music.recognition.VibraSignature { *; }
--keepclassmembers class com.blazify.music.recognition.VibraSignature {
+-keep class com.rymusix.music.recognition.VibraSignature { *; }
+-keepclassmembers class com.rymusix.music.recognition.VibraSignature {
     native <methods>;
 }
 
@@ -189,26 +189,26 @@
 -dontwarn io.ktor.**
 
 ## Listen Together Protobuf
--keep class com.blazify.music.listentogether.proto.** { *; }
--keepclassmembers class com.blazify.music.listentogether.proto.** { *; }
+-keep class com.rymusix.music.listentogether.proto.** { *; }
+-keepclassmembers class com.rymusix.music.listentogether.proto.** { *; }
 
 ## Shazam Models
--keep class com.blazify.shazamkit.models.** { *; }
--keepclassmembers class com.blazify.shazamkit.models.** {
+-keep class com.rymusix.shazamkit.models.** { *; }
+-keepclassmembers class com.rymusix.shazamkit.models.** {
     *;
 }
 
 ## Discord RPC JNI
--keep class com.blazify.music.discord.DiscordRpcManager { *; }
--keepclassmembers class com.blazify.music.discord.DiscordRpcManager {
+-keep class com.rymusix.music.discord.DiscordRpcManager { *; }
+-keepclassmembers class com.rymusix.music.discord.DiscordRpcManager {
     native <methods>;
 }
 
 ## Kotlinx Serialization
 -keepattributes *Annotation*
--keepclassmembers class com.blazify.shazamkit.models.** {
+-keepclassmembers class com.rymusix.shazamkit.models.** {
     *** Companion;
 }
--keepclasseswithmembers class com.blazify.shazamkit.models.** {
+-keepclasseswithmembers class com.rymusix.shazamkit.models.** {
     kotlinx.serialization.KSerializer serializer(...);
 }

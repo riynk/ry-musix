@@ -1,4 +1,4 @@
-Blazify adalah pemutar musik untuk perangkat Android, dibuat dengan Kotlin dan Jetpack Compose. Aplikasi ini memutar musik dari YouTube Music sesuai keinginan Anda, menyimpan pilihan Anda untuk didengarkan offline saat tidak ada internet, dan menampilkan lirik seiring lagu dinyanyikan, tanpa iklan, tanpa gangguan, dan tanpa perlu akun. Jika mau, Anda bisa masuk dengan Google untuk rekomendasi lagu yang lebih baik, dan tidak ada pelacakan. Setiap layanan yang dihubungi aplikasi ini tercantum di bagian Privasi.
+Rymusix adalah pemutar musik untuk perangkat Android, dibuat dengan Kotlin dan Jetpack Compose. Aplikasi ini memutar musik dari YouTube Music sesuai keinginan Anda, menyimpan pilihan Anda untuk didengarkan offline saat tidak ada internet, dan menampilkan lirik seiring lagu dinyanyikan, tanpa iklan, tanpa gangguan, dan tanpa perlu akun. Jika mau, Anda bisa masuk dengan Google untuk rekomendasi lagu yang lebih baik, dan tidak ada pelacakan. Setiap layanan yang dihubungi aplikasi ini tercantum di bagian Privasi.
 
 <b>Mendengarkan</b>
 
@@ -47,17 +47,17 @@ Blazify adalah pemutar musik untuk perangkat Android, dibuat dengan Kotlin dan J
 
 <b>Privasi</b>
 
-Blazify tidak memiliki iklan, analitik, maupun pustaka pelacakan dalam bentuk apa pun. Masuk ke akun sepenuhnya opsional. Semuanya, kecuali pustaka YouTube Music pribadi Anda, berfungsi tanpa masuk.
+Rymusix tidak memiliki iklan, analitik, maupun pustaka pelacakan dalam bentuk apa pun. Masuk ke akun sepenuhnya opsional. Semuanya, kecuali pustaka YouTube Music pribadi Anda, berfungsi tanpa masuk.
 
-Aplikasi ini terhubung ke YouTube Music dan server video Google; ke dekoder PipePipe (api.pipepipe.dev), yang hanya menerima versi pemutar YouTube dan nilai stream yang diacak; ke repositori Blazify sendiri untuk tabel setelan pemutar (raw.githubusercontent.com, cdn.jsdelivr.net); dan ke penyedia lirik untuk lagu yang sedang diputar. Layanan lain hanya dihubungi jika Anda mengaktifkannya, seperti kamus cara baca bahasa Jepang untuk lirik Jepang yang diromanisasi, yang diunduh sekali dari Maven Central (repo1.maven.org) hanya setelah Anda menyetujuinya.
+Aplikasi ini terhubung ke YouTube Music dan server video Google; ke dekoder PipePipe (api.pipepipe.dev), yang hanya menerima versi pemutar YouTube dan nilai stream yang diacak; ke repositori Rymusix sendiri untuk tabel setelan pemutar (raw.githubusercontent.com, cdn.jsdelivr.net); dan ke penyedia lirik untuk lagu yang sedang diputar. Layanan lain hanya dihubungi jika Anda mengaktifkannya, seperti kamus cara baca bahasa Jepang untuk lirik Jepang yang diromanisasi, yang diunduh sekali dari Maven Central (repo1.maven.org) hanya setelah Anda menyetujuinya.
 
 Satu hal perlu disampaikan terus terang, karena inilah satu-satunya saat aplikasi mengirim informasi apa pun tentang file Anda sendiri ke mana pun: saat Anda memindai musik di ponsel, judul setiap lagu yang filenya tidak memiliki gambar sampul akan dicari secara online agar gambarnya bisa ditemukan. File yang sudah memiliki gambar sampul tidak pernah dikirim. Fitur ini bisa dinonaktifkan; satu-satunya akibatnya, sampul yang hilang tidak akan dicarikan.
 
 <b>Perangkat lunak bebas</b>
 
-Blazify dilisensikan di bawah GNU General Public License v3.0. Inti streaming-nya dibangun di atas karya proyek InnerTune, OuterTune, dan Metrolist, yang semuanya berlisensi GPL-3.0; antarmuka, tema, branding, dan pengembangan fiturnya adalah karya orisinal. Lihat file NOTICE di repositori kode sumber.
+Rymusix dilisensikan di bawah GNU General Public License v3.0. Inti streaming-nya dibangun di atas karya proyek InnerTune, OuterTune, dan Metrolist, yang semuanya berlisensi GPL-3.0; antarmuka, tema, branding, dan pengembangan fiturnya adalah karya orisinal. Lihat file NOTICE di repositori kode sumber.
 
-Blazify tidak berafiliasi dengan, didanai, diberi wewenang, atau didukung oleh YouTube, Google LLC, atau afiliasi mereka mana pun.
+Rymusix tidak berafiliasi dengan, didanai, diberi wewenang, atau didukung oleh YouTube, Google LLC, atau afiliasi mereka mana pun.
 
-Kode sumber, rilis, dan pelacak masalah: https://github.com/rajendra7169/blazify
-Situs web: https://rajendra7169.github.io/blazify/
+Kode sumber, rilis, dan pelacak masalah: https://github.com/riynk/ry-musix
+Situs web: https://rajendra7169.github.io/rymusix/

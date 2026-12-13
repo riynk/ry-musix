@@ -1,5 +1,5 @@
 name: 💡 Feature request
-description: Suggest something new for Blazify to do
+description: Suggest something new for Rymusix to do
 title: "[Feature] "
 labels: ["enhancement"]
 body:
@@ -8,12 +8,12 @@ body:
       value: |
         Good ideas often come from people who use the app every day, so thank you.
 
-        Before writing, have a quick look at the [roadmap ideas](https://github.com/rajendra7169/blazify/discussions/categories/ideas). If yours is already there, an upvote on it counts for more than a new request, because the most wanted ideas get built first.
+        Before writing, have a quick look at the [roadmap ideas](https://github.com/riynk/ry-musix/discussions/categories/ideas). If yours is already there, an upvote on it counts for more than a new request, because the most wanted ideas get built first.
 
   - type: textarea
     id: idea
     attributes:
-      label: What would you like Blazify to do?
+      label: What would you like Rymusix to do?
       placeholder: Let me import my playlists from Spotify.
     validations:
       required: true

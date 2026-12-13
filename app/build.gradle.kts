@@ -21,10 +21,10 @@ if (localPropertiesFile.exists()) {
 }
 
 val baseApplicationId = "com.rymusix.music"
-val applicationIdOverride = System.getenv("BLAZIFY_APPLICATION_ID")?.takeIf { it.isNotBlank() }
-val appNameOverride = System.getenv("BLAZIFY_APP_NAME")?.takeIf { it.isNotBlank() }
-val debugKeystorePathOverride = System.getenv("BLAZIFY_DEBUG_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
-val debugKeystorePassword = System.getenv("BLAZIFY_DEBUG_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+val applicationIdOverride = System.getenv("RYMUSIX_APPLICATION_ID")?.takeIf { it.isNotBlank() }
+val appNameOverride = System.getenv("RYMUSIX_APP_NAME")?.takeIf { it.isNotBlank() }
+val debugKeystorePathOverride = System.getenv("RYMUSIX_DEBUG_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+val debugKeystorePassword = System.getenv("RYMUSIX_DEBUG_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
 
 /**
  * Release signing credentials, from the environment or local.properties.
@@ -38,8 +38,8 @@ fun releaseSecret(name: String): String? =
 val releaseStorePassword = releaseSecret("STORE_PASSWORD")
 val releaseKeyAlias = releaseSecret("KEY_ALIAS")
 val releaseKeyPassword = releaseSecret("KEY_PASSWORD")
-val debugKeyAlias = System.getenv("BLAZIFY_DEBUG_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
-val debugKeyPassword = System.getenv("BLAZIFY_DEBUG_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+val debugKeyAlias = System.getenv("RYMUSIX_DEBUG_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
+val debugKeyPassword = System.getenv("RYMUSIX_DEBUG_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
 val persistentDebugKeystoreFile = file("persistent-debug.keystore")
 val workflowDebugKeystoreFile = debugKeystorePathOverride?.let(::file)
 
@@ -101,7 +101,7 @@ abstract class GenerateProtoTask : DefaultTask() {
 }
 
 android {
-    namespace = "com.blazify.music"
+    namespace = "com.rymusix.music"
     compileSdk = 37
 
     defaultConfig {
@@ -122,7 +122,7 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         }
 
-        // Blazify's Last.fm API account, read from local.properties (never committed) or the
+        // Rymusix's Last.fm API account, read from local.properties (never committed) or the
         // environment. Builds without it ask the user for their own key in Last.fm settings.
         val lastFmKey = localProperties.getProperty("LASTFM_API_KEY") ?: System.getenv("LASTFM_API_KEY") ?: ""
         val lastFmSecret = localProperties.getProperty("LASTFM_SECRET") ?: System.getenv("LASTFM_SECRET") ?: ""
@@ -137,8 +137,8 @@ android {
         buildConfigField("boolean", "FORCE_STAR_PROMPT", "${project.findProperty("forceStarPrompt") == "true"}")
         // Test copies only: offer a made-up update on every launch (-PforceUpdatePrompt=true).
         buildConfigField("boolean", "FORCE_UPDATE_PROMPT", "${project.findProperty("forceUpdatePrompt") == "true"}")
-        // Blazify's own Discord application, so friends see "Blazify" in your status
-        buildConfigField("Long", "DISCORD_APP_ID", "1564500874733297664L")
+        // No Rymusix Discord application is registered yet; the integration stays disabled.
+        buildConfigField("Long", "DISCORD_APP_ID", "0L")
     }
 
     flavorDimensions += listOf("variant")
@@ -418,7 +418,7 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.util)
     // Design-preview tooling only in debug builds: in a release it adds an exported
-    // PreviewActivity that any app could open, and Blazify uses none of it
+    // PreviewActivity that any app could open, and Rymusix uses none of it
     debugImplementation(libs.compose.ui.tooling)
     implementation(libs.compose.animation)
     implementation(libs.compose.reorderable)

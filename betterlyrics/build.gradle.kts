@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.betterlyrics"
+    namespace = "com.rymusix.betterlyrics"
     compileSdk = 37
 
     defaultConfig {
