@@ -934,15 +934,15 @@
     <string name="custom_color_hex">Hex</string>
     <string name="custom_color_hsv">H %1$d°  ·  S %2$d%%  ·  V %3$d%%</string>
     <string name="developer_heading">Kenali pengembangnya</string>
-    <string name="developer_role">Membuat Rymusix dari Kathmandu</string>
-    <string name="developer_role_short">Pengembang, Kathmandu</string>
+    <string name="developer_role">Pemelihara proyek Rymusix</string>
+    <string name="developer_role_short">Pemelihara proyek</string>
     <string name="developer_star">Bintang</string>
     <string name="update_check_idle">Ketuk untuk memeriksa</string>
     <string name="update_check_running">Memeriksa…</string>
     <string name="update_check_latest">Anda memakai versi terbaru</string>
     <string name="update_check_available">%1$s sudah tersedia. Ketuk untuk mendapatkannya</string>
     <string name="update_check_failed">Gagal memeriksa. Ketuk untuk mencoba lagi</string>
-    <string name="developer_bio">Saya membuat Rymusix sendiri, secara terbuka. Awalnya karena saya ingin pemutar musik yang tampilannya seperti yang saya bayangkan, dan orang-orang terus meminta salinannya. Isi tiap versi kebanyakan berasal dari hal yang orang laporkan rusak atau kurang.</string>
+    <string name="developer_bio">Rymusix adalah pemutar musik independen dan sumber terbuka yang dipelihara oleh riynk. Versi ini dikembangkan dengan identitas Rymusix dan berfokus pada pengalaman mendengarkan musik yang cepat dan personal. Terima kasih telah menggunakan aplikasi ini dan membantu proyeknya berkembang.</string>
     <string name="developer_website">Situs web</string>
     <string name="developer_github">GitHub</string>
     <string name="sleep_timer_stop_music_after">Hentikan musik setelah</string>
@@ -1016,7 +1016,7 @@
     <string name="no_recently_played">Belum ada lagu yang baru diputar.</string>
     <string name="no_recommendations">Belum ada rekomendasi.</string>
     <string name="about_developer_role">Pengembang</string>
-    <string name="about_me_body">Saya Rajendra Pandey, pengembang aplikasi independen dari Nepal yang senang mengubah ide menjadi pengalaman sehari-hari yang rapi. Rymusix adalah versi saya tentang streaming musik — cepat, indah, dan personal — dibuat dari awal dengan Kotlin dan Jetpack Compose. Saya peduli pada detail kecil yang membuat aplikasi terasa mudah, dan saya terus mengutak-atiknya agar makin baik. Terima kasih sudah ada di sini dan membiarkan karya saya menjadi bagian dari hari Anda.</string>
+    <string name="about_me_body">Rymusix adalah pemutar musik independen dan sumber terbuka yang dipelihara oleh riynk. Versi ini dikembangkan dengan identitas Rymusix dan berfokus pada pengalaman mendengarkan musik yang cepat dan personal. Terima kasih telah menggunakan aplikasi ini dan membantu proyeknya berkembang.</string>
     <string name="buy_me_a_coffee">Traktir saya kopi</string>
     <string name="coffee_dialog_subtitle">Pindai kode untuk mendukung Rymusix</string>
     <string name="made_with_love">Made with ❤️ by riynk</string>
