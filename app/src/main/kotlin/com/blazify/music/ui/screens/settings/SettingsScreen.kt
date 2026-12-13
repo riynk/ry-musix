@@ -12,9 +12,6 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -87,8 +85,11 @@ import com.blazify.music.utils.rememberEnumPreference
 import com.blazify.music.utils.rememberPreference
 import com.blazify.music.viewmodels.HomeViewModel
 import com.blazify.innertube.utils.parseCookieString
+import coil3.compose.AsyncImage
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.layout.fillMaxSize
 
 private class SettingRow(
     val icon: Int,
@@ -194,9 +195,6 @@ fun SettingsScreen(
             add(SettingRow(R.drawable.info, stringResource(R.string.about), stringResource(R.string.hint_about), badge = hasUpdate) {
                 navController.navigate("settings/about")
             })
-            add(SettingRow(R.drawable.celebration, stringResource(R.string.whats_new), stringResource(R.string.hint_whats_new)) {
-                navController.navigate("settings/whats_new")
-            })
             add(SettingRow(R.drawable.newspaper, stringResource(R.string.changelog), stringResource(R.string.hint_changelog)) {
                 showChangelog.value = true
             })
@@ -225,13 +223,11 @@ fun SettingsScreen(
         Spacer(Modifier.windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top)))
         Spacer(Modifier.height(8.dp))
 
-        // The same card as the account sheet: the accounts on this phone, adding one and
-        // logging out, all from here.
-        AccountCard(
+        ProfileHeader(
+            name = accountName.takeIf { it.isNotBlank() && isLoggedIn } ?: stringResource(R.string.guest),
+            imageUrl = accountImageUrl.takeIf { isLoggedIn },
             isLoggedIn = isLoggedIn,
-            name = accountName,
-            photo = accountImageUrl,
-            onAddAccount = { navController.navigate("login") },
+            onClick = { navController.navigate(if (isLoggedIn) "account" else "login") },
         )
         Spacer(Modifier.height(12.dp))
 
@@ -298,7 +294,45 @@ fun SettingsScreen(
     }
 
     if (showBugReport) {
-        BugReportDialog(onDismiss = { showBugReport = false })
+        AlertDialog(
+            onDismissRequest = { showBugReport = false },
+            icon = { Icon(painterResource(R.drawable.bug_report), null) },
+            title = { Text(stringResource(R.string.report_problem)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.report_problem_body))
+                    Spacer(Modifier.height(14.dp))
+                    // Shown rather than merely attached. Nothing about someone's
+                    // device should leave without them having seen it first.
+                    Text(
+                        text = BugReport.details(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(18.dp))
+                    // Email first: it is the only one of the three that asks
+                    // nothing of somebody who just wants to say it is broken.
+                    ReportChoice(stringResource(R.string.report_problem_email)) {
+                        showBugReport = false
+                        BugReport.email(context)
+                    }
+                    ReportChoice(stringResource(R.string.report_problem_open)) {
+                        showBugReport = false
+                        uriHandler.openUri(BugReport.issueUrl())
+                    }
+                    ReportChoice(stringResource(R.string.report_problem_copy)) {
+                        showBugReport = false
+                        BugReport.copyDetails(context)
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showBugReport = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
     }
 
     TopAppBar(
@@ -367,6 +401,74 @@ private fun BlazeSettingRow(row: SettingRow, colorIndex: Int) {
             }
             Text(
                 text = row.subtitle,
+                fontSize = 12.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Icon(
+            painter = painterResource(R.drawable.navigate_next),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+@Composable
+private fun ProfileHeader(name: String, imageUrl: String?, isLoggedIn: Boolean, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .clickable(onClick = onClick)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.06f),
+                    ),
+                ),
+            )
+            .padding(14.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(46.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (imageUrl != null) {
+                AsyncImage(
+                    model = imageUrl,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                Icon(
+                    painter = painterResource(R.drawable.person),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = name,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(if (isLoggedIn) R.string.manage_account else R.string.tap_to_sign_in),
                 fontSize = 12.5.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -520,90 +622,6 @@ private fun openDefaultLinksSettings(context: Context) {
     }
 }
 
-
-/**
- * Report a problem: one tap says what is wrong, and the report carries the rest (the sound setup
- * right now, the player, settings and the app's recent log), so even an empty message is useful.
- * Everything that would be sent can be read here first.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun BugReportDialog(onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
-    var kind by rememberSaveable { mutableStateOf<BugReport.Kind?>(null) }
-    var showAll by rememberSaveable { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = { Icon(painterResource(R.drawable.bug_report), null) },
-        title = { Text(stringResource(R.string.report_problem)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.report_problem_what))
-                Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BugReport.Kind.entries.forEach { k ->
-                        FilterChip(
-                            selected = kind == k,
-                            onClick = { kind = if (kind == k) null else k },
-                            label = { Text(stringResource(k.label)) },
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.report_problem_body),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                // Shown rather than merely attached. Nothing about someone's
-                // device should leave without them having seen it first.
-                TextButton(onClick = { showAll = !showAll }, contentPadding = PaddingValues(horizontal = 0.dp)) {
-                    Text(stringResource(if (showAll) R.string.report_problem_hide else R.string.report_problem_show))
-                }
-                if (showAll) {
-                    val text = remember(kind) { BugReport.report(context, kind) }
-                    Text(
-                        text = text,
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp, lineHeight = 13.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                } else {
-                    Text(
-                        text = BugReport.details(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(Modifier.height(14.dp))
-                // Email first: it is the only one of the three that asks
-                // nothing of somebody who just wants to say it is broken.
-                ReportChoice(stringResource(R.string.report_problem_email)) {
-                    onDismiss()
-                    BugReport.email(context, kind)
-                }
-                ReportChoice(stringResource(R.string.report_problem_copy)) {
-                    onDismiss()
-                    BugReport.copyDetails(context, kind)
-                    Toast.makeText(context, R.string.report_problem_copied, Toast.LENGTH_LONG).show()
-                }
-                ReportChoice(stringResource(R.string.report_problem_open)) {
-                    onDismiss()
-                    // The form cannot take the whole log in its link; it is on the clipboard to paste.
-                    BugReport.copyDetails(context, kind)
-                    Toast.makeText(context, R.string.report_problem_paste_in_issue, Toast.LENGTH_LONG).show()
-                    uriHandler.openUri(BugReport.issueUrl())
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(android.R.string.cancel))
-            }
-        },
-    )
-}
 
 @Composable
 private fun ReportChoice(

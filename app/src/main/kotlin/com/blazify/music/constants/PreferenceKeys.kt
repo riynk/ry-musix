@@ -24,12 +24,6 @@ val StarPromptLastDayKey = stringPreferencesKey("starPromptLastDay")
 val StarPromptNextAtKey = longPreferencesKey("starPromptNextAt")
 val StarPromptAsksKey = intPreferencesKey("starPromptAsks")
 val StarPromptDoneKey = booleanPreferencesKey("starPromptDone")
-val StarPromptFirstSeenKey = longPreferencesKey("starPromptFirstSeen")
-val StarPromptShownKey = intPreferencesKey("starPromptShown")
-val StarPromptLastShownKey = longPreferencesKey("starPromptLastShown")
-// The star is asked per version: the version the asks belong to and when it was first opened.
-val StarPromptVersionKey = intPreferencesKey("starPromptVersion")
-val StarPromptVersionSinceKey = longPreferencesKey("starPromptVersionSince")
 // Empty means every folder, which is what someone means before they have said otherwise.
 val LocalMusicFoldersKey = stringSetPreferencesKey("localMusicFolders")
 
@@ -84,7 +78,6 @@ val UseNewPlayerDesignKey = booleanPreferencesKey("useNewPlayerDesign")
 val PlayerDesignKey = stringPreferencesKey("playerDesign")
 val UseNewMiniPlayerDesignKey = booleanPreferencesKey("useNewMiniPlayerDesign")
 val MiniPlayerDesignKey = stringPreferencesKey("miniPlayerDesign")
-val FestivalTouchesKey = booleanPreferencesKey("festivalTouches")
 val HidePlayerThumbnailKey = booleanPreferencesKey("hidePlayerThumbnail")
 val CropAlbumArtKey = booleanPreferencesKey("cropAlbumArt")
 
@@ -183,9 +176,6 @@ val AudioNormalizationKey = booleanPreferencesKey("audioNormalization")
 
 val LoudnessLevelKey = stringPreferencesKey("loudnessLevel")
 
-/** 3D sound in the player: off, Surround or 8D (see eq.audio.SpatialSound). */
-val SpatialSoundKey = stringPreferencesKey("spatialSound")
-
 enum class LoudnessLevel(
     val targetLufs: Float
 ) {
@@ -270,9 +260,6 @@ val ListenTogetherSessionTimestampKey = longPreferencesKey("listenTogetherSessio
 
 val LastFMSessionKey = stringPreferencesKey("lastfmSession")
 val LastFMUsernameKey = stringPreferencesKey("lastfmUsername")
-// The user's own Last.fm API account, for builds that ship without Blazify's (F-Droid)
-val LastFMUserApiKeyKey = stringPreferencesKey("lastfmUserApiKey")
-val LastFMUserSecretKey = stringPreferencesKey("lastfmUserSecret")
 val EnableLastFMScrobblingKey = booleanPreferencesKey("lastfmScrobblingEnable")
 val LastFMUseNowPlaying = booleanPreferencesKey("lastfmUseNowPlaying")
 
@@ -337,15 +324,11 @@ val QuickPicksKey = stringPreferencesKey("discover")
 val PreferredLyricsProviderKey = stringPreferencesKey("lyricsProvider")
 val LyricsProviderOrderKey = stringPreferencesKey("lyricsProviderOrder")
 val SimpMusicMigrationDoneKey = booleanPreferencesKey("simpMusicMigrationDone")
+val QueueEditLockKey = booleanPreferencesKey("queueEditLock")
 val ShowWrappedCardKey = booleanPreferencesKey("show_wrapped_card")
 // The Wrapped year that has been opened, so each new Wrapped gets its own card.
 val WrappedSeenYearKey = intPreferencesKey("wrapped_seen_year")
 val LastSeenVersionKey = stringPreferencesKey("lastSeenVersion")
-
-// The version the What's new page was last shown for, or skipped for on purpose. Its own key:
-// LastSeenVersionKey is rewritten early at every start, so it cannot tell whether a new
-// version has been seen.
-val WhatsNewSeenVersionKey = stringPreferencesKey("whatsNewSeenVersion")
 
 /**
  * The release somebody has already been offered and waved away.
@@ -355,11 +338,6 @@ val WhatsNewSeenVersionKey = stringPreferencesKey("whatsNewSeenVersion")
  * next release asks again exactly once.
  */
 val UpdateDeclinedVersionKey = stringPreferencesKey("updateDeclinedVersion")
-// When the offer of UpdateDeclinedVersionKey was put off, the version it reminded about once
-// more after a week, and the version a notification was last posted for.
-val UpdateDeclinedAtKey = longPreferencesKey("updateDeclinedAt")
-val UpdateRemindedVersionKey = stringPreferencesKey("updateRemindedVersion")
-val UpdateNotifiedVersionKey = stringPreferencesKey("updateNotifiedVersion")
 val RandomizeHomeOrderKey = booleanPreferencesKey("randomizeHomeOrder")
 
 val ShowLikedPlaylistKey = booleanPreferencesKey("show_liked_playlist")
@@ -565,8 +543,6 @@ val LyricsScrollKey = booleanPreferencesKey("lyricsScrollKey")
 val HideStatusBarOnFullscreenKey = booleanPreferencesKey("hideStatusBarOnFullscreen")
 val LyricsRomanizeAsMainKey = booleanPreferencesKey("lyricsRomanizeAsMain")
 val LyricsRomanizeCyrillicByLineKey = booleanPreferencesKey("lyricsRomanizeCyrillicByLine")
-// "Not now" on the Japanese dictionary prompt in lyrics; it can still be downloaded in settings
-val JapaneseDictionaryDeclinedKey = booleanPreferencesKey("japaneseDictionaryDeclined")
 val OpenRouterApiKey = stringPreferencesKey("openRouterApiKey")
 val AiProviderKey = stringPreferencesKey("aiProvider")
 val OpenRouterBaseUrlKey = stringPreferencesKey("openRouterBaseUrl")
@@ -643,7 +619,6 @@ val InnerTubeCookieKey = stringPreferencesKey("innerTubeCookie")
 val AccountNameKey = stringPreferencesKey("accountName")
 val AccountEmailKey = stringPreferencesKey("accountEmail")
 val AccountChannelHandleKey = stringPreferencesKey("accountChannelHandle")
-val SavedAccountsKey = stringPreferencesKey("savedAccounts")
 val UseLoginForBrowse = booleanPreferencesKey("useLoginForBrowse")
 
 val LanguageCodeToName =
@@ -860,8 +835,3 @@ enum class NavBarStyle {
 
 // First-run onboarding (shown once until completed/skipped).
 val OnboardingCompletedKey = booleanPreferencesKey("onboardingCompleted")
-
-// What Home plays when there is no connection: each kind of saved song can be left out.
-val OfflineHomeCachedKey = booleanPreferencesKey("offlineHomeCached")
-val OfflineHomeDownloadedKey = booleanPreferencesKey("offlineHomeDownloaded")
-val OfflineHomeDeviceKey = booleanPreferencesKey("offlineHomeDevice")

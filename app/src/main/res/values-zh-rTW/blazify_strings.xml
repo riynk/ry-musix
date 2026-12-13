@@ -387,7 +387,7 @@
     <string name="discord_activity_listening">聆聽</string>
     <string name="discord_activity_playing">玩耍</string>
     <string name="discord_activity_type">活動類型</string>
-    <string name="discord_information_warning">Blazify 使用 Discord 公開的 OAuth2 與 Gateway API 來分享你正在聽的音樂。授權透過本機瀏覽器工作階段完成，取得代碼後會自動關閉，不會傳送任何內容到第三方伺服器。你的權杖以加密設定儲存在這部裝置上，絕不會被分享。Blazify 會直接連線到 wss://gateway.discord.gg 發布你的動態，且只要求最低必要的權限（sdk.social_layer_presence）。</string>
+    <string name="discord_information_warning">此功能使用 KizzyRPC 庫連接到 Discord 網關並設定您的 Rich Presence 狀態。雖然目前尚未發現因類似使用而被封鎖的情況，但此方法並非 Discord 官方支持，可能被視為違反服務條款。您的令牌將在本地提取，絕不會發送到第三方伺服器。請自行斟酌是否繼續操作。</string>
     <string name="discord_button_2">按鈕 2</string>
     <string name="discord_button_1">按鈕 1</string>
     <string name="discord_buttons">按鈕</string>
@@ -554,7 +554,7 @@
     <string name="wrapped_ready_title">你的年度總結已準備好！</string>
     <string name="wrapped_ready_subtitle">是時候看看你今年最喜歡什麼了…</string>
     <string name="wrapped_thank_you">謝謝聆聽!</string>
-    <string name="wrapped_special_thanks">用 ❤️ 為音樂愛好者打造</string>
+    <string name="wrapped_special_thanks">特別感謝 MO Agamy 創建了 Blazify</string>
     <string name="wrapped_close">關閉年度總結</string>
     <string name="wrapped_playlist_title">您的 %s 年度總結</string>
     <string name="wrapped_create_playlist">建立播放清單</string>
@@ -609,7 +609,7 @@
     <string name="widget_recognizer_channel_name">音樂識別</string>
     <string name="widget_recognizer_channel_desc">在小工具辨識歌曲時顯示通知</string>
     <string name="widget_recognizer_notification_text">錄製音訊以識別歌曲…</string>
-    <string name="listen_together">Blaze Together</string>
+    <string name="listen_together">一起聆聽</string>
     <string name="listen_together_server_url">伺服器 URL</string>
     <string name="listen_together_choose_server">選擇伺服器</string>
     <string name="listen_together_custom_server">自訂伺服器</string>
@@ -638,16 +638,16 @@
     <string name="listen_together_auto_approval_suggestions">自動批准歌曲推薦</string>
     <string name="listen_together_auto_approval_suggestions_desc">自動批准並接收客人並加入播列表</string>
     <string name="listen_together_sync_volume_desc">訪客的音量將與主持人的音量同步</string>
-    <string name="listen_together_in_top_bar">在頂部欄中Blaze Together</string>
-    <string name="listen_together_in_top_bar_desc">在頂部應用程式列中顯示“Blaze Together”，而不是在導覽列中顯示</string>
+    <string name="listen_together_in_top_bar">在頂部欄中一起聆聽</string>
+    <string name="listen_together_in_top_bar_desc">在頂部應用程式列中顯示“一起聆聽”，而不是在導覽列中顯示</string>
     <string name="listen_together_description">與好友即時一起聽音樂。創建房間成為主持人，或使用代碼加入現有房間</string>
-    <string name="listen_together_background_disconnect_note">注意：當您已連接但不在房間中時，Blaze Together 會在背景運行 30 分鐘後斷開連接以節省電量</string>
-    <string name="listen_together_not_configured">Blaze Together 尚未設定。請在「Blaze Together」&gt;「設定」&gt;「伺服器 URL」中設定伺服器網址</string>
+    <string name="listen_together_background_disconnect_note">注意：當您已連接但不在房間中時，Listen Together 會在背景運行 30 分鐘後斷開連接以節省電量</string>
+    <string name="listen_together_not_configured">Listen Together 尚未設定。請在「設定」→「整合」→「Listen Together」中設定伺服器 URL</string>
     <string name="listen_together_suggestion_received">%1$s 請求 %2$s</string>
     <string name="listen_together_suggestion_sent">建議已發送給主持人！</string>
     <string name="listen_together_join_request_notification">%1$s 想加入房間</string>
-    <string name="listen_together_notification_channel_name">Blaze Together</string>
-    <string name="listen_together_notification_channel_desc">「Blaze Together」活動通知</string>
+    <string name="listen_together_notification_channel_name">一起聆聽</string>
+    <string name="listen_together_notification_channel_desc">「一起聆聽」活動通知</string>
     <string name="listen_together_room_created">房間已建立：%s</string>
     <string name="listen_together_cannot_edit_username_in_room">在房間內無法編輯使用者名稱</string>
     <string name="waiting_for_approval">等待主持人批准</string>
@@ -706,7 +706,7 @@
     <string name="transparent">透明的</string>
     <string name="mini_player_background_not_available">停用新迷你播放器後，此功能無法使用</string>
     <string name="your_daily_discover">你的每天新發現</string>
-    <string name="together">Blaze Together</string>
+    <string name="together">一起聆聽</string>
     <string name="listen_together_sync_volume">同步主持人音量</string>
     <string name="copy_all_lyrics">複製所有歌詞</string>
     <string name="change">更改</string>
@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">要轉成羅馬拼音的語言</string>
     <string name="report_problem">回報問題</string>
     <string name="hint_report_problem">有什麼不正常嗎？告訴我</string>
-    <string name="report_problem_body">你不需要寫任何內容。報告包含你的版本和手機資訊、目前的聲音設定以及應用程式最近的日誌，光靠它就能找出問題。連結和帳號不會包含在內，只有你親自送出，才會送出任何內容。</string>
+    <string name="report_problem_body">描述發生了什麼事，它會連同下方的詳細資料一起送出，這樣就沒人需要再問你用的是哪個版本。</string>
     <string name="report_problem_email">用電子郵件寄出</string>
     <string name="report_problem_open">開啟問題追蹤頁面</string>
     <string name="report_problem_copy">複製到剪貼簿</string>
@@ -1096,7 +1096,7 @@
     <string name="social_instagram">Instagram</string>
     <string name="settings_group_connections">連結</string>
     <string name="hint_integrations">Discord Rich Presence、Last.fm 記錄</string>
-    <string name="hint_together_settings">Blaze Together的同步和房間設定</string>
+    <string name="hint_together_settings">一起聆聽的同步和房間設定</string>
     <string name="guest">訪客</string>
     <string name="manage_account">管理你的帳戶</string>
     <string name="tap_to_sign_in">輕觸以登入</string>
@@ -1185,366 +1185,4 @@
     <string name="home_search_hint">搜尋歌曲、專輯、藝人…</string>
     <string name="reconnect">重新連線</string>
     <string name="no_recognition_history">沒有辨識記錄</string>
-    <string name="import_spotify">從 Spotify 匯入</string>
-    <string name="sponsorblock">略過不是歌曲的部分</string>
-    <string name="listenbrainz_integration">ListenBrainz</string>
-    <string name="repeat_times">指定次數重複播放</string>
-    <string name="repeat_times_hint">將歌曲重複播放指定的次數，然後繼續往下播</string>
-    <string name="repeat_times_left">還剩 %1$d 次</string>
-    <string name="repeat_times_choose">還要重複幾次？</string>
-    <string name="repeat_times_stop">停止重複播放</string>
-    <plurals name="repeat_times_count">
-        <item quantity="other">%1$d 次</item>
-    </plurals>
-    <string name="listenbrainz_scrobbling">將我的收聽紀錄傳送到 ListenBrainz</string>
-    <string name="listenbrainz_desc">由 MusicBrainz 團隊經營的開放式收聽紀錄，資料歸你所有，隨時都能帶走。</string>
-    <string name="listenbrainz_signed_in">正在以 %1$s 的身分傳送</string>
-    <string name="listenbrainz_token">使用者權杖</string>
-    <string name="listenbrainz_token_hint">從 ListenBrainz 的設定頁面複製使用者權杖，然後貼到這裡。</string>
-    <string name="listenbrainz_checking">正在檢查權杖…</string>
-    <string name="listenbrainz_refused">ListenBrainz 不接受這個權杖。</string>
-    <string name="listenbrainz_save">檢查並儲存</string>
-    <string name="listenbrainz_save_desc">傳送任何內容前，先確認權杖可以使用</string>
-    <string name="listenbrainz_get_token">取得權杖</string>
-    <string name="listenbrainz_get_token_desc">開啟 ListenBrainz 設定頁面</string>
-    <string name="listenbrainz_forget">移除這個權杖</string>
-    <string name="listenbrainz_forget_desc">停止傳送，並從這支手機刪除權杖</string>
-    <string name="sponsorblock_desc">使用 SponsorBlock 社群的標記，略過音樂影片中的談話、片尾名單和贊助廣告。Blazify 只用代碼的前幾個字元查詢，因此伺服器永遠不會知道你在播放什麼。</string>
-    <string name="sponsorblock_categories">要略過的內容</string>
-    <string name="sponsorblock_non_music">所有非音樂內容</string>
-    <string name="sponsorblock_sponsor">贊助廣告</string>
-    <string name="sponsorblock_self_promotion">自我宣傳</string>
-    <string name="sponsorblock_intro">片頭</string>
-    <string name="sponsorblock_outro">片尾和演職人員名單</string>
-    <string name="import_action">匯入</string>
-    <string name="open_playlist">開啟播放清單</string>
-    <string name="import_spotify_link">Spotify 播放清單連結</string>
-    <string name="import_spotify_hint">在 Spotify 開啟播放清單，輕觸「分享」，再輕觸「複製連結」。播放清單必須設為公開。</string>
-    <string name="import_spotify_reading">正在讀取播放清單…</string>
-    <string name="import_spotify_progress">正在尋找第 %1$d 首，共 %2$d 首…</string>
-    <string name="import_spotify_done">在 %2$d 首歌曲中找到 %1$d 首。</string>
-    <string name="import_spotify_missing">找不到：%1$s</string>
-    <string name="import_spotify_only_hundred">Spotify 只會分享播放清單的前 100 首歌曲，之後的歌曲沒有匯入。</string>
-    <string name="import_spotify_failed">無法讀取這個播放清單。請檢查連結，並確認播放清單已設為公開。</string>
-    <string name="genres">類型</string>
-    <string name="all_genres">所有類型</string>
-    <string name="fewer_genres">收合類型</string>
-    <string name="lyrics_sources">來源</string>
-    <string name="home_for_you">為你推薦</string>
-    <string name="japanese_dict_title">日文讀音字典</string>
-    <string name="japanese_dict_needed">下載後即可用羅馬拼音顯示日文歌詞（%1$d MB，只需一次）</string>
-    <string name="japanese_dict_installed">已下載，日文歌詞可以用羅馬拼音顯示</string>
-    <string name="japanese_dict_downloading">下載中… %1$d%%</string>
-    <string name="japanese_dict_failed">下載沒有完成。請檢查網路連線後再試一次</string>
-    <string name="japanese_dict_prompt">要用羅馬拼音顯示日文歌詞嗎？這會一次下載 %1$d MB。</string>
-    <string name="japanese_dict_download">下載</string>
-    <string name="japanese_dict_not_now">以後再說</string>
-    <string name="lastfm_own_key">你的 Last.fm API 金鑰</string>
-    <string name="lastfm_own_key_set">已新增</string>
-    <string name="lastfm_own_key_missing">登入前需要設定</string>
-    <string name="lastfm_own_key_explain">這個版本的 Blazify 沒有內建 Last.fm 金鑰。在 Last.fm 免費建立一組大約只要兩分鐘，然後把 API 金鑰和共用密鑰貼到這裡。</string>
-    <string name="lastfm_own_key_create">在 Last.fm 建立金鑰</string>
-    <string name="lastfm_api_key">API 金鑰</string>
-    <string name="lastfm_shared_secret">共用密鑰</string>
-    <string name="lastfm_own_key_invalid">請貼上兩個值，每個都是 32 個英文字母和數字</string>
-    <string name="queue_plays_next">接著播放 %s</string>
-    <string name="repeat">重複播放</string>
-    <string name="copy_link_hint">這首歌在 YouTube Music 上的連結</string>
-    <string name="add_to_library_hint">保存到你的媒體庫</string>
-    <string name="remove_from_library_hint">從你的媒體庫移除</string>
-    <string name="listen_together_song_hint">在房間裡和朋友同步播放</string>
-    <string name="listen_together_host_not_allowed">這個伺服器目前還不允許 Blazify 建立房間。你仍然可以加入別人建立的房間。</string>
-    <string name="song_not_found">找不到歌曲</string>
-    <string name="song_not_found_hint">請把手機靠近音樂，等到有歌聲或旋律清楚的段落時再試一次。</string>
-    <string name="finding_the_song">正在尋找歌曲…</string>
-    <string name="block_artist">封鎖 %1$s</string>
-    <string name="block_artist_hint">對方的歌曲不會再出現在推薦、電台、首頁或搜尋中</string>
-    <string name="unblock_artist">解除封鎖 %1$s</string>
-    <string name="unblock_artist_hint">讓對方的歌曲再次出現</string>
-    <string name="artist_blocked">除非你自己選擇，否則不會再聽到 %1$s</string>
-    <string name="artist_unblocked">%1$s 的歌曲可以再次出現了</string>
-    <string name="blocked_artists">已封鎖的藝人</string>
-    <string name="blocked_artists_desc">你選擇不想聽到的藝人</string>
-    <string name="jump_to_playing">跳到正在播放</string>
-    <string name="share_playlist">分享播放清單</string>
-    <string name="share_playlist_ways">連結或可用相機掃描的條碼</string>
-    <string name="share_playlist_hint">任何有 Blazify 的人都能開啟並保存這個播放清單。歌曲資訊直接包含在連結中，不會經過任何網站。</string>
-    <string name="shared_playlist_title">要保存這個播放清單嗎？</string>
-    <string name="shared_playlist_kept">已保存 %2$d 首中的 %1$d 首歌曲</string>
-    <string name="shared_playlist_failed">無法保存這個播放清單</string>
-    <string name="share_playlist_trimmed">一個連結最多只能放 %1$d 首歌曲，所以最後 %2$d 首沒有包含在內。</string>
-    <string name="blocked_artists_empty">沒有已封鎖的藝人。在藝人或歌曲的選單中選擇「封鎖」即可封鎖。</string>
-    <string name="about_open_source">以 GPL-3.0 授權的免費開放原始碼軟體</string>
-    <string name="player_design_video">影片封面</string>
-    <string name="video_on_mobile_title">你正在使用行動數據</string>
-    <string name="video_on_mobile_desc">影片比封面圖片耗用多得多的數據，因此改為顯示封面圖片。無論如何，歌曲都會繼續播放。</string>
-    <string name="video_on_mobile_switch">使用行動數據時播放影片</string>
-    <string name="video_on_mobile_switch_desc">適用於影片封面播放器。影片比封面圖片耗用多得多的數據</string>
-    <string name="local_music_reason">原因：%1$s</string>
-    <plurals name="shared_playlist_body">
-        <item quantity="other">有人與你分享了 %1$s，共 %2$d 首歌曲。</item>
-    </plurals>
-    <string name="sync_lyrics_title">同步歌詞</string>
-    <string name="sync_lyrics_menu_desc">隨著歌曲播放輕觸，為每一行設定時間</string>
-    <string name="sync_lyrics_hint">在每一行開始時輕觸</string>
-    <string name="sync_lyrics_tap">輕觸</string>
-    <string name="sync_lyrics_restart">重新開始</string>
-    <string name="sync_lyrics_progress">%1$d / %2$d 行</string>
-    <string name="sync_lyrics_done">每一行都已設定時間。儲存後即可保留。</string>
-    <string name="sync_lyrics_saved">歌詞已同步</string>
-    <string name="sync_lyrics_other_song">播放這首歌才能同步它的歌詞</string>
-    <string name="sync_lyrics_leave">不儲存就離開？</string>
-    <string name="sync_lyrics_leave_desc">你輕觸記下的時間將會遺失。</string>
-    <string name="sync_lyrics_leave_confirm">離開</string>
-    <string name="queue_selection">已選取的歌曲</string>
-    <string name="offline_mix">已儲存在這支手機</string>
-    <string name="offline_mix_empty">沒有網路連線，這支手機上也還沒有儲存歌曲。下載歌曲即可離線收聽。</string>
-    <string name="accounts_and_channels">帳號和頻道</string>
-    <string name="accounts_restart_note">Blazify 會以你選擇的帳號重新啟動，並載入該帳號的播放清單和媒體庫。你下載的內容會保留。</string>
-    <string name="accounts_channels_heading">這個帳號的頻道</string>
-    <string name="accounts_other_heading">其他帳號</string>
-    <string name="accounts_add_another">新增其他帳號</string>
-    <string name="accounts_remove">從這支手機移除</string>
-    <string name="accounts_remove_title">要從這支手機移除 %1$s 嗎？</string>
-    <string name="accounts_remove_text">若要在這裡再次使用此帳戶，需要重新登入。Google 帳戶本身不會有任何變更。</string>
-    <string name="accounts_remove_confirm">移除</string>
-    <string name="accounts_choose_channel">選擇頻道</string>
-    <string name="accounts_choose_channel_note">你的播放清單和媒體庫會來自所選的頻道。之後可以在帳號中變更。</string>
-    <string name="accounts_switching">正在切換…</string>
-    <string name="accounts_expired">這個帳號已登出。請重新新增後再使用。</string>
-    <string name="removed_song_from_queue">已從播放佇列中移除「%s」</string>
-    <string name="downloading_tap_to_stop">下載中… 輕觸即可停止</string>
-    <string name="stop_downloading_title">要停止下載嗎？</string>
-    <string name="stop_downloading_text">等待中或下載中的歌曲會停止下載。已下載完成的歌曲會保留在手機上。</string>
-    <string name="stop_downloading_confirm">停止</string>
-    <string name="keep_downloading">繼續下載</string>
-    <string name="signing_in">正在登入…</string>
-    <string name="accounts_add_account">新增帳號</string>
-    <string name="accounts_sign_in_hint">使用 Google 登入以查看播放清單和媒體庫</string>
-    <string name="accounts_tap_to_manage">你的帳號、頻道和同步</string>
-    <string name="update_card_title">有可用的更新</string>
-    <string name="update_card_text">Blazify %1$s 已可下載</string>
-    <plurals name="accounts_more_saved">
-        <item quantity="other">這支手機上還有 %1$d 個帳號</item>
-    </plurals>
-    <string name="mini_player_buttons">按鈕</string>
-    <string name="mini_player_buttons_desc">三個按鈕，由左至右。先點一個位置，再選要放在那裡的按鈕；選已在使用的按鈕時，兩者會互換位置。</string>
-    <string name="mini_player_buttons_reset">重設</string>
-    <string name="festival_greeting_tihar">蒂哈爾節快樂</string>
-    <string name="festival_greeting_diwali">排燈節快樂</string>
-    <string name="festival_wish_lights">願光明、愛與音樂伴你和家人</string>
-    <string name="festival_touches">節日裝扮</string>
-    <string name="festival_touches_desc">在你所在國家的重大節日，Blazify 標誌會換上節日裝扮。輕觸它一起慶祝。</string>
-    <string name="festival_greeting_christmas">聖誕快樂</string>
-    <string name="festival_greeting_new_year">新年快樂</string>
-    <string name="festival_greeting_music_day">世界音樂日快樂</string>
-    <string name="festival_greeting_holi">灑紅節快樂</string>
-    <string name="festival_greeting_dashain">德賽節快樂</string>
-    <string name="festival_greeting_lunar_new_year">農曆新年快樂</string>
-    <string name="festival_greeting_eid">開齋節快樂</string>
-    <string name="festival_turn_off">關閉節日模式</string>
-    <string name="festival_wish_joy">願歡樂、愛與音樂伴你和家人</string>
-    <string name="festival_turned_off">節日模式已關閉。可在 外觀與風格 › 首頁 中重新開啟。</string>
-    <string name="artist_latest_release">最新發行</string>
-    <string name="artist_you_and">你和%1$s</string>
-    <string name="star_prompt_title_short">喜歡 Blazify 嗎？</string>
-    <string name="star_prompt_body_short">在 GitHub 上給顆星，能幫更多人發現它。免費，無廣告。</string>
-    <string name="import_spotify_csv_tip">要匯入完整清單，請先匯出為 CSV 檔（Exportify 可用你自己的 Spotify 登入完成），然後使用 設定 › 備份與還原 › 匯入 CSV 播放清單。</string>
-    <string name="import_playlist_any">貼上來自 Spotify、Apple Music、YouTube Music、JioSaavn、Deezer 或 Gaana 的播放清單連結。</string>
-    <string name="import_playlist_paste">貼上連結</string>
-    <string name="import_playlist_how">在另一個 App 開啟播放清單，輕觸「分享」，再輕觸「複製連結」。播放清單必須設為公開。</string>
-    <string name="import_playlist_found">來自 %1$s 的連結。輕觸「匯入」即可搬過來。</string>
-    <string name="import_playlist_unknown">這不是這些 App 的播放清單或專輯連結。</string>
-    <string name="import_playlist_checked">已檢查 %1$d / %2$d</string>
-    <string name="import_playlist_cut">%1$s 只會分享此清單的前 %2$d 首歌曲，之後的歌曲沒有匯入。</string>
-    <string name="import_playlist_other">其他 App</string>
-    <string name="import_playlist_other_where">在該 App 中（或透過 TuneMyMusic 等網站）將播放清單匯出為 CSV 檔，然後使用 設定 › 備份與還原 › 匯入 CSV 播放清單。</string>
-    <string name="import_playlist_other_desc">Tidal、Amazon Music 等：將播放清單匯出為 CSV 檔，然後在這裡選擇</string>
-    <string name="festival_greeting_halloween">萬聖節快樂</string>
-    <string name="star_prompt_already">已經給過星星了</string>
-    <string name="update_prompt_title">Blazify %s 來了</string>
-    <string name="update_prompt_body">新功能和修正已準備就緒。你的音樂和媒體庫都會原封不動。</string>
-    <string name="update_prompt_update">更新</string>
-    <string name="spatial_sound">3D 音效</string>
-    <string name="spatial_sound_off">關</string>
-    <string name="spatial_sound_surround">環繞音效</string>
-    <string name="spatial_sound_orbit">8D</string>
-    <string name="spatial_sound_desc_off">已關閉。環繞音效讓歌曲圍繞在你四周；8D 讓它繞著你的頭旋轉。建議戴耳機聆聽</string>
-    <string name="spatial_sound_desc_surround">環繞音效：歌曲從你四周的喇叭傳來，保有聲場寬度和身後的空間感</string>
-    <string name="spatial_sound_desc_orbit">8D：歌曲緩緩繞著你的頭旋轉</string>
-    <string name="search_offline">搜尋這支手機上的歌曲…</string>
-    <string name="search_offline_notice">沒有網路連線。正在顯示可離線播放的歌曲：已下載、已快取和這部裝置上的歌曲。</string>
-    <string name="offline_home_group">沒有網路時的首頁</string>
-    <string name="offline_home_cached">已快取的歌曲</string>
-    <string name="offline_home_cached_desc">播放後已完整保存在歌曲快取中的歌曲</string>
-    <string name="offline_home_downloaded">已下載的歌曲</string>
-    <string name="offline_home_downloaded_desc">你下載的歌曲</string>
-    <string name="offline_home_device">這部裝置上的歌曲</string>
-    <string name="offline_home_device_desc">這支手機上你自己的音樂檔案</string>
-    <string name="whats_new">新功能</string>
-    <string name="hint_whats_new">新功能介紹，每項都附有簡短示範</string>
-    <string name="whats_new_title">%1$s 新功能</string>
-    <string name="whats_new_section_new">此版本新增</string>
-    <string name="whats_new_section_core">Blazify 能做什麼</string>
-    <string name="whats_new_see_all">查看所有功能</string>
-    <string name="whats_new_see_fewer">收合</string>
-    <string name="whats_new_release_notes">完整版本資訊</string>
-    <string name="whats_new_skip">略過</string>
-    <string name="whats_new_see_more">查看更多</string>
-    <string name="whats_new_kind_new">新增</string>
-    <string name="whats_new_kind_improved">改善</string>
-    <string name="whats_new_kind_fixed">修正</string>
-    <string name="whats_new_card_position">第 %1$d 項，共 %2$d 項</string>
-    <string name="whats_new_lyric_video_title">歌詞變成<annotation type="accent">影片</annotation></string>
-    <string name="whats_new_lyric_video_desc">用歌詞製作影片：選好段落，再替文字換個樣式，或把它們放到你的相片上。輕觸文字即可移動或調整大小。</string>
-    <string name="whats_new_android_auto_title"><annotation type="accent">車上</annotation>體驗更好</string>
-    <string name="whats_new_android_auto_desc">Android Auto 一開啟就是「為你推薦」，以封面顯示你的歌曲、專輯和藝人，而且立即載入。部分手機上不再一直轉圈載入。</string>
-    <string name="whats_new_wrapped_title">你的年度<annotation type="accent">Wrapped</annotation></string>
-    <string name="whats_new_wrapped_desc">你的熱門歌曲串成一段流暢的混音播放，每一頁都隨節拍律動。從首頁的卡片開啟。</string>
-    <string name="whats_new_year_video_title">你的一年，<annotation type="accent">做成影片</annotation></string>
-    <string name="whats_new_year_video_desc">你最愛的五首歌各取片段，共 30 秒，帶原聲和歌詞。從問候卡片分享。</string>
-    <string name="whats_new_together_page_title">全新的<annotation type="accent">Blaze Together</annotation></string>
-    <string name="whats_new_together_page_desc">一個開關即可主持或加入，貼上代碼或連結，誰在聽一目了然。</string>
-    <string name="whats_new_languages_title"><annotation type="accent">新增 18 種語言</annotation></string>
-    <string name="whats_new_languages_desc">所有畫面現已支援瑞典文、芬蘭文、挪威文、泰米爾文、泰盧固文、馬拉雅拉姆文、旁遮普文、波斯文、馬來文等。</string>
-    <string name="whats_new_report_title"><annotation type="accent">一看就懂</annotation>的問題回報</string>
-    <string name="whats_new_report_desc">輕觸一下就說明出了什麼問題，回報只帶修復所需的資訊，不含任何隱私。</string>
-    <string name="whats_new_fewer_stops_title"><annotation type="accent">更少中斷</annotation>，更多音樂</string>
-    <string name="whats_new_fewer_stops_desc">下載的歌曲離線也保留封面，損壞的檔案會重新取得，快速連點也不會再讓歌曲停止。</string>
-    <string name="whats_new_spatial_sound_title"><annotation type="accent">3D 音效</annotation>讓歌曲在你身邊移動</string>
-    <string name="whats_new_spatial_sound_desc">環繞音效把歌曲放在你四周的喇叭上，8D 繞著你的頭旋轉。可在播放器設定中找到。</string>
-    <string name="whats_new_offline_search_title">沒有網路也能<annotation type="accent">搜尋</annotation></string>
-    <string name="whats_new_offline_search_desc">依標題、演出者或專輯，找出你已下載、已快取和本機的歌曲。</string>
-    <string name="whats_new_trending_title"><annotation type="accent">發燒</annotation>依你所在的國家而定</string>
-    <string name="whats_new_trending_desc">排行榜和首頁的新區塊會顯示你所在地區的熱門內容。</string>
-    <string name="whats_new_keeps_playing_title">接下來的歌曲<annotation type="accent">契合你的心情</annotation></string>
-    <string name="whats_new_keeps_playing_desc">從首頁播放一首歌後，會接著播放同語言、同風格的歌曲；清單結束後音樂也會繼續播放。</string>
-    <string name="whats_new_video_art_finder_title"><annotation type="accent">影片封面</annotation>會找到真正的音樂影片</string>
-    <string name="whats_new_video_art_finder_desc">只要歌曲有自己的官方影片，就不會再出現翻唱、現場或歌詞影片。</string>
-    <string name="whats_new_accounts_title">輕觸一下就能<annotation type="accent">切換帳號</annotation></string>
-    <string name="whats_new_accounts_desc">你登入過的 Google 帳號都會保留，方便在它們之間切換。</string>
-    <string name="whats_new_queue_swipe_title"><annotation type="accent">向右滑動</annotation>即可下一首播放</string>
-    <string name="whats_new_queue_swipe_desc">播放佇列不再上鎖：拖曳可調整順序，向左滑動可移除。</string>
-    <string name="whats_new_recognition_wave_title"><annotation type="accent">歌曲辨識</annotation>以聲波顯示聆聽狀態</string>
-    <string name="whats_new_recognition_wave_desc">會顯示正在聆聽和搜尋，找不到歌曲時還會提供提示。</string>
-    <string name="whats_new_core_downloads_title"><annotation type="accent">下載</annotation>歌曲，離線播放</string>
-    <string name="whats_new_core_downloads_desc">輕觸歌曲、專輯或播放清單上的箭頭，沒有網路也能播放。</string>
-    <string name="whats_new_core_lyrics_title"><annotation type="accent">同步歌詞</annotation>逐字亮起</string>
-    <string name="whats_new_core_lyrics_desc">支援翻譯和羅馬化，歌詞來源由你選擇。</string>
-    <string name="whats_new_core_player_designs_title"><annotation type="accent">七種播放器樣式</annotation>任你挑選</string>
-    <string name="whats_new_core_player_designs_desc">經典、圓環、滿版封面、黑膠唱片、卡帶、收音機和影片封面，顏色隨歌曲變化。</string>
-    <string name="whats_new_core_equalizer_title">附預設組合的<annotation type="accent">十段等化器</annotation></string>
-    <string name="whats_new_core_equalizer_desc">拖曳每個頻段、選擇預設組合，或為你的耳機匯入 AutoEQ 設定檔。</string>
-    <string name="whats_new_core_sleep_timer_title"><annotation type="accent">睡眠定時器</annotation>幫你停止音樂</string>
-    <string name="whats_new_core_sleep_timer_desc">輕觸播放器中的月亮並選擇分鐘數，或在這首歌結束時停止。</string>
-    <string name="whats_new_core_together_title"><annotation type="accent">Blaze Together</annotation> 與好友同步播放</string>
-    <string name="whats_new_core_together_desc">分享房間邀請碼，大家都能在同一刻聽到同一首歌。</string>
-    <string name="whats_new_core_recognition_title"><annotation type="accent">辨識</annotation>你身邊正在播放的歌曲</string>
-    <string name="whats_new_core_recognition_desc">輕觸搜尋列中的聲波，Blazify 就會告訴你歌名。</string>
-    <string name="whats_new_core_local_music_title"><annotation type="accent">你自己的音樂</annotation>與串流一起播放</string>
-    <string name="whats_new_core_local_music_desc">手機上的音樂檔案共用同一個媒體庫、播放佇列和播放器。</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">外觀與風格</annotation>改變應用程式的樣貌</string>
-    <string name="whats_new_core_look_and_feel_desc">主題、播放器、迷你播放器、歌詞和首頁，調整時可即時預覽。</string>
-    <string name="whats_new_core_video_art_title"><annotation type="accent">影片封面</annotation>播放音樂影片</string>
-    <string name="whats_new_core_video_art_desc">歌曲的官方影片在播放器後方靜音同步播放。</string>
-    <string name="whats_new_core_cast_title"><annotation type="accent">投放</annotation>到電視</string>
-    <string name="whats_new_core_cast_desc">從播放器將音樂傳送到 Chromecast 或 Google TV。</string>
-    <string name="player_design_radio">收音機</string>
-    <string name="whats_new_radio_player_title"><annotation type="accent">復古收音機</annotation>為你播放歌曲</string>
-    <string name="whats_new_radio_player_desc">全新播放器樣式：封面嵌在視窗中，調頻指針隨歌曲移動，一個旋鈕用來播放和暫停，另一個用來調整音量。</string>
-    <string name="whats_new_import_title">從<annotation type="accent">任何 App</annotation>匯入播放清單</string>
-    <string name="whats_new_import_desc">貼上來自 Spotify、Apple Music、YouTube Music、JioSaavn、Deezer 或 Gaana 的連結。Blazify 會辨識 App 並找到每一首歌。</string>
-    <string name="together_tagline">無論朋友身在何處，都能和他們在同一刻聽同一首歌。</string>
-    <string name="together_your_name">您的名稱</string>
-    <string name="together_name_hint">朋友會在房間中看到這個名稱</string>
-    <string name="together_start_room">建立房間</string>
-    <string name="together_code_hint">主持人提供的 8 字元代碼</string>
-    <string name="together_host_hint">由您選擇音樂。您會取得可分享的代碼、連結和 QR 碼。</string>
-    <string name="together_join_hint">向主持人索取代碼，或開啟對方傳來的邀請連結。</string>
-    <string name="together_paste">貼上</string>
-    <string name="together_how_title">房間如何運作</string>
-    <string name="together_how_sync_title">永遠同步</string>
-    <string name="together_how_sync_desc">所有人聽到的都是同一首歌的同一秒。播放、暫停和跳過都跟隨主持人。</string>
-    <string name="together_how_invite_title">隨心邀請</string>
-    <string name="together_how_invite_desc">分享代碼、連結或 QR 碼。主持人可逐一讓訪客加入，也可在設定中讓所有人自動加入。</string>
-    <string name="together_how_suggest_title">人人都能加歌</string>
-    <string name="together_how_suggest_desc">訪客可從任何歌曲的選單推薦歌曲，由主持人決定哪些加入播放佇列。</string>
-    <string name="together_how_free_title">免費，不需帳號</string>
-    <string name="together_how_free_desc">只要取個名稱。不需登入，也不用付費。</string>
-    <string name="together_listeners">聽眾 · %d</string>
-    <string name="together_away">離開</string>
-    <string name="together_manage_hint">輕觸聽眾即可管理</string>
-    <string name="together_now_playing">現在播放</string>
-    <string name="together_playing">播放中</string>
-    <string name="together_paused">已暫停</string>
-    <string name="together_nothing_playing">尚未播放任何歌曲</string>
-    <string name="together_nothing_playing_host">播放任何歌曲，房間裡的所有人都會聽到。</string>
-    <string name="together_nothing_playing_guest">主持人尚未選歌。</string>
-    <string name="together_up_next">接下來 %d 首</string>
-    <string name="together_suggested_by">%s 推薦</string>
-    <string name="together_share_invite">分享</string>
-    <string name="together_invite_text">來 Blazify 和我一起聽。房間 %1$s：%2$s</string>
-    <string name="together_qr">QR 碼</string>
-    <string name="together_scan_to_join">掃描加入</string>
-    <string name="together_scan_desc">將手機相機對準此代碼即可開啟邀請。</string>
-    <string name="wrapped_msg_1_tease">真心希望你不會失望……</string>
-    <string name="wrapped_msg_1_reveal">總共 **%d 分鐘**。還在暖身嗎？</string>
-    <string name="wrapped_msg_2_tease">先試試水溫，對吧？</string>
-    <string name="wrapped_msg_2_reveal">**%d 分鐘**，只是在音樂大海裡輕輕泡一下。</string>
-    <string name="wrapped_msg_3_tease">今年很忙吧？</string>
-    <string name="wrapped_msg_3_reveal">**%d 分鐘**，短小精悍，直搗重點。</string>
-    <string name="wrapped_msg_4_tease">都說沉默是金……</string>
-    <string name="wrapped_msg_4_reveal">但你偏偏選了 **%d 分鐘**的聲音。</string>
-    <string name="wrapped_msg_5_tease">看來你最近才認識 Blazify……</string>
-    <string name="wrapped_msg_5_reveal">就已經把 **%d 分鐘**獻給了音樂。</string>
-    <string name="wrapped_msg_6_tease">音樂之外，你的生活也很精彩。</string>
-    <string name="wrapped_msg_6_reveal">**%d 分鐘**，平衡得剛剛好。我們尊重。</string>
-    <string name="wrapped_msg_7_tease">不會太安靜，也不會太吵。</string>
-    <string name="wrapped_msg_7_reveal">**%d 分鐘**，氛圍剛剛好。</string>
-    <string name="wrapped_msg_8_tease">旅途中的一次小歇。</string>
-    <string name="wrapped_msg_8_reveal">謝謝你來坐了 **%d 分鐘**。</string>
-    <string name="wrapped_msg_9_tease">音樂絕對是你的菜。</string>
-    <string name="wrapped_msg_9_reveal">**%d 分鐘**，是你這一年的可靠原聲帶。</string>
-    <string name="wrapped_msg_10_tease">常常在這裡看到你。</string>
-    <string name="wrapped_msg_10_reveal">**%d 分鐘**，總是在幫生活定調。</string>
-    <string name="wrapped_msg_11_tease">你的通勤一定很好玩。</string>
-    <string name="wrapped_msg_11_reveal">**%d 分鐘**的旋律。</string>
-    <string name="wrapped_msg_12_tease">穩定。可靠。有節奏。</string>
-    <string name="wrapped_msg_12_reveal">你很清楚自己喜歡什麼，足足 **%d 分鐘**。</string>
-    <string name="wrapped_msg_13_tease">你的耳機有拿下來過嗎？</string>
-    <string name="wrapped_msg_13_reveal">**%d 分鐘**，看來音樂就是你的氧氣。</string>
-    <string name="wrapped_msg_14_tease">電池在苦苦求饒。</string>
-    <string name="wrapped_msg_14_reveal">但你的耳朵超愛這 **%d 分鐘**。</string>
-    <string name="wrapped_msg_15_tease">偵測到主角光環。</string>
-    <string name="wrapped_msg_15_reveal">你的人生當了 **%d 分鐘**的電影。</string>
-    <string name="wrapped_msg_16_tease">走路、工作、睡覺……</string>
-    <string name="wrapped_msg_16_reveal">這 **%d 分鐘**裡，總有一首歌在播。</string>
-    <string name="wrapped_msg_17_tease">你……還好嗎？</string>
-    <string name="wrapped_msg_17_reveal">你根本在這裡住了 **%d 分鐘**。</string>
-    <string name="wrapped_msg_18_tease">我們開始擔心你的耳膜了。</string>
-    <string name="wrapped_msg_18_reveal">前 1%% 等級。**%d 分鐘**，堪稱傳奇。</string>
-    <string name="wrapped_msg_19_tease">你很怕安靜，對吧？</string>
-    <string name="wrapped_msg_19_reveal">一整年的音牆，足足 **%d 分鐘**。</string>
-    <string name="wrapped_msg_20_tease">認證壓力測試員。</string>
-    <string name="wrapped_msg_20_reveal">你讓伺服器加班了 **%d 分鐘**。</string>
-    <string name="wrapped_msg_fallback_tease">我們好像數不清了！</string>
-    <string name="wrapped_msg_fallback_reveal">但你確實聽了 **%d 分鐘**的音樂。</string>
-    <string name="report_problem_what">出了什麼問題？</string>
-    <string name="report_kind_no_sound">沒有聲音</string>
-    <string name="report_kind_wont_play">歌曲無法播放</string>
-    <string name="report_kind_stops">自動停止或跳過</string>
-    <string name="report_kind_crash">應用程式閃退或卡住</string>
-    <string name="report_kind_other">其他問題</string>
-    <string name="report_problem_show">查看所有會送出的內容</string>
-    <string name="report_problem_hide">隱藏詳細資料</string>
-    <string name="report_problem_copied">報告已複製。貼到你的訊息裡就好，不需要其他內容。</string>
-    <string name="report_problem_paste_in_issue">報告已複製。請貼到說明欄位中。</string>
-    <string name="whats_new_any_lyrics_title"><annotation type="accent">任何歌詞</annotation>都能做成影片</string>
-    <string name="whats_new_any_lyrics_desc">沒有時間軸的歌詞（像是大多數尼泊爾語和印地語歌曲）也能做成影片。移動段落，直到文字和演唱對上。</string>
-    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> 一點即開</string>
-    <string name="whats_new_wrapped_button_desc">問候卡片上的 Wrapped 按鈕會開啟你的這一年；現在關閉 Wrapped 卡片前會先詢問。</string>
-    <string name="whats_new_report_language_title">用<annotation type="accent">你的語言</annotation>回報問題</string>
-    <string name="whats_new_report_language_desc">出了什麼問題、會送出哪些內容，現已支援 59 種語言。</string>
-    <string name="whats_new_long_words_title">媒體庫容得下<annotation type="accent">長單字</annotation></string>
-    <string name="whats_new_long_words_desc">在俄語等單字較長的語言中，「匯入」按鈕會縮短以放得下，標題也不會再從單字中間斷開。</string>
 </resources>

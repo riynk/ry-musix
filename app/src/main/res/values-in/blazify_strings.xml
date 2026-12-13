@@ -233,7 +233,7 @@
     <string name="wrapped_ready_title">WRAPPED ANDA SUDAH SIAP!</string>
     <string name="wrapped_ready_subtitle">Saatnya melihat apa yang Anda sukai sepanjang tahun ini…</string>
     <string name="wrapped_thank_you">Terima kasih telah mendengarkan!</string>
-    <string name="wrapped_special_thanks">Dibuat dengan ❤️ untuk para pencinta musik</string>
+    <string name="wrapped_special_thanks">Terima kasih khusus kepada MO Agamy karena telah membuat Blazify</string>
     <string name="wrapped_close">Tutup Wrapped</string>
     <string name="wrapped_playlist_title">Wrapped %s Anda</string>
     <string name="wrapped_create_playlist">Buat playlist</string>
@@ -332,12 +332,12 @@
     <string name="listen_together_logs">Log koneksi</string>
     <string name="listen_together_no_logs">Belum ada log</string>
     <string name="listen_together_description">Dengarkan musik bersama teman Anda secara real time. Buat ruangan untuk menjadi host, atau bergabung ke ruangan yang ada dengan kode</string>
-    <string name="listen_together_background_disconnect_note">CATATAN: Saat Anda terhubung tetapi tidak berada di ruangan, Blaze Together memutus koneksi setelah 30 menit di latar belakang untuk menghemat baterai</string>
-    <string name="listen_together_not_configured">Blaze Together belum dikonfigurasi. Harap atur URL server di: Blaze Together &gt; Pengaturan &gt; URL Server</string>
+    <string name="listen_together_background_disconnect_note">CATATAN: Saat Anda terhubung tetapi tidak berada di ruangan, Listen Together memutus koneksi setelah 30 menit di latar belakang untuk menghemat baterai</string>
+    <string name="listen_together_not_configured">Listen Together belum dikonfigurasi. Harap atur URL server di: Listen Together &gt; Pengaturan &gt; URL Server</string>
     <string name="listen_together_suggestion_sent">Saran terkirim ke host!</string>
     <string name="listen_together_join_request_notification">%1$s ingin bergabung ke sesi</string>
-    <string name="listen_together_notification_channel_name">Blaze Together</string>
-    <string name="listen_together_notification_channel_desc">Notifikasi untuk acara Blaze Together</string>
+    <string name="listen_together_notification_channel_name">Listen Together</string>
+    <string name="listen_together_notification_channel_desc">Notifikasi untuk acara Listen Together</string>
     <string name="listen_together_room_created">Sesi dibuat: %s</string>
     <string name="listen_together_cannot_edit_username_in_room">Nama pengguna tidak dapat diubah saat berada di dalam ruangan</string>
     <string name="waiting_for_approval">Menunggu persetujuan host…</string>
@@ -361,7 +361,7 @@
     <string name="copied_to_clipboard">Disalin ke papan klip</string>
     <string name="not_set">Belum diatur</string>
     <string name="listen_together_connected">Terhubung</string>
-    <string name="listen_together">Blaze Together</string>
+    <string name="listen_together">Dengar bersama</string>
     <string name="listen_together_server_url">URL Server</string>
     <string name="listen_together_username">Nama pengguna</string>
     <string name="listen_together_suggestion_received">%1$s menyarankan %2$s</string>
@@ -416,7 +416,7 @@
     <string name="tap_to_play">Ketuk untuk membuka Blazify</string>
     <string name="widget_music_player">Pemutar Musik</string>
     <string name="widget_turntable">Meja putar</string>
-    <string name="together">Blaze Together</string>
+    <string name="together">Bersama</string>
     <string name="listen_together_choose_server">Pilih server</string>
     <string name="listen_together_custom_server">Server kustom</string>
     <string name="listen_together_use_custom_server">Gunakan server kustom</string>
@@ -468,8 +468,8 @@
     <string name="crossfade_beta_message">Crossfade adalah fitur baru dan mungkin memiliki bug. Jika Anda mengalami masalah apa pun, harap laporkan.\n\nCATATAN: Fitur ini menonaktifkan audio offload karena keterbatasan teknis</string>
     <string name="audio_offload_disabled_by_crossfade">Dinonaktifkan karena crossfade aktif</string>
     <string name="hide_youtube_shorts">Sembunyikan YouTube Shorts</string>
-    <string name="listen_together_in_top_bar">Blaze Together di bilah atas</string>
-    <string name="listen_together_in_top_bar_desc">Tampilkan Blaze Together di bilah aplikasi atas alih-alih bilah navigasi</string>
+    <string name="listen_together_in_top_bar">Listen Together di bilah atas</string>
+    <string name="listen_together_in_top_bar_desc">Tampilkan Listen Together di bilah aplikasi atas alih-alih bilah navigasi</string>
     <string name="ai_translation_literal_desc">Menerjemahkan makna ke dalam bahasa target</string>
     <string name="ai_translation_transcribed_desc">Mengonversi pengucapan ke dalam aksara target</string>
     <string name="ai_provider_help">Dapatkan kunci API</string>
@@ -515,7 +515,7 @@
     <string name="discord_buttons">Tombol</string>
     <string name="discord_button_1">Tombol 1</string>
     <string name="discord_button_2">Tombol 2</string>
-    <string name="discord_information_warning">Blazify menggunakan API OAuth2 dan Gateway publik dari Discord untuk membagikan apa yang sedang kamu dengarkan. Otorisasi dilakukan melalui sesi browser lokal yang menutup sendiri setelah kodenya didapat, dan tidak ada yang dikirim ke server pihak ketiga. Token kamu disimpan di perangkat ini dalam preferensi terenkripsi dan tidak pernah dibagikan. Blazify terhubung langsung ke wss://gateway.discord.gg untuk memublikasikan aktivitasmu, dan hanya meminta cakupan minimum yang diperlukan (sdk.social_layer_presence).</string>
+    <string name="discord_information_warning">Blazify mengirimkan lagu yang sedang Anda putar ke Gateway Discord untuk memperbarui Rich Presence Anda. Semua data dikirim langsung dari perangkat Anda ke Discord — tanpa melibatkan server pihak ketiga. Token Anda tetap tersimpan di perangkat dan tidak pernah dibagikan. Namun, penggunaan token pengguna untuk koneksi Gateway tidak didukung secara resmi dan mungkin melanggar Ketentuan Layanan Discord. Lanjutkan dengan risiko Anda sendiri!</string>
     <string name="discord_activity_type">Jenis aktivitas</string>
     <string name="discord_activity_playing">Bermain</string>
     <string name="discord_activity_listening">Mendengarkan</string>
@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">Bahasa yang diromanisasi</string>
     <string name="report_problem">Laporkan masalah</string>
     <string name="hint_report_problem">Ada yang tidak berfungsi? Ceritakan kepada saya</string>
-    <string name="report_problem_body">Anda tidak perlu menulis apa pun. Laporan ini berisi versi dan ponsel Anda, pengaturan suara saat ini, serta log terbaru aplikasi, jadi masalahnya bisa ditemukan dari laporan ini saja. Tautan dan akun tidak disertakan, dan tidak ada yang dikirim kecuali Anda sendiri yang mengirimnya.</string>
+    <string name="report_problem_body">Jelaskan apa yang terjadi dan laporan akan dikirim bersama detail di bawah, jadi tidak ada yang perlu menanyakan versi yang Anda pakai.</string>
     <string name="report_problem_email">Kirim lewat email</string>
     <string name="report_problem_open">Buka pelacak masalah</string>
     <string name="report_problem_copy">Salin ke papan klip</string>
@@ -1096,7 +1096,7 @@
     <string name="social_instagram">Instagram</string>
     <string name="settings_group_connections">Koneksi</string>
     <string name="hint_integrations">Discord Rich Presence, scrobbling Last.fm</string>
-    <string name="hint_together_settings">Sinkronisasi dan pengaturan ruang Blaze Together</string>
+    <string name="hint_together_settings">Sinkronisasi dan pengaturan ruang Dengar bersama</string>
     <string name="guest">Tamu</string>
     <string name="manage_account">Kelola akun Anda</string>
     <string name="tap_to_sign_in">Ketuk untuk masuk</string>
@@ -1185,366 +1185,4 @@
     <string name="home_search_hint">Cari lagu, album, artis…</string>
     <string name="reconnect">Sambungkan ulang</string>
     <string name="no_recognition_history">Belum ada riwayat pengenalan</string>
-    <string name="import_spotify">Impor dari Spotify</string>
-    <string name="sponsorblock">Lewati bagian yang bukan lagu</string>
-    <string name="listenbrainz_integration">ListenBrainz</string>
-    <string name="repeat_times">Putar beberapa kali</string>
-    <string name="repeat_times_hint">Ulangi lagu sebanyak yang dipilih, lalu lanjutkan</string>
-    <string name="repeat_times_left">%1$d kali lagi</string>
-    <string name="repeat_times_choose">Berapa kali lagi?</string>
-    <string name="repeat_times_stop">Berhenti mengulang</string>
-    <plurals name="repeat_times_count">
-        <item quantity="other">%1$d kali</item>
-    </plurals>
-    <string name="listenbrainz_scrobbling">Kirim riwayat dengar saya ke ListenBrainz</string>
-    <string name="listenbrainz_desc">Riwayat dengar terbuka yang menjadi milik Anda dan bisa Anda bawa ke mana saja, dikelola oleh tim MusicBrainz.</string>
-    <string name="listenbrainz_signed_in">Mengirim sebagai %1$s</string>
-    <string name="listenbrainz_token">Token pengguna</string>
-    <string name="listenbrainz_token_hint">Salin token pengguna dari halaman pengaturan ListenBrainz Anda dan tempel di sini.</string>
-    <string name="listenbrainz_checking">Memeriksa token…</string>
-    <string name="listenbrainz_refused">ListenBrainz tidak menerima token itu.</string>
-    <string name="listenbrainz_save">Periksa dan simpan</string>
-    <string name="listenbrainz_save_desc">Memastikan token berfungsi sebelum ada yang dikirim</string>
-    <string name="listenbrainz_get_token">Dapatkan token</string>
-    <string name="listenbrainz_get_token_desc">Membuka halaman pengaturan ListenBrainz Anda</string>
-    <string name="listenbrainz_forget">Lupakan token ini</string>
-    <string name="listenbrainz_forget_desc">Berhenti mengirim dan menghapus token dari ponsel ini</string>
-    <string name="sponsorblock_desc">Memakai tanda komunitas SponsorBlock untuk melompati obrolan, kredit, dan jeda sponsor di video musik. Blazify hanya bertanya dengan beberapa karakter sebuah kode, jadi server tidak pernah tahu apa yang Anda putar.</string>
-    <string name="sponsorblock_categories">Yang dilewati</string>
-    <string name="sponsorblock_non_music">Apa pun yang bukan musik</string>
-    <string name="sponsorblock_sponsor">Jeda sponsor</string>
-    <string name="sponsorblock_self_promotion">Promosi diri</string>
-    <string name="sponsorblock_intro">Intro</string>
-    <string name="sponsorblock_outro">Outro dan kredit</string>
-    <string name="import_action">Impor</string>
-    <string name="open_playlist">Buka playlist</string>
-    <string name="import_spotify_link">Link playlist Spotify</string>
-    <string name="import_spotify_hint">Buka playlist di Spotify, ketuk Bagikan, lalu Salin link. Playlist harus publik.</string>
-    <string name="import_spotify_reading">Membaca playlist…</string>
-    <string name="import_spotify_progress">Mencari lagu %1$d dari %2$d…</string>
-    <string name="import_spotify_done">Ditemukan %1$d dari %2$d lagu.</string>
-    <string name="import_spotify_missing">Tidak ditemukan: %1$s</string>
-    <string name="import_spotify_only_hundred">Spotify hanya membagikan 100 lagu pertama dari sebuah playlist, jadi lagu setelahnya tidak diimpor.</string>
-    <string name="import_spotify_failed">Tidak dapat membaca playlist itu. Periksa link-nya, dan pastikan playlist tersebut publik.</string>
-    <string name="genres">Genre</string>
-    <string name="all_genres">Semua genre</string>
-    <string name="fewer_genres">Lebih sedikit genre</string>
-    <string name="lyrics_sources">Sumber</string>
-    <string name="home_for_you">Untuk Anda</string>
-    <string name="japanese_dict_title">Kamus cara baca Jepang</string>
-    <string name="japanese_dict_needed">Unduh untuk menampilkan lirik Jepang dalam huruf Latin (%1$d MB, sekali saja)</string>
-    <string name="japanese_dict_installed">Sudah diunduh. Lirik Jepang bisa ditampilkan dalam huruf Latin</string>
-    <string name="japanese_dict_downloading">Mengunduh… %1$d%%</string>
-    <string name="japanese_dict_failed">Unduhan tidak selesai. Periksa koneksi Anda dan coba lagi</string>
-    <string name="japanese_dict_prompt">Tampilkan lirik Jepang dalam huruf Latin? Ini mengunduh %1$d MB sekali saja.</string>
-    <string name="japanese_dict_download">Unduh</string>
-    <string name="japanese_dict_not_now">Nanti saja</string>
-    <string name="lastfm_own_key">Kunci API Last.fm Anda</string>
-    <string name="lastfm_own_key_set">Ditambahkan</string>
-    <string name="lastfm_own_key_missing">Diperlukan sebelum Anda bisa login</string>
-    <string name="lastfm_own_key_explain">Versi Blazify ini tidak menyertakan kunci Last.fm. Buat kunci gratis di Last.fm dalam sekitar dua menit, lalu tempel API key dan shared secret di sini.</string>
-    <string name="lastfm_own_key_create">Buat kunci di Last.fm</string>
-    <string name="lastfm_api_key">API key</string>
-    <string name="lastfm_shared_secret">Shared secret</string>
-    <string name="lastfm_own_key_invalid">Tempel kedua nilai, masing-masing 32 huruf dan angka</string>
-    <string name="queue_plays_next">%s diputar berikutnya</string>
-    <string name="repeat">Ulangi</string>
-    <string name="copy_link_hint">Link ke lagu ini di YouTube Music</string>
-    <string name="add_to_library_hint">Simpan di Pustaka Anda</string>
-    <string name="remove_from_library_hint">Keluarkan dari Pustaka Anda</string>
-    <string name="listen_together_song_hint">Putar bersamaan dengan teman di satu ruangan</string>
-    <string name="listen_together_host_not_allowed">Server ini belum mengizinkan Blazify membuat ruangan. Anda tetap bisa bergabung ke ruangan yang dibuat orang lain.</string>
-    <string name="song_not_found">Lagu tidak ditemukan</string>
-    <string name="song_not_found_hint">Dekatkan ponsel ke sumber musik, tunggu bagian yang ada nyanyian atau nada yang jelas, lalu coba lagi.</string>
-    <string name="finding_the_song">Mencari lagunya…</string>
-    <string name="block_artist">Blokir %1$s</string>
-    <string name="block_artist_hint">Lagu-lagunya tidak akan muncul di rekomendasi, radio, Beranda, atau pencarian</string>
-    <string name="unblock_artist">Buka blokir %1$s</string>
-    <string name="unblock_artist_hint">Biarkan lagu-lagunya muncul lagi</string>
-    <string name="artist_blocked">Anda tidak akan mendengar %1$s kecuali memilihnya sendiri</string>
-    <string name="artist_unblocked">%1$s bisa muncul lagi</string>
-    <string name="blocked_artists">Artis yang diblokir</string>
-    <string name="blocked_artists_desc">Artis yang tidak ingin Anda dengar</string>
-    <string name="jump_to_playing">Ke lagu yang diputar</string>
-    <string name="share_playlist">Bagikan playlist</string>
-    <string name="share_playlist_ways">Link atau kode untuk dipindai kamera</string>
-    <string name="share_playlist_hint">Siapa pun yang punya Blazify bisa membukanya dan menyimpan playlist ini. Lagu-lagunya dibawa di dalam link itu sendiri, tidak melalui situs web mana pun.</string>
-    <string name="shared_playlist_title">Simpan playlist ini?</string>
-    <string name="shared_playlist_kept">%1$d dari %2$d lagu disimpan</string>
-    <string name="shared_playlist_failed">Tidak dapat menyimpan playlist itu</string>
-    <string name="share_playlist_trimmed">Satu link memuat %1$d lagu, jadi %2$d lagu terakhir tidak disertakan.</string>
-    <string name="blocked_artists_empty">Belum ada artis yang diblokir. Pilih Blokir di menu artis atau lagu untuk memblokirnya.</string>
-    <string name="about_open_source">Gratis dan open source di bawah GPL-3.0</string>
-    <string name="player_design_video">Sampul Video</string>
-    <string name="video_on_mobile_title">Anda memakai data seluler</string>
-    <string name="video_on_mobile_desc">Video memakai data jauh lebih banyak daripada sampul, jadi sampul ditampilkan sebagai gantinya. Lagu tetap diputar.</string>
-    <string name="video_on_mobile_switch">Putar video dengan data seluler</string>
-    <string name="video_on_mobile_switch_desc">Di pemutar Sampul Video. Video memakai data jauh lebih banyak daripada sampul</string>
-    <string name="local_music_reason">Alasan: %1$s</string>
-    <plurals name="shared_playlist_body">
-        <item quantity="other">%1$s, %2$d lagu, dibagikan kepada Anda.</item>
-    </plurals>
-    <string name="sync_lyrics_title">Sinkronkan lirik</string>
-    <string name="sync_lyrics_menu_desc">Ketuk mengikuti lagu yang diputar untuk mengatur waktu tiap baris</string>
-    <string name="sync_lyrics_hint">Ketuk saat tiap baris dimulai</string>
-    <string name="sync_lyrics_tap">Ketuk</string>
-    <string name="sync_lyrics_restart">Mulai ulang</string>
-    <string name="sync_lyrics_progress">%1$d dari %2$d baris</string>
-    <string name="sync_lyrics_done">Semua baris sudah punya waktu. Ketuk Simpan agar tidak hilang.</string>
-    <string name="sync_lyrics_saved">Lirik disinkronkan</string>
-    <string name="sync_lyrics_other_song">Putar lagu ini untuk menyinkronkan liriknya</string>
-    <string name="sync_lyrics_leave">Keluar tanpa menyimpan?</string>
-    <string name="sync_lyrics_leave_desc">Waktu yang sudah Anda ketuk akan hilang.</string>
-    <string name="sync_lyrics_leave_confirm">Keluar</string>
-    <string name="queue_selection">Lagu yang dipilih</string>
-    <string name="offline_mix">Tersimpan di ponsel ini</string>
-    <string name="offline_mix_empty">Tidak ada koneksi, dan belum ada lagu yang tersimpan di ponsel ini. Unduh lagu untuk mendengarkan secara offline.</string>
-    <string name="accounts_and_channels">Akun dan saluran</string>
-    <string name="accounts_restart_note">Blazify dimulai ulang dengan akun yang Anda pilih, lalu playlist dan pustakanya dimuat. Unduhan Anda tetap ada.</string>
-    <string name="accounts_channels_heading">Saluran di akun ini</string>
-    <string name="accounts_other_heading">Akun lain</string>
-    <string name="accounts_add_another">Tambah akun lain</string>
-    <string name="accounts_remove">Hapus dari ponsel ini</string>
-    <string name="accounts_remove_title">Hapus %1$s dari ponsel ini?</string>
-    <string name="accounts_remove_text">Untuk memakai akun ini di sini lagi, kamu perlu masuk lagi. Tidak ada yang berubah pada akun Google-nya.</string>
-    <string name="accounts_remove_confirm">Hapus</string>
-    <string name="accounts_choose_channel">Pilih saluran</string>
-    <string name="accounts_choose_channel_note">Playlist dan pustaka Anda berasal dari saluran yang Anda pilih. Anda bisa menggantinya nanti di akun Anda.</string>
-    <string name="accounts_switching">Beralih…</string>
-    <string name="accounts_expired">Akun itu sudah keluar. Tambahkan lagi untuk menggunakannya.</string>
-    <string name="removed_song_from_queue">\"%s\" dihapus dari antrean</string>
-    <string name="downloading_tap_to_stop">Mengunduh… ketuk untuk berhenti</string>
-    <string name="stop_downloading_title">Hentikan unduhan?</string>
-    <string name="stop_downloading_text">Lagu yang masih menunggu atau sedang diunduh akan dihentikan. Lagu yang sudah selesai tetap ada di ponsel Anda.</string>
-    <string name="stop_downloading_confirm">Hentikan</string>
-    <string name="keep_downloading">Lanjutkan mengunduh</string>
-    <string name="signing_in">Masuk…</string>
-    <string name="accounts_add_account">Tambahkan akun</string>
-    <string name="accounts_sign_in_hint">Masuk dengan Google untuk playlist dan pustaka Anda</string>
-    <string name="accounts_tap_to_manage">Akun, saluran, dan sinkronisasi Anda</string>
-    <string name="update_card_title">Pembaruan tersedia</string>
-    <string name="update_card_text">Blazify %1$s siap diunduh</string>
-    <plurals name="accounts_more_saved">
-        <item quantity="other">%1$d akun lagi di ponsel ini</item>
-    </plurals>
-    <string name="mini_player_buttons">Tombol</string>
-    <string name="mini_player_buttons_desc">Tiga tombol, dari kiri ke kanan. Ketuk satu tempat, lalu pilih isinya; jika memilih tombol yang sudah dipakai, keduanya bertukar.</string>
-    <string name="mini_player_buttons_reset">Atur ulang</string>
-    <string name="festival_greeting_tihar">Selamat Tihar</string>
-    <string name="festival_greeting_diwali">Selamat Diwali</string>
-    <string name="festival_wish_lights">Cahaya, cinta, dan musik untukmu dan orang-orang tersayang</string>
-    <string name="festival_touches">Sentuhan perayaan</string>
-    <string name="festival_touches_desc">Logo Blazify bernuansa perayaan pada hari raya besar di negaramu. Ketuk untuk merayakan.</string>
-    <string name="festival_greeting_christmas">Selamat Natal</string>
-    <string name="festival_greeting_new_year">Selamat Tahun Baru</string>
-    <string name="festival_greeting_music_day">Selamat Hari Musik Sedunia</string>
-    <string name="festival_greeting_holi">Selamat Holi</string>
-    <string name="festival_greeting_dashain">Selamat Dashain</string>
-    <string name="festival_greeting_lunar_new_year">Selamat Tahun Baru Imlek</string>
-    <string name="festival_greeting_eid">Selamat Idulfitri</string>
-    <string name="festival_turn_off">Matikan mode perayaan</string>
-    <string name="festival_wish_joy">Kebahagiaan, cinta, dan musik untukmu dan orang-orang tersayang</string>
-    <string name="festival_turned_off">Mode perayaan dimatikan. Aktifkan lagi di Tampilan &amp; Nuansa › Beranda.</string>
-    <string name="artist_latest_release">Rilisan terbaru</string>
-    <string name="artist_you_and">Kamu dan %1$s</string>
-    <string name="star_prompt_title_short">Suka Blazify?</string>
-    <string name="star_prompt_body_short">Bintang di GitHub membantu orang lain menemukannya. Gratis, tanpa iklan.</string>
-    <string name="import_spotify_csv_tip">Untuk seluruh daftar, ekspor sebagai file CSV (Exportify melakukannya dengan login Spotify milikmu), lalu buka Setelan › Cadangkan dan pulihkan › Impor playlist CSV.</string>
-    <string name="import_playlist_any">Tempel link playlist dari Spotify, Apple Music, YouTube Music, JioSaavn, Deezer, atau Gaana.</string>
-    <string name="import_playlist_paste">Tempel link</string>
-    <string name="import_playlist_how">Di aplikasi lain, buka playlist, ketuk Bagikan, lalu Salin link. Playlist harus publik.</string>
-    <string name="import_playlist_found">Link dari %1$s. Ketuk Impor untuk memindahkannya.</string>
-    <string name="import_playlist_unknown">Ini bukan link playlist atau album dari salah satu aplikasi ini.</string>
-    <string name="import_playlist_checked">%1$d dari %2$d dicek</string>
-    <string name="import_playlist_cut">%1$s hanya membagikan %2$d lagu pertama dari daftar ini, jadi lagu setelahnya tidak diimpor.</string>
-    <string name="import_playlist_other">Aplikasi lain</string>
-    <string name="import_playlist_other_where">Ekspor playlist sebagai file CSV dari aplikasi itu (atau situs seperti TuneMyMusic), lalu buka Setelan › Cadangkan dan pulihkan › Impor playlist CSV.</string>
-    <string name="import_playlist_other_desc">Tidal, Amazon Music, dan lainnya: ekspor playlist sebagai file CSV lalu pilih di sini</string>
-    <string name="festival_greeting_halloween">Selamat Halloween</string>
-    <string name="star_prompt_already">Sudah diberi bintang</string>
-    <string name="update_prompt_title">Blazify %s sudah hadir</string>
-    <string name="update_prompt_body">Fitur baru dan perbaikan sudah siap. Musik dan pustaka Anda tetap seperti semula.</string>
-    <string name="update_prompt_update">Perbarui</string>
-    <string name="spatial_sound">Suara 3D</string>
-    <string name="spatial_sound_off">Nonaktif</string>
-    <string name="spatial_sound_surround">Surround</string>
-    <string name="spatial_sound_orbit">8D</string>
-    <string name="spatial_sound_desc_off">Nonaktif. Surround menempatkan lagu di sekitar Anda; 8D membuatnya berputar mengelilingi kepala. Paling bagus dengan headphone</string>
-    <string name="spatial_sound_desc_surround">Surround: lagu terdengar dari speaker di sekitar Anda, lengkap dengan lebar suara dan ruangan di belakangnya</string>
-    <string name="spatial_sound_desc_orbit">8D: lagu perlahan berputar mengelilingi kepala Anda</string>
-    <string name="search_offline">Cari lagu di ponsel ini…</string>
-    <string name="search_offline_notice">Tidak ada koneksi. Menampilkan lagu yang bisa diputar offline: diunduh, tersimpan di cache, dan di perangkat ini.</string>
-    <string name="offline_home_group">Beranda tanpa koneksi</string>
-    <string name="offline_home_cached">Lagu di cache</string>
-    <string name="offline_home_cached_desc">Lagu yang tersimpan utuh di cache lagu setelah Anda memutarnya</string>
-    <string name="offline_home_downloaded">Lagu yang diunduh</string>
-    <string name="offline_home_downloaded_desc">Lagu yang Anda unduh</string>
-    <string name="offline_home_device">Lagu di perangkat ini</string>
-    <string name="offline_home_device_desc">File musik Anda sendiri di ponsel ini</string>
-    <string name="whats_new">Yang baru</string>
-    <string name="hint_whats_new">Fitur baru, masing-masing dengan demo singkat</string>
-    <string name="whats_new_title">Yang baru di %1$s</string>
-    <string name="whats_new_section_new">Baru di versi ini</string>
-    <string name="whats_new_section_core">Yang bisa dilakukan Blazify</string>
-    <string name="whats_new_see_all">Lihat semua fitur</string>
-    <string name="whats_new_see_fewer">Tampilkan lebih sedikit</string>
-    <string name="whats_new_release_notes">Catatan rilis lengkap</string>
-    <string name="whats_new_skip">Lewati</string>
-    <string name="whats_new_see_more">Lihat selengkapnya</string>
-    <string name="whats_new_kind_new">Baru</string>
-    <string name="whats_new_kind_improved">Ditingkatkan</string>
-    <string name="whats_new_kind_fixed">Diperbaiki</string>
-    <string name="whats_new_card_position">%1$d dari %2$d</string>
-    <string name="whats_new_lyric_video_title">Lirik <annotation type="accent">jadi video</annotation></string>
-    <string name="whats_new_lyric_video_desc">Buat video dari lirik: pilih bagiannya, lalu atur gaya kata-katanya atau taruh di atas foto Anda. Ketuk kata-kata untuk memindahkan atau mengubah ukurannya.</string>
-    <string name="whats_new_android_auto_title">Lebih baik di <annotation type="accent">mobil</annotation></string>
-    <string name="whats_new_android_auto_desc">Android Auto terbuka di Untuk Anda, menampilkan lagu, album, dan artis Anda sebagai sampul, dan langsung dimuat. Tidak lagi terus memuat di beberapa ponsel.</string>
-    <string name="whats_new_wrapped_title">Tahun Anda, <annotation type="accent">Wrapped</annotation></string>
-    <string name="whats_new_wrapped_desc">Lagu teratas Anda diputar sebagai satu mix yang mengalir dan setiap halaman bergerak mengikuti ketukan. Buka dari kartu di Beranda.</string>
-    <string name="whats_new_year_video_title">Tahun Anda <annotation type="accent">dalam video</annotation></string>
-    <string name="whats_new_year_video_desc">30 detik dari lima lagu teratas Anda dengan suara dan lirik aslinya. Bagikan dari kartu sapaan.</string>
-    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> yang baru</string>
-    <string name="whats_new_together_page_desc">Jadi host atau bergabung dengan satu sakelar, tempel kode atau tautan, dan lihat sekilas siapa yang sedang mendengarkan.</string>
-    <string name="whats_new_languages_title"><annotation type="accent">18 bahasa baru</annotation></string>
-    <string name="whats_new_languages_desc">Semua layar kini dalam bahasa Swedia, Finlandia, Norwegia, Tamil, Telugu, Malayalam, Punjabi, Persia, Melayu, dan lainnya.</string>
-    <string name="whats_new_report_title">Laporan yang <annotation type="accent">menjelaskan dirinya sendiri</annotation></string>
-    <string name="whats_new_report_desc">Satu ketukan menyebutkan apa yang salah, dan laporan membawa yang dibutuhkan untuk memperbaikinya, tanpa hal pribadi.</string>
-    <string name="whats_new_fewer_stops_title"><annotation type="accent">Lebih jarang berhenti</annotation>, lebih banyak musik</string>
-    <string name="whats_new_fewer_stops_desc">Unduhan tetap punya sampul saat offline, salinan yang rusak diambil ulang, dan ketukan cepat tidak lagi menghentikan lagu.</string>
-    <string name="whats_new_spatial_sound_title"><annotation type="accent">Suara 3D</annotation> menggerakkan lagu di sekitar Anda</string>
-    <string name="whats_new_spatial_sound_desc">Surround menempatkannya di speaker sekitar Anda, 8D berputar mengelilingi kepala. Ada di pengaturan Pemutar.</string>
-    <string name="whats_new_offline_search_title"><annotation type="accent">Pencarian</annotation> bekerja tanpa koneksi</string>
-    <string name="whats_new_offline_search_desc">Menemukan lagu yang diunduh, tersimpan di cache, dan lokal berdasarkan judul, artis, atau album.</string>
-    <string name="whats_new_trending_title"><annotation type="accent">Sedang Tren</annotation> mengikuti negara Anda</string>
-    <string name="whats_new_trending_desc">Tangga lagu dan bagian baru di Beranda menampilkan apa yang populer di tempat Anda.</string>
-    <string name="whats_new_keeps_playing_title">Lagu berikutnya <annotation type="accent">sesuai suasana hati Anda</annotation></string>
-    <string name="whats_new_keeps_playing_desc">Lagu dari Beranda diikuti lagu lain dengan bahasa dan gaya yang sama, dan musik terus berputar saat daftar selesai.</string>
-    <string name="whats_new_video_art_finder_title"><annotation type="accent">Sampul Video</annotation> menemukan video musik yang asli</string>
-    <string name="whats_new_video_art_finder_desc">Tidak ada lagi cover, versi live, atau video lirik jika video resmi lagu itu tersedia.</string>
-    <string name="whats_new_accounts_title"><annotation type="accent">Ganti akun</annotation> dengan sekali ketuk</string>
-    <string name="whats_new_accounts_desc">Akun Google yang Anda gunakan untuk masuk tetap tersimpan, jadi Anda bisa berpindah di antaranya.</string>
-    <string name="whats_new_queue_swipe_title"><annotation type="accent">Geser ke kanan</annotation> untuk memutar lagu berikutnya</string>
-    <string name="whats_new_queue_swipe_desc">Antrean tidak lagi dikunci: seret untuk mengurutkan, geser ke kiri untuk menghapus.</string>
-    <string name="whats_new_recognition_wave_title"><annotation type="accent">Pengenal lagu</annotation> mendengarkan dengan gelombang suara</string>
-    <string name="whats_new_recognition_wave_desc">Menunjukkan kapan sedang mendengarkan dan mencari, dengan tips jika lagu tidak ditemukan.</string>
-    <string name="whats_new_core_downloads_title"><annotation type="accent">Unduh</annotation> lagu untuk diputar offline</string>
-    <string name="whats_new_core_downloads_desc">Ketuk panah pada lagu, album, atau playlist, dan lagu bisa diputar tanpa koneksi.</string>
-    <string name="whats_new_core_lyrics_title"><annotation type="accent">Lirik tersinkron</annotation> menyala kata demi kata</string>
-    <string name="whats_new_core_lyrics_desc">Dengan terjemahan dan romanisasi, dari sumber pilihan Anda.</string>
-    <string name="whats_new_core_player_designs_title"><annotation type="accent">Tujuh desain pemutar</annotation> untuk dipilih</string>
-    <string name="whats_new_core_player_designs_desc">Klasik, Cincin, Sampul Penuh, Piringan Hitam, Kaset, Radio, dan Sampul Video, diwarnai sesuai lagu.</string>
-    <string name="whats_new_core_equalizer_title"><annotation type="accent">Equalizer 10 band</annotation> dengan preset</string>
-    <string name="whats_new_core_equalizer_desc">Seret tiap band, pilih preset, atau impor profil AutoEQ untuk headphone Anda.</string>
-    <string name="whats_new_core_sleep_timer_title"><annotation type="accent">Waktu tidur</annotation> menghentikan musik untuk Anda</string>
-    <string name="whats_new_core_sleep_timer_desc">Ketuk ikon bulan di pemutar lalu pilih menitnya, atau berhenti di akhir lagu.</string>
-    <string name="whats_new_core_together_title"><annotation type="accent">Blaze Together</annotation> memutar musik serempak dengan teman</string>
-    <string name="whats_new_core_together_desc">Bagikan kode ruang, dan semua orang mendengar lagu yang sama pada saat yang sama.</string>
-    <string name="whats_new_core_recognition_title"><annotation type="accent">Kenali</annotation> lagu yang diputar di sekitar Anda</string>
-    <string name="whats_new_core_recognition_desc">Ketuk gelombang suara di bilah pencarian, dan Blazify menyebutkan judul lagunya.</string>
-    <string name="whats_new_core_local_music_title"><annotation type="accent">Musik Anda sendiri</annotation> diputar bersama streaming</string>
-    <string name="whats_new_core_local_music_desc">File musik di ponsel Anda berbagi pustaka, antrean, dan pemutar yang sama.</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Tampilan &amp; Nuansa</annotation> mengubah gaya aplikasi</string>
-    <string name="whats_new_core_look_and_feel_desc">Tema, pemutar, pemutar mini, lirik, dan Beranda, dengan pratinjau langsung saat Anda mengatur.</string>
-    <string name="whats_new_core_video_art_title"><annotation type="accent">Sampul Video</annotation> memutar video musiknya</string>
-    <string name="whats_new_core_video_art_desc">Video resmi lagu diputar di belakang pemutar, tanpa suara dan selaras dengan lagu.</string>
-    <string name="whats_new_core_cast_title"><annotation type="accent">Transmisikan</annotation> ke TV Anda</string>
-    <string name="whats_new_core_cast_desc">Kirim musik ke Chromecast atau Google TV dari pemutar.</string>
-    <string name="player_design_radio">Radio</string>
-    <string name="whats_new_radio_player_title"><annotation type="accent">Radio antik</annotation> memutar lagu Anda</string>
-    <string name="whats_new_radio_player_desc">Desain pemutar baru: sampul di jendelanya, jarum penunjuk yang mengikuti lagu, satu kenop untuk memutar dan menjeda, satu lagi untuk volume.</string>
-    <string name="whats_new_import_title">Bawa playlist dari <annotation type="accent">aplikasi apa pun</annotation></string>
-    <string name="whats_new_import_desc">Tempel link dari Spotify, Apple Music, YouTube Music, JioSaavn, Deezer, atau Gaana. Blazify mengenali aplikasinya dan menemukan setiap lagu.</string>
-    <string name="together_tagline">Dengarkan lagu yang sama di detik yang sama dengan teman-teman Anda, di mana pun mereka berada.</string>
-    <string name="together_your_name">Nama Anda</string>
-    <string name="together_name_hint">Teman akan melihat nama ini di ruangan</string>
-    <string name="together_start_room">Buat ruangan</string>
-    <string name="together_code_hint">Kode 8 karakter dari host</string>
-    <string name="together_host_hint">Anda yang memilih musik. Anda akan mendapat kode, tautan, dan kode QR untuk dibagikan.</string>
-    <string name="together_join_hint">Minta kode dari host, atau buka tautan undangan yang mereka kirim.</string>
-    <string name="together_paste">Tempel</string>
-    <string name="together_how_title">Cara kerja ruangan</string>
-    <string name="together_how_sync_title">Selalu sinkron</string>
-    <string name="together_how_sync_desc">Semua orang mendengar detik yang sama dari lagu yang sama. Putar, jeda, dan lewati mengikuti host.</string>
-    <string name="together_how_invite_title">Undang sesuka Anda</string>
-    <string name="together_how_invite_desc">Bagikan kode, tautan, atau kode QR. Host mengizinkan setiap tamu masuk satu per satu, atau mengizinkan semua orang masuk otomatis lewat pengaturan.</string>
-    <string name="together_how_suggest_title">Semua bisa menambah lagu</string>
-    <string name="together_how_suggest_desc">Tamu menyarankan lagu dari menu lagu mana pun, dan host memilih apa yang masuk ke antrean.</string>
-    <string name="together_how_free_title">Gratis, tanpa akun</string>
-    <string name="together_how_free_desc">Cukup pilih nama. Tanpa masuk akun dan tanpa biaya.</string>
-    <string name="together_listeners">Pendengar · %d</string>
-    <string name="together_away">Tidak di tempat</string>
-    <string name="together_manage_hint">Ketuk pendengar untuk mengelolanya</string>
-    <string name="together_now_playing">Sedang diputar</string>
-    <string name="together_playing">Diputar</string>
-    <string name="together_paused">Dijeda</string>
-    <string name="together_nothing_playing">Belum ada yang diputar</string>
-    <string name="together_nothing_playing_host">Putar lagu apa saja dan semua orang di ruangan akan mendengarnya.</string>
-    <string name="together_nothing_playing_guest">Host belum memilih lagu.</string>
-    <string name="together_up_next">%d berikutnya</string>
-    <string name="together_suggested_by">Disarankan oleh %s</string>
-    <string name="together_share_invite">Bagikan</string>
-    <string name="together_invite_text">Dengarkan bersamaku di Blazify. Ruangan %1$s: %2$s</string>
-    <string name="together_qr">Kode QR</string>
-    <string name="together_scan_to_join">Pindai untuk bergabung</string>
-    <string name="together_scan_desc">Arahkan kamera ponsel ke kode ini untuk membuka undangan.</string>
-    <string name="wrapped_msg_1_tease">Semoga Anda tidak kecewa...</string>
-    <string name="wrapped_msg_1_reveal">Itu **%d menit**. Baru pemanasan?</string>
-    <string name="wrapped_msg_2_tease">Masih coba-coba, ya?</string>
-    <string name="wrapped_msg_2_reveal">**%d menit** itu celup sebentar di lautan musik.</string>
-    <string name="wrapped_msg_3_tease">Tahun ini sibuk, ya?</string>
-    <string name="wrapped_msg_3_reveal">**%d menit**: singkat, manis, dan langsung ke inti.</string>
-    <string name="wrapped_msg_4_tease">Katanya diam itu emas...</string>
-    <string name="wrapped_msg_4_reveal">Tapi Anda lebih memilih **%d menit** keramaian.</string>
-    <string name="wrapped_msg_5_tease">Sepertinya Anda baru saja menemukan Blazify...</string>
-    <string name="wrapped_msg_5_reveal">Dan Anda sudah memberi **%d menit** untuk lagu-lagu.</string>
-    <string name="wrapped_msg_6_tease">Anda punya kehidupan di luar musik.</string>
-    <string name="wrapped_msg_6_reveal">**%d menit** itu seimbang dan sehat. Kami hargai itu.</string>
-    <string name="wrapped_msg_7_tease">Tidak terlalu sepi, tidak terlalu ramai.</string>
-    <string name="wrapped_msg_7_reveal">Vibe yang pas selama **%d menit**.</string>
-    <string name="wrapped_msg_8_tease">Mampir santai dalam perjalanan Anda.</string>
-    <string name="wrapped_msg_8_reveal">Terima kasih sudah mampir selama **%d menit**.</string>
-    <string name="wrapped_msg_9_tease">Musik jelas dunia Anda.</string>
-    <string name="wrapped_msg_9_reveal">**%d menit** adalah soundtrack mantap untuk tahun Anda.</string>
-    <string name="wrapped_msg_10_tease">Kami cukup sering melihat Anda di sini.</string>
-    <string name="wrapped_msg_10_reveal">Selalu membangun suasana selama **%d menit**.</string>
-    <string name="wrapped_msg_11_tease">Perjalanan Anda pasti seru.</string>
-    <string name="wrapped_msg_11_reveal">**%d menit** penuh melodi.</string>
-    <string name="wrapped_msg_12_tease">Konsisten. Andal. Berirama.</string>
-    <string name="wrapped_msg_12_reveal">Anda tahu apa yang Anda suka, selama **%d menit**.</string>
-    <string name="wrapped_msg_13_tease">Pernahkah Anda melepas headphone?</string>
-    <string name="wrapped_msg_13_reveal">**%d menit** menunjukkan musik adalah oksigen Anda.</string>
-    <string name="wrapped_msg_14_tease">Baterai Anda sudah minta ampun.</string>
-    <string name="wrapped_msg_14_reveal">Tapi telinga Anda sangat menikmati **%d menit** itu.</string>
-    <string name="wrapped_msg_15_tease">Energi tokoh utama terdeteksi.</string>
-    <string name="wrapped_msg_15_reveal">Hidup Anda bak film selama **%d menit**.</string>
-    <string name="wrapped_msg_16_tease">Jalan, kerja, tidur...</string>
-    <string name="wrapped_msg_16_reveal">Selalu ada lagu yang diputar selama **%d menit** itu.</string>
-    <string name="wrapped_msg_17_tease">Anda... baik-baik saja?</string>
-    <string name="wrapped_msg_17_reveal">Anda benar-benar tinggal di sini selama **%d menit**.</string>
-    <string name="wrapped_msg_18_tease">Kami khawatir dengan gendang telinga Anda.</string>
-    <string name="wrapped_msg_18_reveal">Kelas top 1%%. **%d menit** itu legendaris.</string>
-    <string name="wrapped_msg_19_tease">Anda takut sunyi, ya?</string>
-    <string name="wrapped_msg_19_reveal">Dinding suara sepanjang tahun, selama **%d menit**.</string>
-    <string name="wrapped_msg_20_tease">Penguji stres bersertifikat.</string>
-    <string name="wrapped_msg_20_reveal">Anda membuat server kami lembur selama **%d menit**.</string>
-    <string name="wrapped_msg_fallback_tease">Sepertinya kami lupa hitungannya!</string>
-    <string name="wrapped_msg_fallback_reveal">Tapi Anda pasti sudah mendengarkan **%d menit** musik.</string>
-    <string name="report_problem_what">Apa masalahnya?</string>
-    <string name="report_kind_no_sound">Tidak ada suara</string>
-    <string name="report_kind_wont_play">Lagu tidak mau diputar</string>
-    <string name="report_kind_stops">Berhenti atau melewati lagu sendiri</string>
-    <string name="report_kind_crash">Aplikasi tertutup atau macet</string>
-    <string name="report_kind_other">Masalah lain</string>
-    <string name="report_problem_show">Lihat semua yang dikirim</string>
-    <string name="report_problem_hide">Sembunyikan detail</string>
-    <string name="report_problem_copied">Laporan disalin. Tempel di pesan Anda, tidak perlu yang lain.</string>
-    <string name="report_problem_paste_in_issue">Laporan disalin. Tempel di kotak deskripsi.</string>
-    <string name="whats_new_any_lyrics_title">Video dari <annotation type="accent">lirik apa pun</annotation></string>
-    <string name="whats_new_any_lyrics_desc">Lirik tanpa waktu, seperti sebagian besar lagu Nepal dan Hindi, kini juga bisa jadi video. Geser bagiannya sampai kata-katanya pas dengan nyanyiannya.</string>
-    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> tinggal satu ketukan</string>
-    <string name="whats_new_wrapped_button_desc">Tombol Wrapped di kartu sapaan membuka tahun Anda, dan menutup kartu Wrapped kini meminta konfirmasi dulu.</string>
-    <string name="whats_new_report_language_title">Laporkan masalah <annotation type="accent">dalam bahasa Anda</annotation></string>
-    <string name="whats_new_report_language_desc">Apa yang salah dan apa yang dikirim kini tersedia dalam 59 bahasa.</string>
-    <string name="whats_new_long_words_title">Pustaka muat <annotation type="accent">kata-kata panjang</annotation></string>
-    <string name="whats_new_long_words_desc">Dalam bahasa Rusia dan bahasa lain dengan kata-kata panjang, tombol Impor menyusut agar muat dan judul tidak lagi terpotong di tengah kata.</string>
 </resources>

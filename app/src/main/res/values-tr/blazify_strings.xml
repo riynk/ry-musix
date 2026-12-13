@@ -254,7 +254,7 @@
     <string name="wrapped_ready_title">ÖZETİN HAZIR!</string>
     <string name="wrapped_ready_subtitle">Bu yıl neleri sevdiğini görme zamanı…</string>
     <string name="wrapped_thank_you">Dinlediğin için teşekkürler!</string>
-    <string name="wrapped_special_thanks">Müzik severler için ❤️ ile yapıldı</string>
+    <string name="wrapped_special_thanks">Blazify\'i oluşturduğu için MO Agamy\'ye özel teşekkürler</string>
     <string name="wrapped_close">Özeti kapat</string>
     <string name="wrapped_playlist_title">%s Özetin</string>
     <string name="wrapped_create_playlist">Oynatma listesi oluştur</string>
@@ -320,7 +320,7 @@
     <string name="crop_album_art">Albüm resmini kırp</string>
     <string name="crop_album_art_desc">Video küçük resimlerini kırparak kare en boy oranını zorlayın</string>
     <string name="keep_screen_on_when_player_is_expanded">Oynatıcı açıkken ekranı açık tut</string>
-    <string name="listen_together">Blaze Together</string>
+    <string name="listen_together">Birlikte Dinle</string>
     <string name="listen_together_server_url">Sunucu URL\'si</string>
     <string name="listen_together_username">Kullanıcı adı</string>
     <string name="listen_together_connected">Bağlanıldı</string>
@@ -340,13 +340,13 @@
     <string name="listen_together_logs">Bağlantı kayıtları</string>
     <string name="listen_together_no_logs">Henüz hiç kayıt yok</string>
     <string name="listen_together_description">Arkadaşlarınızla gerçek zamanlı olarak müzik dinleyin. Oda sahibi olmak için bir oda oluşturun veya bir kodla mevcut odaya katılın</string>
-    <string name="listen_together_background_disconnect_note">NOT: Bağlı olduğunuz halde bir odada değilseniz Blaze Together özelliği, pil tasarrufu sağlamak için arka planda 30 dakika sonra bağlantıyı keser</string>
-    <string name="listen_together_not_configured">Blaze Together özelliği ayarlanmadı. Lütfen sunucu URL\'sini şuradan yapılandırın: Blaze Together &gt; Ayarlar &gt; Sunucu URL\'si</string>
+    <string name="listen_together_background_disconnect_note">NOT: Bağlı olduğunuz halde bir odada değilseniz Birlikte Dinle özelliği, pil tasarrufu sağlamak için arka planda 30 dakika sonra bağlantıyı keser</string>
+    <string name="listen_together_not_configured">Birlikte Dinle özelliği ayarlanmadı. Lütfen sunucu URL\'sini şuradan yapılandırın: Birlikte Dinle &gt; Ayarlar &gt; Sunucu URL\'si</string>
     <string name="listen_together_suggestion_received">%1$s, %2$s şarkısını önerdi</string>
     <string name="listen_together_suggestion_sent">Öneri oda sahibine gönderildi!</string>
     <string name="listen_together_join_request_notification">%1$s odaya katılmak istiyor</string>
-    <string name="listen_together_notification_channel_name">Blaze Together</string>
-    <string name="listen_together_notification_channel_desc">Blaze Together etkinlikleri için bildirimler</string>
+    <string name="listen_together_notification_channel_name">Birlikte Dinle</string>
+    <string name="listen_together_notification_channel_desc">Birlikte Dinle etkinlikleri için bildirimler</string>
     <string name="listen_together_room_created">Oda oluşturuldu: %s</string>
     <string name="listen_together_cannot_edit_username_in_room">Bir odadayken kullanıcı adı değiştirilemez</string>
     <string name="waiting_for_approval">Oda sahibinin onayı bekleniyor…</string>
@@ -439,7 +439,7 @@
     <string name="tap_to_play">Blazify\'i açmak için dokun</string>
     <string name="widget_music_player">Müzik Çalar</string>
     <string name="widget_turntable">Dönen plak</string>
-    <string name="together">Blaze Together</string>
+    <string name="together">Birlikte</string>
     <string name="enter_room_code">Bir oda kodu girin</string>
     <string name="listen_together_settings_desc">Sunucu, kullanıcı adı ve daha fazlasını yapılandırın</string>
     <string name="ai_lyrics_translation">Yapay zeka ile şarkı sözü çevirisi</string>
@@ -497,8 +497,8 @@
     <string name="crossfade_beta_message">Çapraz geçiş yeni bir özelliktir ve hatalar içerebilir. Sorun yaşarsanız lütfen bildirin.\n\nNOT: Bu özellik teknik kısıtlamalar nedeniyle ses offload özelliğini devre dışı bırakır</string>
     <string name="audio_offload_disabled_by_crossfade">Çapraz geçiş etkin olduğu için devre dışı bırakıldı</string>
     <string name="hide_youtube_shorts">YouTube Shorts\'u gizle</string>
-    <string name="listen_together_in_top_bar">Blaze Together özelliği üst çubukta</string>
-    <string name="listen_together_in_top_bar_desc">Blaze Together özelliğini gezinti çubuğu yerine üst uygulama çubuğunda göster</string>
+    <string name="listen_together_in_top_bar">Birlikte Dinle özelliği üst çubukta</string>
+    <string name="listen_together_in_top_bar_desc">Birlikte Dinle özelliğini gezinti çubuğu yerine üst uygulama çubuğunda göster</string>
     <string name="prevent_duplicate_tracks_in_queue">Sıradaki yinelenenleri önle</string>
     <string name="prevent_duplicate_tracks_in_queue_desc">Sırada zaten bulunan bir parça eklendiğinde, tekrar eklenmek yerine önceki konumundan taşınır</string>
     <string name="ai_translation_literal_desc">Anlamı hedef dile çevirir</string>
@@ -1060,7 +1060,7 @@
     <string name="romanize_languages_title">Latin harflerine çevrilecek diller</string>
     <string name="report_problem">Sorun bildir</string>
     <string name="hint_report_problem">Bir şey çalışmıyor mu? Bana anlatın</string>
-    <string name="report_problem_body">Hiçbir şey yazmanıza gerek yok. Rapor, sürümünüzü ve telefonunuzu, sesin şu anki ayarlarını ve uygulamanın son kayıtlarını içerir; böylece sorun yalnızca bundan bulunabilir. Bağlantılar ve hesaplar dahil edilmez ve siz göndermedikçe hiçbir şey gönderilmez.</string>
+    <string name="report_problem_body">Ne olduğunu anlatın; aşağıdaki ayrıntılarla birlikte gönderilecek, böylece kimsenin hangi sürümü kullandığınızı sormasına gerek kalmaz.</string>
     <string name="report_problem_email">E-posta olarak gönder</string>
     <string name="report_problem_open">Sorun takipçisini aç</string>
     <string name="report_problem_copy">Panoya kopyala</string>
@@ -1104,7 +1104,7 @@
     <string name="social_instagram">Instagram</string>
     <string name="settings_group_connections">Bağlantılar</string>
     <string name="hint_integrations">Discord Rich Presence, Last.fm scrobbling</string>
-    <string name="hint_together_settings">Blaze Together senkronizasyonu ve oda ayarları</string>
+    <string name="hint_together_settings">Birlikte Dinle senkronizasyonu ve oda ayarları</string>
     <string name="guest">Misafir</string>
     <string name="manage_account">Hesabınızı yönetin</string>
     <string name="tap_to_sign_in">Oturum açmak için dokunun</string>
@@ -1194,369 +1194,4 @@
     <string name="home_search_hint">Şarkı, albüm, sanatçı arayın…</string>
     <string name="reconnect">Yeniden bağlan</string>
     <string name="no_recognition_history">Tanıma geçmişi yok</string>
-    <string name="import_spotify">Spotify\'dan içe aktar</string>
-    <string name="sponsorblock">Şarkı olmayan kısımları atla</string>
-    <string name="listenbrainz_integration">ListenBrainz</string>
-    <string name="repeat_times">Birkaç kez çal</string>
-    <string name="repeat_times_hint">Şarkıyı belirlenen sayıda tekrarlar, ardından devam eder</string>
-    <string name="repeat_times_left">%1$d kez daha</string>
-    <string name="repeat_times_choose">Kaç kez daha?</string>
-    <string name="repeat_times_stop">Tekrarı durdur</string>
-    <plurals name="repeat_times_count">
-        <item quantity="one">%1$d kez</item>
-        <item quantity="other">%1$d kez</item>
-    </plurals>
-    <string name="listenbrainz_scrobbling">Dinlediklerimi ListenBrainz\'e gönder</string>
-    <string name="listenbrainz_desc">Size ait olan ve yanınızda götürebileceğiniz açık bir dinleme geçmişi. MusicBrainz ekibi tarafından yürütülür.</string>
-    <string name="listenbrainz_signed_in">%1$s olarak gönderiliyor</string>
-    <string name="listenbrainz_token">Kullanıcı tokeni</string>
-    <string name="listenbrainz_token_hint">Kullanıcı tokenini ListenBrainz ayarlar sayfanızdan kopyalayıp buraya yapıştırın.</string>
-    <string name="listenbrainz_checking">Token kontrol ediliyor…</string>
-    <string name="listenbrainz_refused">ListenBrainz bu tokeni kabul etmedi.</string>
-    <string name="listenbrainz_save">Kontrol et ve kaydet</string>
-    <string name="listenbrainz_save_desc">Bir şey gönderilmeden önce tokenin çalıştığından emin olur</string>
-    <string name="listenbrainz_get_token">Token al</string>
-    <string name="listenbrainz_get_token_desc">ListenBrainz ayarlar sayfanızı açar</string>
-    <string name="listenbrainz_forget">Bu tokeni unut</string>
-    <string name="listenbrainz_forget_desc">Göndermeyi durdurur ve tokeni bu telefondan siler</string>
-    <string name="sponsorblock_desc">Müzik videolarındaki konuşmaları, jenerikleri ve sponsor aralarını atlamak için SponsorBlock topluluğunun işaretlerini kullanır. Blazify yalnızca bir kodun birkaç karakteriyle sorgu yapar, böylece sunucu ne dinlediğinizi asla öğrenmez.</string>
-    <string name="sponsorblock_categories">Neler atlansın</string>
-    <string name="sponsorblock_non_music">Müzik olmayan her şey</string>
-    <string name="sponsorblock_sponsor">Sponsor araları</string>
-    <string name="sponsorblock_self_promotion">Kendi tanıtımı</string>
-    <string name="sponsorblock_intro">Girişler</string>
-    <string name="sponsorblock_outro">Kapanışlar ve jenerik</string>
-    <string name="import_action">İçe aktar</string>
-    <string name="open_playlist">Çalma listesini aç</string>
-    <string name="import_spotify_link">Spotify çalma listesi bağlantısı</string>
-    <string name="import_spotify_hint">Çalma listesini Spotify\'da açın, Paylaş\'a ve ardından Bağlantıyı kopyala\'ya dokunun. Çalma listesi herkese açık olmalıdır.</string>
-    <string name="import_spotify_reading">Çalma listesi okunuyor…</string>
-    <string name="import_spotify_progress">Şarkı aranıyor: %1$d / %2$d…</string>
-    <string name="import_spotify_done">%2$d şarkıdan %1$d tanesi bulundu.</string>
-    <string name="import_spotify_missing">Bulunamadı: %1$s</string>
-    <string name="import_spotify_only_hundred">Spotify bir çalma listesinin yalnızca ilk 100 şarkısını paylaşır, bu yüzden sonrası içe aktarılmadı.</string>
-    <string name="import_spotify_failed">Bu çalma listesi okunamadı. Bağlantıyı ve listenin herkese açık olup olmadığını kontrol edin.</string>
-    <string name="genres">Türler</string>
-    <string name="all_genres">Tüm türler</string>
-    <string name="fewer_genres">Daha az tür</string>
-    <string name="lyrics_sources">Kaynaklar</string>
-    <string name="home_for_you">Sizin için</string>
-    <string name="japanese_dict_title">Japonca okunuş sözlüğü</string>
-    <string name="japanese_dict_needed">Japonca sözleri Latin harfleriyle göstermek için indirin (%1$d MB, bir kez)</string>
-    <string name="japanese_dict_installed">İndirildi. Japonca sözler Latin harfleriyle gösterilebilir</string>
-    <string name="japanese_dict_downloading">İndiriliyor… %%%1$d</string>
-    <string name="japanese_dict_failed">İndirme tamamlanmadı. Bağlantınızı kontrol edip tekrar deneyin</string>
-    <string name="japanese_dict_prompt">Japonca sözler Latin harfleriyle gösterilsin mi? Bu işlem bir kereliğine %1$d MB indirir.</string>
-    <string name="japanese_dict_download">İndir</string>
-    <string name="japanese_dict_not_now">Şimdi değil</string>
-    <string name="lastfm_own_key">Last.fm API anahtarınız</string>
-    <string name="lastfm_own_key_set">Eklendi</string>
-    <string name="lastfm_own_key_missing">Giriş yapabilmek için gerekli</string>
-    <string name="lastfm_own_key_explain">Bu Blazify sürümünde Last.fm anahtarı bulunmuyor. Last.fm\'de yaklaşık iki dakikada ücretsiz bir anahtar oluşturun, ardından API anahtarını ve paylaşılan sırrı buraya yapıştırın.</string>
-    <string name="lastfm_own_key_create">Last.fm\'de anahtar oluştur</string>
-    <string name="lastfm_api_key">API anahtarı</string>
-    <string name="lastfm_shared_secret">Paylaşılan sır</string>
-    <string name="lastfm_own_key_invalid">İki değeri de yapıştırın; her biri 32 harf ve rakamdan oluşur</string>
-    <string name="queue_plays_next">Sıradaki: %s</string>
-    <string name="repeat">Tekrarla</string>
-    <string name="copy_link_hint">Bu şarkının YouTube Music bağlantısı</string>
-    <string name="add_to_library_hint">Kitaplığınızda saklayın</string>
-    <string name="remove_from_library_hint">Kitaplığınızdan çıkarın</string>
-    <string name="listen_together_song_hint">Bir odada arkadaşlarınızla eş zamanlı dinleyin</string>
-    <string name="listen_together_host_not_allowed">Bu sunucu henüz Blazify ile oda oluşturmaya izin vermiyor. Yine de başkasının oluşturduğu bir odaya katılabilirsiniz.</string>
-    <string name="song_not_found">Şarkı bulunamadı</string>
-    <string name="song_not_found_hint">Telefonunuzu müziğe yaklaştırın, vokalli ya da melodisi net bir kısmı bekleyin ve tekrar deneyin.</string>
-    <string name="finding_the_song">Şarkı aranıyor…</string>
-    <string name="block_artist">Engelle: %1$s</string>
-    <string name="block_artist_hint">Şarkıları önerilerde, radyoda, Ana Sayfa\'da veya aramada çıkmaz</string>
-    <string name="unblock_artist">Engeli kaldır: %1$s</string>
-    <string name="unblock_artist_hint">Şarkıları yeniden çıkabilsin</string>
-    <string name="artist_blocked">Kendiniz seçmedikçe %1$s çalınmayacak</string>
-    <string name="artist_unblocked">%1$s yeniden çıkabilir</string>
-    <string name="blocked_artists">Engellenen sanatçılar</string>
-    <string name="blocked_artists_desc">Dinlemek istemediğiniz sanatçılar</string>
-    <string name="jump_to_playing">Çalan şarkıya git</string>
-    <string name="share_playlist">Çalma listesini paylaş</string>
-    <string name="share_playlist_ways">Bir bağlantı ya da kamerayla okutulacak bir kare kod</string>
-    <string name="share_playlist_hint">Blazify yüklü olan herkes bunu açıp çalma listesini saklayabilir. Şarkılar bir web sitesi üzerinden değil, bağlantının kendisinde taşınır.</string>
-    <string name="shared_playlist_title">Bu çalma listesi saklansın mı?</string>
-    <string name="shared_playlist_kept">%2$d şarkıdan %1$d tanesi saklandı</string>
-    <string name="shared_playlist_failed">Bu çalma listesi saklanamadı</string>
-    <string name="share_playlist_trimmed">Bir bağlantıya %1$d şarkı sığar, bu yüzden son %2$d şarkı dışarıda kaldı.</string>
-    <string name="blocked_artists_empty">Engellenen sanatçı yok. Birini engellemek için bir sanatçının ya da şarkının menüsünden Engelle\'yi seçin.</string>
-    <string name="about_open_source">GPL-3.0 lisansıyla özgür ve açık kaynak</string>
-    <string name="player_design_video">Video Art</string>
-    <string name="video_on_mobile_title">Mobil veri kullanıyorsunuz</string>
-    <string name="video_on_mobile_desc">Videolar kapak görselinden çok daha fazla veri harcar, bu yüzden kapak gösteriliyor. Şarkı her durumda çalmaya devam eder.</string>
-    <string name="video_on_mobile_switch">Mobil veride videoları oynat</string>
-    <string name="video_on_mobile_switch_desc">Video Art oynatıcısında. Videolar kapak görselinden çok daha fazla veri harcar</string>
-    <string name="local_music_reason">Neden: %1$s</string>
-    <plurals name="shared_playlist_body">
-        <item quantity="one">%1$s, bir şarkı, sizinle paylaşıldı.</item>
-        <item quantity="other">%1$s, %2$d şarkı, sizinle paylaşıldı.</item>
-    </plurals>
-    <string name="sync_lyrics_title">Sözleri eşitle</string>
-    <string name="sync_lyrics_menu_desc">Her satırın zamanını belirlemek için şarkı çalarken ona eşlik ederek dokunun</string>
-    <string name="sync_lyrics_hint">Her satır başladığında dokunun</string>
-    <string name="sync_lyrics_tap">Dokun</string>
-    <string name="sync_lyrics_restart">Baştan başla</string>
-    <string name="sync_lyrics_progress">%1$d / %2$d satır</string>
-    <string name="sync_lyrics_done">Her satırın zamanı belirlendi. Saklamak için kaydedin.</string>
-    <string name="sync_lyrics_saved">Sözler eşitlendi</string>
-    <string name="sync_lyrics_other_song">Sözlerini eşitlemek için bu şarkıyı çalın</string>
-    <string name="sync_lyrics_leave">Kaydetmeden çıkılsın mı?</string>
-    <string name="sync_lyrics_leave_desc">Dokunarak belirlediğiniz zamanlar kaybolacak.</string>
-    <string name="sync_lyrics_leave_confirm">Çık</string>
-    <string name="queue_selection">Seçilen şarkılar</string>
-    <string name="offline_mix">Bu telefonda kayıtlı</string>
-    <string name="offline_mix_empty">Bağlantı yok ve bu telefonda henüz kayıtlı şarkı yok. Çevrimdışı dinlemek için şarkı indirin.</string>
-    <string name="accounts_and_channels">Hesaplar ve kanallar</string>
-    <string name="accounts_restart_note">Blazify seçtiğiniz hesapla yeniden başlar ve o hesabın çalma listeleri ile kitaplığı yüklenir. İndirdikleriniz kalır.</string>
-    <string name="accounts_channels_heading">Bu hesaptaki kanallar</string>
-    <string name="accounts_other_heading">Diğer hesaplar</string>
-    <string name="accounts_add_another">Başka bir hesap ekle</string>
-    <string name="accounts_remove">Bu telefondan kaldır</string>
-    <string name="accounts_remove_title">%1$s bu telefondan kaldırılsın mı?</string>
-    <string name="accounts_remove_text">Bu hesabı burada yeniden kullanmak için tekrar oturum açman gerekir. Google hesabının kendisinde hiçbir şey değişmez.</string>
-    <string name="accounts_remove_confirm">Kaldır</string>
-    <string name="accounts_choose_channel">Bir kanal seçin</string>
-    <string name="accounts_choose_channel_note">Çalma listeleriniz ve kitaplığınız seçtiğiniz kanaldan gelir. Bunu daha sonra hesabınızdan değiştirebilirsiniz.</string>
-    <string name="accounts_switching">Geçiş yapılıyor…</string>
-    <string name="accounts_expired">Bu hesabın oturumu kapalı. Kullanmak için yeniden ekleyin.</string>
-    <string name="removed_song_from_queue">\"%s\" sıradan kaldırıldı</string>
-    <string name="downloading_tap_to_stop">İndiriliyor… durdurmak için dokunun</string>
-    <string name="stop_downloading_title">İndirme durdurulsun mu?</string>
-    <string name="stop_downloading_text">Bekleyen veya inen şarkılar durdurulur. İndirmesi biten şarkılar telefonunuzda kalır.</string>
-    <string name="stop_downloading_confirm">Durdur</string>
-    <string name="keep_downloading">İndirmeye devam et</string>
-    <string name="signing_in">Oturum açılıyor…</string>
-    <string name="accounts_add_account">Hesap ekle</string>
-    <string name="accounts_sign_in_hint">Çalma listeleriniz ve kitaplığınız için Google ile oturum açın</string>
-    <string name="accounts_tap_to_manage">Hesabınız, kanallarınız ve senkronizasyon</string>
-    <string name="update_card_title">Güncelleme var</string>
-    <string name="update_card_text">Blazify %1$s indirilmeye hazır</string>
-    <plurals name="accounts_more_saved">
-        <item quantity="one">Bu telefonda %1$d hesap daha</item>
-        <item quantity="other">Bu telefonda %1$d hesap daha</item>
-    </plurals>
-    <string name="mini_player_buttons">Düğmeler</string>
-    <string name="mini_player_buttons_desc">Soldan sağa üç düğme. Bir yere dokun, sonra oraya ne geleceğini seç; kullanılan bir düğmeyi seçersen ikisi yer değiştirir.</string>
-    <string name="mini_player_buttons_reset">Sıfırla</string>
-    <string name="festival_greeting_tihar">Tihar kutlu olsun</string>
-    <string name="festival_greeting_diwali">Diwali kutlu olsun</string>
-    <string name="festival_wish_lights">Sana ve sevdiklerine ışık, sevgi ve müzik</string>
-    <string name="festival_touches">Bayram süsleri</string>
-    <string name="festival_touches_desc">Ülkendeki büyük bayramlarda bayram havasında bir Blazify logosu. Kutlamak için dokun.</string>
-    <string name="festival_greeting_christmas">Mutlu Noeller</string>
-    <string name="festival_greeting_new_year">Mutlu yıllar</string>
-    <string name="festival_greeting_music_day">Dünya Müzik Günü kutlu olsun</string>
-    <string name="festival_greeting_holi">Holi kutlu olsun</string>
-    <string name="festival_greeting_dashain">Dashain kutlu olsun</string>
-    <string name="festival_greeting_lunar_new_year">Ay Yeni Yılı kutlu olsun</string>
-    <string name="festival_greeting_eid">Bayramın mübarek olsun</string>
-    <string name="festival_turn_off">Bayram modunu kapat</string>
-    <string name="festival_wish_joy">Sana ve sevdiklerine neşe, sevgi ve müzik</string>
-    <string name="festival_turned_off">Bayram modu kapalı. Görünüm › Ana Sayfa\'dan yeniden açabilirsin.</string>
-    <string name="artist_latest_release">En yeni çıkış</string>
-    <string name="artist_you_and">Sen ve %1$s</string>
-    <string name="star_prompt_title_short">Blazify hoşuna gidiyor mu?</string>
-    <string name="star_prompt_body_short">GitHub’da bir yıldız, başkalarının onu bulmasına yardım eder. Ücretsiz ve reklamsız.</string>
-    <string name="import_spotify_csv_tip">Listenin tamamı için onu CSV dosyası olarak dışa aktar (Exportify bunu kendi Spotify girişinle yapar), sonra Ayarlar › Yedekle ve geri yükle › CSV çalma listesi içe aktar\'ı kullan.</string>
-    <string name="import_playlist_any">Şu uygulamalardan birinden bir çalma listesi bağlantısı yapıştırın: Spotify, Apple Music, YouTube Music, JioSaavn, Deezer veya Gaana.</string>
-    <string name="import_playlist_paste">Bağlantıyı yapıştır</string>
-    <string name="import_playlist_how">Diğer uygulamada çalma listesini açın, Paylaş\'a ve ardından Bağlantıyı kopyala\'ya dokunun. Herkese açık olmalıdır.</string>
-    <string name="import_playlist_found">Bağlantı kaynağı: %1$s. Aktarmak için İçe aktar\'a dokunun.</string>
-    <string name="import_playlist_unknown">Bu, bu uygulamalardan birine ait bir çalma listesi veya albüm bağlantısı değil.</string>
-    <string name="import_playlist_checked">%1$d / %2$d kontrol edildi</string>
-    <string name="import_playlist_cut">%1$s bu listenin yalnızca ilk %2$d şarkısını paylaşır, bu yüzden sonrası içe aktarılmadı.</string>
-    <string name="import_playlist_other">Diğer uygulamalar</string>
-    <string name="import_playlist_other_where">Çalma listesini o uygulamadan (veya TuneMyMusic gibi bir siteden) CSV dosyası olarak dışa aktarın, sonra Ayarlar › Yedekle ve geri yükle › CSV çalma listesi içe aktar\'ı kullanın.</string>
-    <string name="import_playlist_other_desc">Tidal, Amazon Music ve diğerleri: çalma listesini CSV dosyası olarak dışa aktarın ve burada seçin</string>
-    <string name="festival_greeting_halloween">Mutlu Cadılar Bayramı</string>
-    <string name="star_prompt_already">Zaten yıldız verdim</string>
-    <string name="update_prompt_title">Blazify %s geldi</string>
-    <string name="update_prompt_body">Yeni özellikler ve düzeltmeler hazır. Müziklerin ve kitaplığın olduğu gibi kalır.</string>
-    <string name="update_prompt_update">Güncelle</string>
-    <string name="spatial_sound">3D ses</string>
-    <string name="spatial_sound_off">Kapalı</string>
-    <string name="spatial_sound_surround">Surround</string>
-    <string name="spatial_sound_orbit">8D</string>
-    <string name="spatial_sound_desc_off">Kapalı. Surround şarkıyı etrafına yerleştirir; 8D onu başının etrafında döndürür. En iyisi kulaklıkla</string>
-    <string name="spatial_sound_desc_surround">Surround: şarkı etrafındaki hoparlörlerden gelir, genişliği ve arkasındaki odayla birlikte</string>
-    <string name="spatial_sound_desc_orbit">8D: şarkı yavaşça başının etrafında döner</string>
-    <string name="search_offline">Bu telefondaki şarkılarda ara…</string>
-    <string name="search_offline_notice">Bağlantı yok. Çevrimdışı çalan şarkılar gösteriliyor: indirilenler, önbellektekiler ve bu cihazdakiler.</string>
-    <string name="offline_home_group">Bağlantı yokken Ana Sayfa</string>
-    <string name="offline_home_cached">Önbellekteki şarkılar</string>
-    <string name="offline_home_cached_desc">Çaldıktan sonra şarkı önbelleğinde tamamı saklanan şarkılar</string>
-    <string name="offline_home_downloaded">İndirilen şarkılar</string>
-    <string name="offline_home_downloaded_desc">İndirdiğin şarkılar</string>
-    <string name="offline_home_device">Bu cihazdaki şarkılar</string>
-    <string name="offline_home_device_desc">Bu telefondaki kendi müzik dosyaların</string>
-    <string name="whats_new">Yenilikler</string>
-    <string name="hint_whats_new">Yeni özellikler, her biri kısa bir tanıtımla</string>
-    <string name="whats_new_title">%1$s sürümündeki yenilikler</string>
-    <string name="whats_new_section_new">Bu sürümde yeni</string>
-    <string name="whats_new_section_core">Blazify neler yapabilir</string>
-    <string name="whats_new_see_all">Tüm özellikleri gör</string>
-    <string name="whats_new_see_fewer">Daha az göster</string>
-    <string name="whats_new_release_notes">Tüm sürüm notları</string>
-    <string name="whats_new_skip">Atla</string>
-    <string name="whats_new_see_more">Daha fazlası</string>
-    <string name="whats_new_kind_new">Yeni</string>
-    <string name="whats_new_kind_improved">İyileştirildi</string>
-    <string name="whats_new_kind_fixed">Düzeltildi</string>
-    <string name="whats_new_card_position">%1$d. kart, toplam %2$d</string>
-    <string name="whats_new_lyric_video_title">Şarkı sözleri <annotation type="accent">video olarak</annotation></string>
-    <string name="whats_new_lyric_video_desc">Şarkı sözlerinden video yap: bölümü seç, ardından kelimelere stil ver ya da fotoğraflarının üzerine yerleştir. Taşımak veya boyutlandırmak için kelimelere dokun.</string>
-    <string name="whats_new_android_auto_title"><annotation type="accent">Arabada</annotation> daha iyi</string>
-    <string name="whats_new_android_auto_desc">Android Auto Sizin için bölümünde açılır, şarkılarını, albümlerini ve sanatçılarını kapaklarıyla gösterir ve hemen yüklenir. Bazı telefonlarda artık sonsuza dek yüklenmiyor.</string>
-    <string name="whats_new_wrapped_title">Senin yılın, <annotation type="accent">Wrapped</annotation></string>
-    <string name="whats_new_wrapped_desc">En sevdiğin şarkılar tek bir akıcı miks olarak çalar ve her sayfa ritimle hareket eder. Ana Sayfa\'daki karttan aç.</string>
-    <string name="whats_new_year_video_title">Senin yılın <annotation type="accent">video olarak</annotation></string>
-    <string name="whats_new_year_video_desc">En iyi beşinden 30 saniye, gerçek sesi ve sözleriyle. Karşılama kartından paylaş.</string>
-    <string name="whats_new_together_page_title">Yeni bir <annotation type="accent">Blaze Together</annotation></string>
-    <string name="whats_new_together_page_desc">Tek bir anahtarla oda aç ya da katıl, bir kod veya bağlantı yapıştır ve kimin dinlediğini bir bakışta gör.</string>
-    <string name="whats_new_languages_title"><annotation type="accent">18 yeni dil</annotation></string>
-    <string name="whats_new_languages_desc">Her ekran artık İsveççe, Fince, Norveççe, Tamilce, Telugu, Malayalam, Pencapça, Farsça, Malayca ve daha fazlasında.</string>
-    <string name="whats_new_report_title"><annotation type="accent">Kendini anlatan</annotation> raporlar</string>
-    <string name="whats_new_report_desc">Tek dokunuş neyin ters gittiğini söyler, rapor da düzeltmek için gerekeni taşır, özel hiçbir şey yok.</string>
-    <string name="whats_new_fewer_stops_title"><annotation type="accent">Daha az durma</annotation>, daha çok müzik</string>
-    <string name="whats_new_fewer_stops_desc">İndirilenler kapaklarını çevrimdışı da korur, bozuk kopyalar yeniden alınır ve hızlı dokunuşlar artık şarkıyı durdurmaz.</string>
-    <string name="whats_new_spatial_sound_title"><annotation type="accent">3D ses</annotation> şarkıyı etrafında gezdirir</string>
-    <string name="whats_new_spatial_sound_desc">Surround onu etrafındaki hoparlörlere yerleştirir, 8D başının etrafında döner. Oynatıcı ayarlarında bulabilirsin.</string>
-    <string name="whats_new_offline_search_title"><annotation type="accent">Arama</annotation> bağlantı olmadan da çalışır</string>
-    <string name="whats_new_offline_search_desc">İndirilen, önbellekteki ve yerel şarkılarını ada, sanatçıya veya albüme göre bulur.</string>
-    <string name="whats_new_trending_title"><annotation type="accent">Trendler</annotation> ülkene göre değişir</string>
-    <string name="whats_new_trending_desc">Listeler ve Ana Sayfa\'daki yeni bir bölüm, yaşadığın yerde neyin popüler olduğunu gösterir.</string>
-    <string name="whats_new_keeps_playing_title">Sıradakiler <annotation type="accent">ruh haline uyar</annotation></string>
-    <string name="whats_new_keeps_playing_desc">Ana Sayfa\'dan bir şarkının ardından aynı dilde ve tarzda başkaları gelir, bir liste bitince de müzik çalmaya devam eder.</string>
-    <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> gerçek müzik videosunu bulur</string>
-    <string name="whats_new_video_art_finder_desc">Şarkının kendi videosu varken artık cover, canlı veya sözlü yüklemeler yok.</string>
-    <string name="whats_new_accounts_title">Tek dokunuşla <annotation type="accent">hesap değiştir</annotation></string>
-    <string name="whats_new_accounts_desc">Giriş yaptığın Google hesapları saklanır, böylece aralarında geçiş yapabilirsin.</string>
-    <string name="whats_new_queue_swipe_title">Bir şarkıyı sıradaki yapmak için <annotation type="accent">sağa kaydır</annotation></string>
-    <string name="whats_new_queue_swipe_desc">Sırada artık kilit yok: sıralamak için sürükle, kaldırmak için sola kaydır.</string>
-    <string name="whats_new_recognition_wave_title"><annotation type="accent">Şarkı tanıma</annotation> bir ses dalgasıyla dinler</string>
-    <string name="whats_new_recognition_wave_desc">Ne zaman dinlediğini ve aradığını gösterir, şarkı bulunamazsa ipuçları verir.</string>
-    <string name="whats_new_core_downloads_title">Şarkıları çevrimdışı çalmak için <annotation type="accent">indir</annotation></string>
-    <string name="whats_new_core_downloads_desc">Bir şarkı, albüm veya çalma listesindeki oka dokun, bağlantı olmadan da çalsın.</string>
-    <string name="whats_new_core_lyrics_title"><annotation type="accent">Senkronize sözler</annotation> kelime kelime parlar</string>
-    <string name="whats_new_core_lyrics_desc">Çeviri ve Latinleştirme ile, seçtiğin kaynaklardan.</string>
-    <string name="whats_new_core_player_designs_title">Seçebileceğin <annotation type="accent">yedi oynatıcı tasarımı</annotation></string>
-    <string name="whats_new_core_player_designs_desc">Klasik, Halka, Tam Kapak, Plak, Kaset, Radyo ve Video Art, şarkının renkleriyle.</string>
-    <string name="whats_new_core_equalizer_title">Hazır ayarlı <annotation type="accent">10 bantlı ekolayzer</annotation></string>
-    <string name="whats_new_core_equalizer_desc">Her bandı sürükle, bir hazır ayar seç ya da kulaklığın için bir AutoEQ profili içe aktar.</string>
-    <string name="whats_new_core_sleep_timer_title"><annotation type="accent">Uyku zamanlayıcısı</annotation> müziği senin için durdurur</string>
-    <string name="whats_new_core_sleep_timer_desc">Oynatıcıdaki aya dokun ve dakikayı seç ya da şarkının sonunda durdur.</string>
-    <string name="whats_new_core_together_title"><annotation type="accent">Blaze Together</annotation> arkadaşlarınla eş zamanlı çalar</string>
-    <string name="whats_new_core_together_desc">Bir oda kodu paylaş, herkes aynı şarkıyı aynı anda duysun.</string>
-    <string name="whats_new_core_recognition_title">Etrafında çalan şarkıyı <annotation type="accent">tanımla</annotation></string>
-    <string name="whats_new_core_recognition_desc">Arama çubuğundaki ses dalgasına dokun, Blazify şarkının adını söylesin.</string>
-    <string name="whats_new_core_local_music_title"><annotation type="accent">Kendi müziğin</annotation> akışla yan yana çalar</string>
-    <string name="whats_new_core_local_music_desc">Telefonundaki müzik dosyaları aynı kitaplığı, sırayı ve oynatıcıyı paylaşır.</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Görünüm</annotation> uygulamanın tarzını değiştirir</string>
-    <string name="whats_new_core_look_and_feel_desc">Tema, oynatıcı, mini oynatıcı, şarkı sözleri ve Ana Sayfa, ayar yaparken canlı önizlemeyle.</string>
-    <string name="whats_new_core_video_art_title"><annotation type="accent">Video Art</annotation> müzik videosunu oynatır</string>
-    <string name="whats_new_core_video_art_desc">Şarkının kendi videosu oynatıcının arkasında sessiz ve senkronize oynar.</string>
-    <string name="whats_new_core_cast_title">Televizyonuna <annotation type="accent">yayınla</annotation></string>
-    <string name="whats_new_core_cast_desc">Müziği oynatıcıdan bir Chromecast\'e veya Google TV\'ye gönder.</string>
-    <string name="player_design_radio">Radyo</string>
-    <string name="whats_new_radio_player_title">Şarkılarını <annotation type="accent">eski bir radyo</annotation> çalıyor</string>
-    <string name="whats_new_radio_player_desc">Yeni bir oynatıcı tasarımı: kapak kendi penceresinde, şarkıyı takip eden bir kadran ibresi, çalıp duraklatan bir düğme ve sesi ayarlayan bir düğme daha.</string>
-    <string name="whats_new_import_title">Çalma listelerini <annotation type="accent">her uygulamadan</annotation> getirin</string>
-    <string name="whats_new_import_desc">Spotify, Apple Music, YouTube Music, JioSaavn, Deezer veya Gaana bağlantısı yapıştırın. Blazify uygulamayı tanır ve her şarkıyı bulur.</string>
-    <string name="together_tagline">Arkadaşların nerede olursa olsun, aynı şarkıyı aynı anda onlarla birlikte dinle.</string>
-    <string name="together_your_name">Adın</string>
-    <string name="together_name_hint">Arkadaşların odada bu adı görür</string>
-    <string name="together_start_room">Oda oluştur</string>
-    <string name="together_code_hint">Oda sahibinden 8 karakterlik kod</string>
-    <string name="together_host_hint">Müziği sen seçersin. Paylaşmak için bir kod, bir bağlantı ve bir QR kod alırsın.</string>
-    <string name="together_join_hint">Oda sahibinden kodunu iste ya da gönderdiği davet bağlantısını aç.</string>
-    <string name="together_paste">Yapıştır</string>
-    <string name="together_how_title">Odalar nasıl çalışır</string>
-    <string name="together_how_sync_title">Her zaman senkron</string>
-    <string name="together_how_sync_desc">Herkes aynı şarkının aynı saniyesini duyar. Oynatma, duraklatma ve şarkı geçişlerini oda sahibi yönetir.</string>
-    <string name="together_how_invite_title">İstediğin gibi davet et</string>
-    <string name="together_how_invite_desc">Kodu, bir bağlantıyı ya da QR kodu paylaş. Oda sahibi her misafiri tek tek içeri alır ya da ayarlardan herkesi otomatik olarak kabul eder.</string>
-    <string name="together_how_suggest_title">Herkes şarkı ekler</string>
-    <string name="together_how_suggest_desc">Misafirler herhangi bir şarkının menüsünden şarkı önerir, sıraya neyin gireceğine oda sahibi karar verir.</string>
-    <string name="together_how_free_title">Ücretsiz, hesap gerekmez</string>
-    <string name="together_how_free_desc">Sadece bir ad seç. Giriş yok, ödeme yok.</string>
-    <string name="together_listeners">Dinleyiciler · %d</string>
-    <string name="together_away">Uzakta</string>
-    <string name="together_manage_hint">Yönetmek için bir dinleyiciye dokun</string>
-    <string name="together_now_playing">Şimdi çalıyor</string>
-    <string name="together_playing">Çalıyor</string>
-    <string name="together_paused">Duraklatıldı</string>
-    <string name="together_nothing_playing">Henüz bir şey çalmıyor</string>
-    <string name="together_nothing_playing_host">Herhangi bir şarkı çal, odadaki herkes duysun.</string>
-    <string name="together_nothing_playing_guest">Oda sahibi henüz bir şarkı seçmedi.</string>
-    <string name="together_up_next">Sırada %d şarkı</string>
-    <string name="together_suggested_by">Öneren: %s</string>
-    <string name="together_share_invite">Paylaş</string>
-    <string name="together_invite_text">Blazify\'da benimle dinle. Oda %1$s: %2$s</string>
-    <string name="together_qr">QR kod</string>
-    <string name="together_scan_to_join">Katılmak için tara</string>
-    <string name="together_scan_desc">Daveti açmak için bir telefon kamerasını bu koda doğrult.</string>
-    <string name="wrapped_msg_1_tease">Umarız hayal kırıklığına uğramazsın...</string>
-    <string name="wrapped_msg_1_reveal">**%d dakika**. Daha ısınma turundasın, değil mi?</string>
-    <string name="wrapped_msg_2_tease">Suyun sıcaklığını mı yokluyorsun?</string>
-    <string name="wrapped_msg_2_reveal">**%d dakika**, müzik okyanusunda kısa bir dalış.</string>
-    <string name="wrapped_msg_3_tease">Bu yıl yoğun muydun?</string>
-    <string name="wrapped_msg_3_reveal">**%d dakika**: kısa, tatlı ve öz.</string>
-    <string name="wrapped_msg_4_tease">Söz gümüşse sükût altındır, derler...</string>
-    <string name="wrapped_msg_4_reveal">Ama sen **%d dakika** gürültüyü seçtin.</string>
-    <string name="wrapped_msg_5_tease">Blazify ile yeni tanışmışsın gibi görünüyor...</string>
-    <string name="wrapped_msg_5_reveal">Ve şarkılara **%d dakika** ayırdın.</string>
-    <string name="wrapped_msg_6_tease">Müzik dışında da bir hayatın var.</string>
-    <string name="wrapped_msg_6_reveal">**%d dakika** sağlıklı bir denge. Saygı duyuyoruz.</string>
-    <string name="wrapped_msg_7_tease">Ne çok sessiz, ne çok gürültülü.</string>
-    <string name="wrapped_msg_7_reveal">**%d dakika** boyunca tam kıvamında bir hava.</string>
-    <string name="wrapped_msg_8_tease">Yolculuğunda kısa bir mola.</string>
-    <string name="wrapped_msg_8_reveal">**%d dakika** uğradığın için teşekkürler.</string>
-    <string name="wrapped_msg_9_tease">Müzik kesinlikle senin işin.</string>
-    <string name="wrapped_msg_9_reveal">**%d dakika**, yılın için sağlam bir film müziği.</string>
-    <string name="wrapped_msg_10_tease">Seni burada epey gördük.</string>
-    <string name="wrapped_msg_10_reveal">**%d dakika** boyunca havayı hep sen belirledin.</string>
-    <string name="wrapped_msg_11_tease">İşe gidiş yolun eğlenceli olmalı.</string>
-    <string name="wrapped_msg_11_reveal">**%d dakika** melodi.</string>
-    <string name="wrapped_msg_12_tease">İstikrarlı. Güvenilir. Ritmik.</string>
-    <string name="wrapped_msg_12_reveal">**%d dakika** boyunca ne sevdiğini bildin.</string>
-    <string name="wrapped_msg_13_tease">Kulaklığını hiç çıkarıyor musun?</string>
-    <string name="wrapped_msg_13_reveal">**%d dakika**, müziğin oksijenin olduğunu söylüyor.</string>
-    <string name="wrapped_msg_14_tease">Pilin merhamet diliyor.</string>
-    <string name="wrapped_msg_14_reveal">Ama kulakların bu **%d dakikaya** bayıldı.</string>
-    <string name="wrapped_msg_15_tease">Ana karakter enerjisi tespit edildi.</string>
-    <string name="wrapped_msg_15_reveal">**%d dakika** boyunca hayatın bir filmdi.</string>
-    <string name="wrapped_msg_16_tease">Yürürken, çalışırken, uyurken...</string>
-    <string name="wrapped_msg_16_reveal">O **%d dakika** boyunca hep bir şarkı çalıyordu.</string>
-    <string name="wrapped_msg_17_tease">İyi... misin?</string>
-    <string name="wrapped_msg_17_reveal">Resmen **%d dakika** burada yaşadın.</string>
-    <string name="wrapped_msg_18_tease">Kulak zarların için endişeleniyoruz.</string>
-    <string name="wrapped_msg_18_reveal">Resmen en üst %%1\'desin. **%d dakika** efsane.</string>
-    <string name="wrapped_msg_19_tease">Sessizlik seni korkutuyor, değil mi?</string>
-    <string name="wrapped_msg_19_reveal">Bütün yıl bir ses duvarı: **%d dakika**.</string>
-    <string name="wrapped_msg_20_tease">Sertifikalı stres testçisi.</string>
-    <string name="wrapped_msg_20_reveal">Sunucularımız senin için **%d dakika** fazla mesai yaptı.</string>
-    <string name="wrapped_msg_fallback_tease">Galiba saymayı şaşırdık!</string>
-    <string name="wrapped_msg_fallback_reveal">Ama kesinlikle **%d dakika** müzik dinledin.</string>
-    <string name="report_problem_what">Sorun ne?</string>
-    <string name="report_kind_no_sound">Ses yok</string>
-    <string name="report_kind_wont_play">Şarkılar çalmıyor</string>
-    <string name="report_kind_stops">Kendi kendine duruyor veya atlıyor</string>
-    <string name="report_kind_crash">Uygulama kapanıyor veya donuyor</string>
-    <string name="report_kind_other">Başka bir şey</string>
-    <string name="report_problem_show">Gönderilen her şeyi gör</string>
-    <string name="report_problem_hide">Ayrıntıları gizle</string>
-    <string name="report_problem_copied">Rapor kopyalandı. Mesajınıza yapıştırın, başka bir şey gerekmez.</string>
-    <string name="report_problem_paste_in_issue">Rapor kopyalandı. Açıklama kutusuna yapıştırın.</string>
-    <string name="whats_new_any_lyrics_title"><annotation type="accent">Her şarkı sözünden</annotation> video</string>
-    <string name="whats_new_any_lyrics_desc">Çoğu Nepalce ve Hintçe şarkı gibi zamanlaması olmayan sözler de artık videoya dönüşebilir. Sözler şarkıyla eşleşene kadar bölümü kaydır.</string>
-    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> bir dokunuş uzağında</string>
-    <string name="whats_new_wrapped_button_desc">Karşılama kartındaki Wrapped düğmesi yılını açar, Wrapped kartını kapatırken de artık önce sorulur.</string>
-    <string name="whats_new_report_language_title">Sorunu <annotation type="accent">kendi dilinde</annotation> bildir</string>
-    <string name="whats_new_report_language_desc">Neyin yanlış gittiği ve neyin gönderildiği artık 59 dilde.</string>
-    <string name="whats_new_long_words_title">Kütüphanede <annotation type="accent">uzun kelimelere</annotation> yer var</string>
-    <string name="whats_new_long_words_desc">Rusça ve uzun kelimeli diğer dillerde İçe aktar düğmesi sığmak için kısalır ve başlıklar artık kelimenin ortasında bölünmez.</string>
 </resources>

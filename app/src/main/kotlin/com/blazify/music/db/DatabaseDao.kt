@@ -10,7 +10,6 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
-import androidx.room.MapColumn
 import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.room.RewriteQueriesToDropUnusedColumns
@@ -281,18 +280,6 @@ interface DatabaseDao {
     fun artistSongsPreview(
         artistId: String,
         previewSize: Int = 3,
-    ): Flow<List<Song>>
-
-    /** Your songs by an artist: the ones you have listened to most, then liked and downloaded ones. */
-    @Transaction
-    @Query(
-        "SELECT song.* FROM song_artist_map JOIN song ON song_artist_map.songId = song.id " +
-            "WHERE artistId = :artistId AND (song.totalPlayTime > 0 OR song.liked OR song.dateDownload IS NOT NULL) " +
-            "ORDER BY song.totalPlayTime DESC, song.liked DESC LIMIT :limit",
-    )
-    fun artistYourSongs(
-        artistId: String,
-        limit: Int = 5,
     ): Flow<List<Song>>
 
     // Quick picks start from what someone listens to most, measured in time
@@ -684,12 +671,7 @@ interface DatabaseDao {
 
     @Transaction
     @Query("SELECT * FROM song WHERE id IN (:songIds)")
-    suspend fun songsByIdsInOneQuery(songIds: List<String>): List<Song>
-
-    // Phones on Android 10 and older refuse a query with more than 999 values ("too many SQL
-    // variables"), and a big cache or library passes thousands, so the ids go in parts of 500.
-    suspend fun getSongsByIds(songIds: List<String>): List<Song> =
-        songIds.chunked(500).flatMap { songsByIdsInOneQuery(it) }
+    suspend fun getSongsByIds(songIds: List<String>): List<Song>
 
 
     @Transaction
@@ -823,22 +805,6 @@ interface DatabaseDao {
     @Query("DELETE FROM song WHERE id = :id AND isLocal = 1")
     fun deleteLocalSong(id: String)
 
-    /** A file whose album turned out to be only its folder's name loses that album link. */
-    @Transaction
-    fun clearLocalSongAlbum(id: String) {
-        deleteLocalSongAlbumMap(id)
-        clearLocalSongAlbumId(id)
-    }
-
-    @Query("DELETE FROM song_album_map WHERE songId = :id AND albumId LIKE 'local-album:%'")
-    fun deleteLocalSongAlbumMap(id: String)
-
-    @Query("UPDATE song SET albumId = NULL WHERE id = :id AND isLocal = 1 AND albumId LIKE 'local-album:%'")
-    fun clearLocalSongAlbumId(id: String)
-
-    @Query("DELETE FROM album WHERE id LIKE 'local-album:%' AND id NOT IN (SELECT albumId FROM song_album_map)")
-    fun deleteEmptyLocalAlbums()
-
     @Query(
         """
         UPDATE song
@@ -863,16 +829,6 @@ interface DatabaseDao {
     @SuppressWarnings(RoomWarnings.QUERY_MISMATCH)
     @Query("SELECT *, (SELECT COUNT(1) FROM song_artist_map JOIN song ON song_artist_map.songId = song.id WHERE artistId = artist.id AND song.inLibrary IS NOT NULL) AS songCount FROM artist WHERE songCount > 0 ORDER BY rowId")
     fun artistsByCreateDateAsc(): Flow<List<Artist>>
-
-    /**
-     * A cover for each library artist, taken from one of their songs. Most artists come in
-     * through their songs and have no picture of their own until their page is opened; Android
-     * Auto shows this cover for them instead of an empty tile.
-     */
-    @Query(
-        "SELECT song_artist_map.artistId AS artistId, MIN(song.thumbnailUrl) AS thumbnailUrl FROM song_artist_map JOIN song ON song.id = song_artist_map.songId WHERE song.inLibrary IS NOT NULL AND song.thumbnailUrl LIKE 'http%' GROUP BY song_artist_map.artistId",
-    )
-    suspend fun artistSongCovers(): Map<@MapColumn("artistId") String, @MapColumn("thumbnailUrl") String>
 
     @Transaction
     @SuppressWarnings(RoomWarnings.QUERY_MISMATCH)
@@ -1242,17 +1198,10 @@ interface DatabaseDao {
     ): Int
 
     @Query("SELECT songId from playlist_song_map WHERE playlistId = :playlistId AND songId IN (:songIds)")
-    fun playlistDuplicatesInOneQuery(
-        playlistId: String,
-        songIds: List<String>,
-    ): List<String>
-
-    // In parts of 500 for the same reason as getSongsByIds: adding a list of over 999 songs to a
-    // playlist crashed on Android 10 and older.
     fun playlistDuplicates(
         playlistId: String,
         songIds: List<String>,
-    ): List<String> = songIds.chunked(500).flatMap { playlistDuplicatesInOneQuery(playlistId, it) }
+    ): List<String>
 
     @Query("UPDATE playlist SET lastUpdateTime = :now WHERE id = :playlistId")
     fun updatePlaylistLastUpdated(
@@ -1779,24 +1728,6 @@ interface DatabaseDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(searchHistory: SearchHistory)
 
-    @Query("SELECT DISTINCT songId FROM event WHERE timestamp >= :since")
-    fun songIdsPlayedSince(since: Long): List<String>
-
-    @Query("DELETE FROM search_history WHERE LOWER(TRIM(`query`)) = LOWER(TRIM(:query))")
-    fun deleteSearchHistorySameAs(query: String)
-
-    /**
-     * Saves a search once: "the weeknd" after "the Weeknd" moves that search to the top,
-     * written the newer way, instead of keeping both (the unique index is case-sensitive).
-     */
-    @Transaction
-    fun addSearchHistory(query: String) {
-        val clean = query.trim()
-        if (clean.isEmpty()) return
-        deleteSearchHistorySameAs(clean)
-        insert(SearchHistory(query = clean))
-    }
-
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun insert(event: Event)
 
@@ -1970,9 +1901,9 @@ interface DatabaseDao {
                 explicit = albumPage.album.explicit || albumPage.songs.any { it.explicit },
             ),
         )
-        // The album's artist links are rebuilt below. Deleting the artists themselves here,
-        // whenever their count differed from YouTube's, also took away every song's link to
-        // them and any artist the person follows.
+        if (artists?.size != albumPage.album.artists?.size) {
+            artists?.forEach(::delete)
+        }
         albumPage.songs
             .map(SongItem::toMediaMetadata)
             .onEach(::insert)

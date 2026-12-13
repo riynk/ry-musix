@@ -511,7 +511,7 @@
     <string name="home_greeting_night">Good\nNight 🌙</string>
     <string name="home_enjoy_music">Enjoy the music 🎵</string>
     <string name="home_for_you">For you</string>
-    <string name="home_search_hint">Search songs, artists…</string>
+    <string name="home_search_hint">Search songs, albums, artists…</string>
     <string name="reconnect">Reconnect</string>
     <string name="no_recognition_history">No recognition history</string>
 
@@ -537,7 +537,7 @@
     <string name="update_allow_installs">Blazify needs permission to install apps. Grant it, then press Install again.</string>
     <string name="update_allow_installs_button">Open settings</string>
     <string name="update_uninstall_first_title">Uninstall this version first</string>
-    <string name="update_uninstall_first_body">This build is signed with a different key, so Android will not install it over the current one. The download is kept in your Downloads folder and will still be there afterwards.\n\n1. Back up first: Settings → Backup and restore → Backup.\n2. Uninstall Blazify.\n3. Open Downloads and tap %s.</string>
+    <string name="update_uninstall_first_body">This build is signed with a different key, so Android will not install it over the current one. The download is kept in your Downloads folder and will still be there afterwards.\n\n1. Back up first — Settings → Backup and restore → Backup.\n2. Uninstall Blazify.\n3. Open Downloads and tap %s.</string>
     <string name="update_open_downloads">Open Downloads</string>
     <string name="update_no_download">This release has no downloadable build attached.</string>
     <string name="update_up_to_date">You are on the latest version</string>
@@ -574,22 +574,6 @@
     <string name="last_fm_send_likes">Sync Loved and Unloved</string>
     <string name="last_fm_send_likes_description">Love or unlove songs in Last.fm when you like or unlike them in Blazify</string>
     <string name="logging_in">Logging in…</string>
-    <string name="japanese_dict_title">Japanese reading dictionary</string>
-    <string name="japanese_dict_needed">Download it to show Japanese lyrics in English letters (%1$d MB, once)</string>
-    <string name="japanese_dict_installed">Downloaded. Japanese lyrics can show in English letters</string>
-    <string name="japanese_dict_downloading">Downloading… %1$d%%</string>
-    <string name="japanese_dict_failed">The download didn\'t finish. Check your connection and try again</string>
-    <string name="japanese_dict_prompt">Show Japanese lyrics in English letters? This downloads %1$d MB once.</string>
-    <string name="japanese_dict_download">Download</string>
-    <string name="japanese_dict_not_now">Not now</string>
-    <string name="lastfm_own_key">Your Last.fm API key</string>
-    <string name="lastfm_own_key_set">Added</string>
-    <string name="lastfm_own_key_missing">Needed before you can log in</string>
-    <string name="lastfm_own_key_explain">This version of Blazify comes without a Last.fm key. Create a free one on Last.fm in about two minutes, then paste the API key and shared secret here.</string>
-    <string name="lastfm_own_key_create">Create a key on Last.fm</string>
-    <string name="lastfm_api_key">API key</string>
-    <string name="lastfm_shared_secret">Shared secret</string>
-    <string name="lastfm_own_key_invalid">Paste both values, each 32 letters and numbers long</string>
 
     <string name="scrobbling_configuration">Scrobbling configuration</string>
     <string name="scrobble_min_track_duration">Scrobble songs longer than (seconds)</string>
@@ -603,6 +587,8 @@
     <string name="start_radio_desc">Start a radio based on this item</string>
     <string name="play_next_desc">Play next in the queue</string>
     <string name="queue_plays_next">%s plays next</string>
+    <string name="queue_locked">Queue locked</string>
+    <string name="queue_unlocked">Queue unlocked</string>
     <string name="repeat">Repeat</string>
     <string name="copy_link_hint">A link to this song on YouTube Music</string>
     <string name="add_to_library_hint">Keep it in Your library</string>
@@ -662,13 +648,6 @@
     <string name="wrapped_year">2025</string>
     <string name="wrapped_ready_title">YOUR WRAPPED IS READY!</string>
     <string name="wrapped_ready_subtitle">Time to see what you loved all this year…</string>
-    <string name="wrapped_card_minutes">%1$s minutes</string>
-    <string name="wrapped_card_top_artist">%1$s on top</string>
-    <string name="wrapped_card_video">Video</string>
-    <string name="wrapped_card_hide">Hide Wrapped for this year</string>
-    <string name="wrapped_hide_confirm_title">Hide Wrapped for this year?</string>
-    <string name="wrapped_hide_confirm_body">The Wrapped card goes from Home until next December. You can bring it back in Settings › Content › Show Wrapped card.</string>
-    <string name="wrapped_hide_confirm_yes">Hide</string>
     <string name="wrapped_thank_you">Thank you for listening!</string>
     <string name="wrapped_special_thanks">Made with ❤️ for music lovers</string>
     <string name="wrapped_close">Close Wrapped</string>
@@ -777,7 +756,7 @@
     <!-- Listen Together -->
     <string name="together">Blaze Together</string>
     <string name="blaze_together">Blaze Together</string>
-    <string name="listen_together">Blaze Together</string>
+    <string name="listen_together">Listen Together</string>
     <string name="listen_together_server_url">Server URL</string>
     <string name="listen_together_choose_server">Choose server</string>
     <string name="listen_together_custom_server">Custom server</string>
@@ -808,16 +787,16 @@
     <string name="listen_together_auto_approval_suggestions_desc">Automatically approve and queue song suggestions from guests</string>
     <string name="listen_together_sync_volume">Sync host volume</string>
     <string name="listen_together_sync_volume_desc">Guests will match the host\'s volume level</string>
-    <string name="listen_together_in_top_bar">Blaze Together in top bar</string>
-    <string name="listen_together_in_top_bar_desc">Show Blaze Together in the top app bar instead of the navigation bar</string>
+    <string name="listen_together_in_top_bar">Listen Together in top bar</string>
+    <string name="listen_together_in_top_bar_desc">Show Listen Together in the top app bar instead of the navigation bar</string>
     <string name="listen_together_description">Listen to music with your friends in real time. Create a room to host, or join an existing room with a code</string>
-    <string name="listen_together_background_disconnect_note">NOTE: When you are connected but not in a room, Blaze Together disconnects after 30 minutes in the background to save battery</string>
-    <string name="listen_together_not_configured">Blaze Together is not set up. Please configure the server URL in: Blaze Together &gt; Settings &gt; Server URL</string>
+    <string name="listen_together_background_disconnect_note">NOTE: When you are connected but not in a room, Listen Together disconnects after 30 minutes in the background to save battery</string>
+    <string name="listen_together_not_configured">Listen Together is not set up. Please configure the server URL in: Listen Together &gt; Settings &gt; Server URL</string>
     <string name="listen_together_suggestion_received">%1$s suggested %2$s</string>
     <string name="listen_together_suggestion_sent">Suggestion sent to host!</string>
     <string name="listen_together_join_request_notification">%1$s wants to join the room</string>
-    <string name="listen_together_notification_channel_name">Blaze Together</string>
-    <string name="listen_together_notification_channel_desc">Notifications for Blaze Together events</string>
+    <string name="listen_together_notification_channel_name">Listen Together</string>
+    <string name="listen_together_notification_channel_desc">Notifications for Listen Together events</string>
     <string name="listen_together_room_created">Room created: %s</string>
     <string name="listen_together_cannot_edit_username_in_room">The username cannot be changed while in a room</string>
     <string name="waiting_for_approval">Waiting for host approval…</string>
@@ -869,39 +848,6 @@
     <string name="listen_together_blocked_users">Blocked users</string>
     <string name="listen_together_blocked_users_count">%d user(s) blocked</string>
     <string name="listen_together_no_blocked_users">No blocked users</string>
-    <string name="together_tagline">Hear the same song at the same moment as your friends, wherever they are.</string>
-    <string name="together_your_name">Your name</string>
-    <string name="together_name_hint">Friends see this name in the room</string>
-    <string name="together_start_room">Start a room</string>
-    <string name="together_code_hint">8-letter code from the host</string>
-    <string name="together_host_hint">You pick the music. You get a code, a link and a QR code to share.</string>
-    <string name="together_join_hint">Ask the host for their code, or open the invite link they sent.</string>
-    <string name="together_paste">Paste</string>
-    <string name="together_how_title">How rooms work</string>
-    <string name="together_how_sync_title">Always in step</string>
-    <string name="together_how_sync_desc">Everyone hears the same second of the same song. Play, pause and skips follow the host.</string>
-    <string name="together_how_invite_title">Invite your way</string>
-    <string name="together_how_invite_desc">Share the code, a link or a QR code. The host lets each guest in, or lets everyone in automatically from settings.</string>
-    <string name="together_how_suggest_title">Everyone adds songs</string>
-    <string name="together_how_suggest_desc">Guests suggest songs from any song menu, and the host chooses what goes in the queue.</string>
-    <string name="together_how_free_title">Free, no account</string>
-    <string name="together_how_free_desc">Just pick a name. No sign-in and nothing to pay.</string>
-    <string name="together_listeners">Listeners · %d</string>
-    <string name="together_away">Away</string>
-    <string name="together_manage_hint">Tap a listener to manage them</string>
-    <string name="together_now_playing">Now playing</string>
-    <string name="together_playing">Playing</string>
-    <string name="together_paused">Paused</string>
-    <string name="together_nothing_playing">Nothing playing yet</string>
-    <string name="together_nothing_playing_host">Play any song and everyone in the room hears it.</string>
-    <string name="together_nothing_playing_guest">The host hasn\'t picked a song yet.</string>
-    <string name="together_up_next">%d up next</string>
-    <string name="together_suggested_by">Suggested by %s</string>
-    <string name="together_share_invite">Share</string>
-    <string name="together_invite_text">Listen with me on Blazify. Room %1$s: %2$s</string>
-    <string name="together_qr">QR code</string>
-    <string name="together_scan_to_join">Scan to join</string>
-    <string name="together_scan_desc">Point a phone camera at this code to open the invite.</string>
     <string name="unblock">Unblock</string>
     <string name="user_blocked_by_host">Blocked by host</string>
 
@@ -999,9 +945,6 @@
     <string name="listening">Listening…</string>
     <string name="processing">Processing…</string>
     <string name="no_match_found">No match found</string>
-    <string name="song_not_found">Song not found</string>
-    <string name="song_not_found_hint">Hold your phone closer to the music, wait for a part with singing or a clear tune, and try again.</string>
-    <string name="finding_the_song">Finding the song…</string>
     <string name="recognition_error">Recognition error</string>
     <string name="try_again">Try again</string>
     <string name="recognition_history">Recognition history</string>
@@ -1033,7 +976,7 @@
     <string name="column_label">Column %d</string>
 
     <string name="discord_connect_description">Sign in with Discord to share what you\'re listening to</string>
-    <string name="discord_information_warning">Blazify uses Discord\'s public OAuth2 and Gateway APIs to share what you\'re listening to. Authorization happens through a local browser session that closes itself after capturing the code, and nothing is sent to third-party servers. Your token is stored on this device in encrypted preferences and is never shared. Blazify connects directly to wss://gateway.discord.gg to publish your activity, and only requests the minimum scope required (sdk.social_layer_presence).</string>
+    <string name="discord_information_warning">Blazify uses Discord\'s public OAuth2 and Gateway APIs to share what you\'re listening to. Authorization happens through a local browser session that closes itself after capturing the code — nothing is sent to third-party servers. Your token is stored on this device in encrypted preferences and is never shared. Blazify connects directly to wss://gateway.discord.gg to publish your activity, and only requests the minimum scope required (sdk.social_layer_presence).</string>
     <string name="discord_status_connecting">Connecting to Discord…</string>
     <string name="discord_status_reconnecting">Reconnecting to Discord…</string>
     <string name="discord_status_connected">Connected</string>
@@ -1297,7 +1240,7 @@
     <string name="no_recommendations">No recommendations yet.</string>
     <!-- About page -->
     <string name="about_developer_role">Developer</string>
-    <string name="about_me_body">I\'m Rajendra Pandey, an independent app developer from Nepal who loves turning ideas into polished, everyday experiences. Blazify is my take on music streaming: fast, beautiful and personal, crafted from the ground up with Kotlin and Jetpack Compose. I care about the little details that make an app feel effortless, and I\'m always tinkering to make it better. Thanks for being here and letting my work be part of your day.</string>
+    <string name="about_me_body">I\'m Rajendra Pandey, an independent app developer from Nepal who loves turning ideas into polished, everyday experiences. Blazify is my take on music streaming — fast, beautiful and personal — crafted from the ground up with Kotlin and Jetpack Compose. I care about the little details that make an app feel effortless, and I\'m always tinkering to make it better. Thanks for being here and letting my work be part of your day.</string>
     <string name="buy_me_a_coffee">Buy me a coffee</string>
     <string name="coffee_dialog_subtitle">Scan the code to support Blazify</string>
     <string name="made_with_love">Made with ❤️ by Rajendra Pandey</string>
@@ -1337,17 +1280,7 @@
     <string name="romanize_languages_title">Languages to romanize</string>
     <string name="report_problem">Report a problem</string>
     <string name="hint_report_problem">Something not working? Tell me about it</string>
-    <string name="report_problem_body">You don\'t need to write anything. The report carries your version and phone, how the sound is set up right now and the app\'s recent log, so the problem can be found from it alone. Links and accounts are left out, and nothing is sent unless you send it.</string>
-    <string name="report_problem_what">What\'s wrong?</string>
-    <string name="report_kind_no_sound">No sound</string>
-    <string name="report_kind_wont_play">Songs won\'t play</string>
-    <string name="report_kind_stops">Stops or skips by itself</string>
-    <string name="report_kind_crash">App closes or freezes</string>
-    <string name="report_kind_other">Something else</string>
-    <string name="report_problem_show">See everything that is sent</string>
-    <string name="report_problem_hide">Hide the details</string>
-    <string name="report_problem_copied">Report copied. Paste it in your message, nothing else needed.</string>
-    <string name="report_problem_paste_in_issue">Report copied. Paste it into the description box.</string>
+    <string name="report_problem_body">Describe what happened and it will be sent with the details below, so nobody has to ask you which version you are on.</string>
     <string name="report_problem_email">Send it as an email</string>
     <string name="report_problem_open">Open the issue tracker</string>
     <string name="report_problem_copy">Copy it to the clipboard</string>
@@ -1391,13 +1324,7 @@
     <string name="social_instagram">Instagram</string>
     <string name="settings_group_connections">Connections</string>
     <string name="hint_integrations">Discord Rich Presence, Last.fm scrobbling</string>
-    <string name="downloading_tap_to_stop">Downloading… tap to stop</string>
-    <string name="stop_downloading_title">Stop downloading?</string>
-    <string name="stop_downloading_text">Songs still waiting or arriving are stopped. Songs that already finished stay on your phone.</string>
-    <string name="stop_downloading_confirm">Stop</string>
-    <string name="keep_downloading">Keep downloading</string>
-    <string name="removed_song_from_queue">Removed \"%s\" from the queue</string>
-    <string name="hint_together_settings">Blaze Together sync and room settings</string>
+    <string name="hint_together_settings">Listen Together sync and room settings</string>
     <string name="guest">Guest</string>
     <string name="manage_account">Manage your account</string>
     <string name="tap_to_sign_in">Tap to sign in</string>
@@ -1409,13 +1336,13 @@
     <string name="onboard_next">Next</string>
     <string name="onboard_start">Start listening</string>
     <string name="onboard_1_title">All the music, none of the clutter</string>
-    <string name="onboard_1_body">Search and stream millions of songs, albums and artists, and keep them for offline listening. No ads of its own.</string>
+    <string name="onboard_1_body">Millions of songs, albums and artists — searched, streamed and downloaded for offline listening, with no ads in the way.</string>
     <string name="onboard_2_title">Lyrics that keep up</string>
     <string name="onboard_2_body">Word-by-word synced lyrics from several sources, with translation and romanization when you want to sing along in any language.</string>
     <string name="onboard_3_title">Listen together, in sync</string>
     <string name="onboard_3_body">Share a room code and play the same song at the same moment with friends, wherever they are.</string>
     <string name="onboard_4_title">Make it yours</string>
-    <string name="onboard_4_body">Colours follow your album art, and you can restyle the player, mini-player, lyrics and navigation, with a live preview as you go.</string>
+    <string name="onboard_4_body">Colours follow your album art, and you can restyle the player, mini-player, lyrics and navigation — with a live preview as you go.</string>
     <string name="nav_bar_style">Navigation bar style</string>
     <string name="nav_style_pill">Pill (Material)</string>
     <string name="nav_style_gradient">Gradient capsule</string>
@@ -1451,7 +1378,6 @@
     <string name="player_design_record">Record</string>
     <string name="player_design_cassette">Cassette</string>
     <string name="player_design_video">Video Art</string>
-    <string name="player_design_radio">Radio</string>
     <string name="video_on_mobile_title">You are on mobile data</string>
     <string name="video_on_mobile_desc">Videos use far more data than artwork, so the artwork is showing instead. The song keeps playing either way.</string>
     <string name="video_on_mobile_switch">Play videos on mobile data</string>
@@ -1502,430 +1428,4 @@
         <item quantity="one">%1$s, one song, shared with you.</item>
         <item quantity="other">%1$s, %2$d songs, shared with you.</item>
     </plurals>
-
-    <!-- Sync your own lyrics -->
-    <string name="sync_lyrics_title">Sync the lyrics</string>
-    <string name="sync_lyrics_menu_desc">Tap along as the song plays to time each line</string>
-    <string name="sync_lyrics_hint">Tap as each line begins</string>
-    <string name="sync_lyrics_tap">Tap</string>
-    <string name="sync_lyrics_restart">Start over</string>
-    <string name="sync_lyrics_progress">%1$d of %2$d lines</string>
-    <string name="sync_lyrics_done">Every line has its time. Save to keep them.</string>
-    <string name="sync_lyrics_saved">Lyrics synced</string>
-    <string name="sync_lyrics_other_song">Play this song to sync its lyrics</string>
-    <string name="sync_lyrics_leave">Leave without saving?</string>
-    <string name="sync_lyrics_leave_desc">The times you tapped will be lost.</string>
-    <string name="sync_lyrics_leave_confirm">Leave</string>
-    <!-- The queue's name when playing songs picked by hand from a list -->
-    <string name="queue_selection">Selected songs</string>
-    <!-- The queue's name when Home's shuffle or the greeting card's buttons play saved songs with no connection -->
-    <string name="offline_mix">Saved on this phone</string>
-    <string name="offline_mix_empty">No connection, and no songs saved on this phone yet. Download songs to listen offline.</string>
-    <string name="accounts_and_channels">Accounts and channels</string>
-    <string name="accounts_restart_note">Blazify restarts on the one you choose, and its playlists and library come in. Your downloads stay.</string>
-    <string name="accounts_channels_heading">Channels on this account</string>
-    <string name="accounts_other_heading">Other accounts</string>
-    <string name="accounts_add_another">Add another account</string>
-    <string name="accounts_remove">Remove from this phone</string>
-    <string name="accounts_remove_title">Remove %1$s from this phone?</string>
-    <string name="accounts_remove_text">To use this account here again, you will need to sign in to it again. Nothing changes on the Google account itself.</string>
-    <string name="accounts_remove_confirm">Remove</string>
-    <string name="accounts_choose_channel">Choose a channel</string>
-    <string name="accounts_choose_channel_note">Your playlists and library come from the channel you pick. You can change it later in your account.</string>
-    <string name="signing_in">Signing in…</string>
-    <string name="accounts_add_account">Add an account</string>
-    <string name="accounts_sign_in_hint">Sign in with Google for your playlists and library</string>
-    <string name="accounts_tap_to_manage">Your account, channels and sync</string>
-    <plurals name="accounts_more_saved">
-        <item quantity="one">%1$d more account</item>
-        <item quantity="other">%1$d more accounts</item>
-    </plurals>
-    <string name="update_card_title">Update available</string>
-    <string name="update_card_text">Blazify %1$s is ready to download</string>
-    <string name="accounts_switching">Switching…</string>
-    <string name="accounts_expired">That account is signed out. Add it again to use it.</string>
-    <string name="mini_player_buttons">Buttons</string>
-    <string name="mini_player_buttons_desc">Three buttons, left to right. Tap a place, then what goes there; tap one already in use and the two swap.</string>
-    <string name="mini_player_buttons_reset">Reset</string>
-    <string name="festival_greeting_tihar">Happy Tihar</string>
-    <string name="festival_greeting_diwali">Happy Diwali</string>
-    <string name="festival_wish_lights">Light, love and music to you and yours</string>
-    <string name="festival_touches">Festival touches</string>
-    <string name="festival_touches_desc">A festive Blazify logo on major festivals in your country. Tap it to celebrate.</string>
-    <string name="festival_greeting_christmas">Merry Christmas</string>
-    <string name="festival_greeting_new_year">Happy New Year</string>
-    <string name="festival_greeting_music_day">Happy World Music Day</string>
-    <string name="festival_greeting_holi">Happy Holi</string>
-    <string name="festival_greeting_dashain">Happy Dashain</string>
-    <string name="festival_greeting_lunar_new_year">Happy Lunar New Year</string>
-    <string name="festival_greeting_eid">Eid Mubarak</string>
-    <string name="festival_greeting_halloween">Happy Halloween</string>
-    <string name="festival_turn_off">Turn off festive mode</string>
-    <string name="festival_wish_joy">Joy, love and music to you and yours</string>
-    <string name="festival_turned_off">Festive mode is off. Turn it back on in Look &amp; Feel › Home.</string>
-    <string name="artist_latest_release">Latest release</string>
-    <string name="artist_you_and">You and %1$s</string>
-    <string name="star_prompt_title_short">Enjoying Blazify?</string>
-    <string name="star_prompt_body_short">A star on GitHub helps others find it. It\'s free, with no ads.</string>
-    <string name="star_prompt_already">Already starred</string>
-    <string name="update_prompt_title">Blazify %s is here</string>
-    <string name="update_prompt_body">New features and fixes are ready. Your music and library stay just as they are.</string>
-    <string name="update_prompt_update">Update</string>
-    <string name="import_spotify_csv_tip">For the whole list, export it as a CSV file (Exportify does it with your own Spotify sign-in), then use Settings › Backup and restore › Import a CSV playlist.</string>
-    <string name="import_playlist_any">Paste a playlist link from Spotify, Apple Music, YouTube Music, JioSaavn, Deezer or Gaana.</string>
-    <string name="import_playlist_paste">Paste the link</string>
-    <string name="import_playlist_how">In the other app, open the playlist, tap Share, then Copy link. It has to be public.</string>
-    <string name="import_playlist_found">Link from %1$s. Tap Import to bring it over.</string>
-    <string name="import_playlist_unknown">This isn\'t a playlist or album link from one of these apps.</string>
-    <string name="import_playlist_checked">%1$d of %2$d checked</string>
-    <string name="import_playlist_cut">%1$s only shares the first %2$d songs of this list, so anything after that was not imported.</string>
-    <string name="import_playlist_other">Other apps</string>
-    <string name="import_playlist_other_where">Export the playlist as a CSV file from that app (or a site like TuneMyMusic), then use Settings › Backup and restore › Import a CSV playlist.</string>
-    <string name="import_playlist_other_desc">Tidal, Amazon Music and others: export the playlist as a CSV file and pick it here</string>
-    <!-- 3D sound in the player -->
-    <string name="spatial_sound">3D sound</string>
-    <string name="spatial_sound_off">Off</string>
-    <string name="spatial_sound_surround">Surround</string>
-    <string name="spatial_sound_orbit">8D</string>
-    <string name="spatial_sound_desc_off">Off. Surround places the song round you; 8D sends it circling your head. Best with headphones</string>
-    <string name="spatial_sound_desc_surround">Surround: the song comes from speakers round you, with its width and room behind</string>
-    <string name="spatial_sound_desc_orbit">8D: the song slowly circles your head</string>
-    <string name="spatial_sound_hint_off">Normal stereo, as the song was made</string>
-    <string name="spatial_sound_hint_surround">Speakers all round you, with the song\'s room behind you</string>
-    <string name="spatial_sound_hint_orbit">The song slowly circles your head</string>
-    <string name="spatial_sound_headphones">Best with headphones</string>
-    <string name="search_offline">Search songs on this phone…</string>
-    <string name="search_offline_notice">No connection. Showing songs that play offline: downloaded, cached and on this device.</string>
-    <string name="offline_home_group">Home with no connection</string>
-    <string name="offline_home_cached">Cached songs</string>
-    <string name="offline_home_cached_desc">Songs kept whole in the song cache after you played them</string>
-    <string name="offline_home_downloaded">Downloaded songs</string>
-    <string name="offline_home_downloaded_desc">Songs you downloaded</string>
-    <string name="offline_home_device">Songs on this device</string>
-    <string name="offline_home_device_desc">Your own music files on this phone</string>
-
-    <!-- What's new -->
-    <!-- The page shown once after an update, and from Settings › About. In each _title string the words inside <annotation type="accent"> are shown in the accent colour: keep the tag around the matching words in your language. -->
-    <string name="whats_new">What\'s new</string>
-    <string name="hint_whats_new">New features, each with a short demo</string>
-    <!-- %1$s is the version, for example 9.20.0 -->
-    <string name="whats_new_title">What\'s new in %1$s</string>
-    <string name="whats_new_section_new">New in this version</string>
-    <!-- "Blazify" is the app's name: keep it as it is -->
-    <string name="whats_new_section_core">What Blazify can do</string>
-    <string name="whats_new_see_all">See all features</string>
-    <string name="whats_new_see_fewer">Show fewer</string>
-    <string name="whats_new_release_notes">Full release notes</string>
-    <string name="whats_new_skip">Skip</string>
-    <string name="whats_new_see_more">See more</string>
-    <!-- Badges on the cards: a new feature, a better one, and one that works properly again -->
-    <string name="whats_new_kind_new">New</string>
-    <string name="whats_new_kind_improved">Improved</string>
-    <string name="whats_new_kind_fixed">Fixed</string>
-    <!-- Read out by TalkBack on each card, for example "2 of 5" -->
-    <string name="whats_new_card_position">%1$d of %2$d</string>
-    <string name="whats_new_preview_popup" translatable="false">Show the popup (debug builds only)</string>
-
-    <string name="whats_new_any_lyrics_title">A video from <annotation type="accent">any lyrics</annotation></string>
-    <string name="whats_new_any_lyrics_desc">Lyrics without timing, like most Nepali and Hindi songs, can become a video too. Move the part until the words match the singing.</string>
-    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> is one tap away</string>
-    <string name="whats_new_wrapped_button_desc">The Wrapped button on the greeting card opens your year, and closing the Wrapped card now asks first.</string>
-    <string name="whats_new_report_language_title">Report a problem <annotation type="accent">in your language</annotation></string>
-    <string name="whats_new_report_language_desc">What went wrong and what gets sent are now in 59 languages.</string>
-    <string name="whats_new_long_words_title">Library fits <annotation type="accent">long words</annotation></string>
-    <string name="whats_new_long_words_desc">In Russian and other long languages, the Import button shortens to fit and titles no longer break in the middle of a word.</string>
-    <string name="whats_new_lyric_video_title">Lyrics as a <annotation type="accent">video</annotation></string>
-    <string name="whats_new_lyric_video_desc">Tap Make video on the lyrics, choose the part, then style the words or set them on your photos. Tap the words to move or resize them.</string>
-    <string name="whats_new_android_auto_title">Better in the <annotation type="accent">car</annotation></string>
-    <string name="whats_new_android_auto_desc">Android Auto opens on For you, shows your songs, albums and artists as covers and loads at once. It no longer keeps loading on some phones.</string>
-    <string name="whats_new_wrapped_title">Your year, <annotation type="accent">Wrapped</annotation></string>
-    <string name="whats_new_wrapped_desc">Your top songs play as one flowing mix and every page moves with the beat. Open it from the card on Home.</string>
-    <string name="whats_new_year_video_title">Your year as a <annotation type="accent">video</annotation></string>
-    <string name="whats_new_year_video_desc">30 seconds of your top five with their real sound and lyrics. Share it from the greeting card.</string>
-    <string name="whats_new_together_page_title">A new <annotation type="accent">Blaze Together</annotation></string>
-    <string name="whats_new_together_page_desc">Host or join in one switch, paste a code or link, and see who is listening at a glance.</string>
-    <string name="whats_new_languages_title"><annotation type="accent">18 more languages</annotation></string>
-    <string name="whats_new_languages_desc">Every screen now in Swedish, Finnish, Norwegian, Tamil, Telugu, Malayalam, Punjabi, Persian, Malay and more.</string>
-    <string name="whats_new_report_title">Reports that <annotation type="accent">explain themselves</annotation></string>
-    <string name="whats_new_report_desc">One tap says what went wrong, and the report carries what is needed to fix it, nothing private.</string>
-    <string name="whats_new_import_title">Bring playlists from <annotation type="accent">any app</annotation></string>
-    <string name="whats_new_import_desc">Paste a link from Spotify, Apple Music, YouTube Music, JioSaavn, Deezer or Gaana. Blazify knows the app and finds every song.</string>
-    <string name="whats_new_fewer_stops_title"><annotation type="accent">Fewer stops</annotation>, more music</string>
-    <string name="whats_new_fewer_stops_desc">Downloads keep their covers offline, damaged copies are fetched again, and quick taps no longer stop a song.</string>
-    <string name="whats_new_spatial_sound_title"><annotation type="accent">3D sound</annotation> moves the song around you</string>
-    <string name="whats_new_spatial_sound_desc">Surround places it on speakers round you, 8D circles your head. Find it in Player settings.</string>
-    <string name="whats_new_offline_search_title"><annotation type="accent">Search</annotation> works with no connection</string>
-    <string name="whats_new_offline_search_desc">It finds your downloaded, cached and local songs by title, artist or album.</string>
-    <string name="whats_new_radio_player_title">A <annotation type="accent">vintage radio</annotation> plays your songs</string>
-    <string name="whats_new_radio_player_desc">A new player design: the cover in its window, a dial needle that follows the song, one knob to play and pause and one for the volume.</string>
-    <string name="whats_new_trending_title"><annotation type="accent">Trending</annotation> follows your country</string>
-    <string name="whats_new_trending_desc">Charts and a new shelf on Home show what is popular where you live.</string>
-    <string name="whats_new_keeps_playing_title">Up next <annotation type="accent">matches your mood</annotation></string>
-    <string name="whats_new_keeps_playing_desc">A song from Home is followed by more in its language and style, and music keeps playing when a list ends.</string>
-    <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> finds the real music video</string>
-    <string name="whats_new_video_art_finder_desc">No more covers, live or lyric uploads when the song\'s own video exists.</string>
-    <string name="whats_new_accounts_title"><annotation type="accent">Switch accounts</annotation> with one tap</string>
-    <string name="whats_new_accounts_desc">The Google accounts you sign in to are kept, so you can move between them.</string>
-    <string name="whats_new_queue_swipe_title"><annotation type="accent">Swipe right</annotation> to play a song next</string>
-    <string name="whats_new_queue_swipe_desc">The queue has no lock: drag to reorder, swipe left to remove.</string>
-    <string name="whats_new_recognition_wave_title"><annotation type="accent">Song recognition</annotation> listens with a sound wave</string>
-    <string name="whats_new_recognition_wave_desc">It shows when it is listening and searching, with tips when a song is not found.</string>
-
-    <string name="whats_new_core_downloads_title"><annotation type="accent">Download</annotation> songs to play offline</string>
-    <string name="whats_new_core_downloads_desc">Tap the arrow on a song, album or playlist, and it plays with no connection.</string>
-    <string name="whats_new_core_lyrics_title"><annotation type="accent">Synced lyrics</annotation> light up word by word</string>
-    <string name="whats_new_core_lyrics_desc">With translation and romanization, from the sources you choose.</string>
-    <string name="whats_new_core_player_designs_title"><annotation type="accent">Seven player designs</annotation> to choose from</string>
-    <string name="whats_new_core_player_designs_desc">Classic, Ring, Full Art, Record, Cassette, Radio and Video Art, coloured by the song.</string>
-    <string name="whats_new_core_equalizer_title">A <annotation type="accent">10-band equalizer</annotation> with presets</string>
-    <string name="whats_new_core_equalizer_desc">Drag each band, pick a preset, or import an AutoEQ profile for your headphones.</string>
-    <string name="whats_new_core_sleep_timer_title"><annotation type="accent">Sleep timer</annotation> stops the music for you</string>
-    <string name="whats_new_core_sleep_timer_desc">Tap the moon in the player and pick the minutes, or stop at the end of the song.</string>
-    <!-- "Blaze" stays as it is; only "Together" may be translated -->
-    <string name="whats_new_core_together_title"><annotation type="accent">Blaze Together</annotation> plays in sync with friends</string>
-    <string name="whats_new_core_together_desc">Share a room code and everyone hears the same song at the same moment.</string>
-    <string name="whats_new_core_recognition_title"><annotation type="accent">Recognise</annotation> the song playing around you</string>
-    <string name="whats_new_core_recognition_desc">Tap the sound wave in the search bar and Blazify names the song.</string>
-    <string name="whats_new_core_local_music_title"><annotation type="accent">Your own music</annotation> plays beside streaming</string>
-    <string name="whats_new_core_local_music_desc">Music files on your phone share the same library, queue and player.</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Look &amp; Feel</annotation> restyles the app</string>
-    <string name="whats_new_core_look_and_feel_desc">Theme, player, mini-player, lyrics and Home, with a live preview as you go.</string>
-    <string name="whats_new_core_video_art_title"><annotation type="accent">Video Art</annotation> plays the music video</string>
-    <string name="whats_new_core_video_art_desc">The song\'s own video plays behind the player, muted and in step.</string>
-    <string name="whats_new_core_cast_title"><annotation type="accent">Cast</annotation> to your TV</string>
-    <string name="whats_new_core_cast_desc">Send the music to a Chromecast or Google TV from the player.</string>
-    <!-- Wrapped: the line before the minutes count, and the one after it. **…** is shown bold in amber; %d is the minutes. -->
-    <string name="wrapped_msg_1_tease">I really hope you are not disappointed...</string>
-    <string name="wrapped_msg_1_reveal">That\'s **%d minutes**. Just warming up?</string>
-    <string name="wrapped_msg_2_tease">Testing the waters, are we?</string>
-    <string name="wrapped_msg_2_reveal">**%d minutes** is a quick dip in the musical ocean.</string>
-    <string name="wrapped_msg_3_tease">Busy schedule this year?</string>
-    <string name="wrapped_msg_3_reveal">**%d minutes** is short, sweet, and to the point.</string>
-    <string name="wrapped_msg_4_tease">Silence is golden, they say...</string>
-    <string name="wrapped_msg_4_reveal">But you preferred **%d minutes** of noise.</string>
-    <string name="wrapped_msg_5_tease">It seems like you found Blazify recently...</string>
-    <string name="wrapped_msg_5_reveal">And you dedicated **%d minutes** to the tunes.</string>
-    <string name="wrapped_msg_6_tease">You have a life outside of music.</string>
-    <string name="wrapped_msg_6_reveal">**%d minutes** is a healthy balance. We respect that.</string>
-    <string name="wrapped_msg_7_tease">Not too quiet, not too loud.</string>
-    <string name="wrapped_msg_7_reveal">Just the right amount of vibes for **%d minutes**.</string>
-    <string name="wrapped_msg_8_tease">A casual stop on your journey.</string>
-    <string name="wrapped_msg_8_reveal">Thanks for dropping by for **%d minutes**.</string>
-    <string name="wrapped_msg_9_tease">Music is definitely your thing.</string>
-    <string name="wrapped_msg_9_reveal">**%d minutes** is a solid soundtrack for your year.</string>
-    <string name="wrapped_msg_10_tease">We saw you here quite a bit.</string>
-    <string name="wrapped_msg_10_reveal">Always setting the mood for **%d minutes**.</string>
-    <string name="wrapped_msg_11_tease">Your commute must be fun.</string>
-    <string name="wrapped_msg_11_reveal">**%d minutes** of melodies.</string>
-    <string name="wrapped_msg_12_tease">Consistent. Reliable. Rhythmic.</string>
-    <string name="wrapped_msg_12_reveal">You know what you like, for **%d minutes**.</string>
-    <string name="wrapped_msg_13_tease">Do you ever take your headphones off?</string>
-    <string name="wrapped_msg_13_reveal">**%d minutes** suggests music is your oxygen.</string>
-    <string name="wrapped_msg_14_tease">Your battery is begging for mercy.</string>
-    <string name="wrapped_msg_14_reveal">But your ears absolutely love those **%d minutes**.</string>
-    <string name="wrapped_msg_15_tease">Main Character Energy detected.</string>
-    <string name="wrapped_msg_15_reveal">Your life was a movie for **%d minutes**.</string>
-    <string name="wrapped_msg_16_tease">Walking, working, sleeping...</string>
-    <string name="wrapped_msg_16_reveal">There was always a song playing during those **%d minutes**.</string>
-    <string name="wrapped_msg_17_tease">Are you... okay?</string>
-    <string name="wrapped_msg_17_reveal">You literally lived here for **%d minutes**.</string>
-    <string name="wrapped_msg_18_tease">We are worried about your eardrums.</string>
-    <string name="wrapped_msg_18_reveal">Top 1%% behavior. **%d minutes** is legendary.</string>
-    <string name="wrapped_msg_19_tease">Silence scares you, doesn\'t it?</string>
-    <string name="wrapped_msg_19_reveal">A wall of sound, all year long, for **%d minutes**.</string>
-    <string name="wrapped_msg_20_tease">Certified Stress Tester.</string>
-    <string name="wrapped_msg_20_reveal">You made those extractors work overtime for **%d minutes**.</string>
-    <string name="wrapped_msg_fallback_tease">Looks like we lost count!</string>
-    <string name="wrapped_msg_fallback_reveal">But you definitely listened to **%d minutes** of music.</string>
-
-    <!-- Year in Music video (Wrapped share) -->
-    <string name="year_video_make">Make my year video</string>
-    <string name="wrapped_share_video">Share your year video</string>
-    <string name="year_video_title">Your year as a video</string>
-    <string name="year_video_ready">Ready</string>
-    <string name="year_video_intro">30 seconds of your top five songs, with their real sound and lyrics. Pick a look.</string>
-    <string name="year_video_theme_vinyl">Vinyl</string>
-    <string name="year_video_theme_neon">Neon</string>
-    <string name="year_video_theme_paper">Paper</string>
-    <string name="year_video_create">Make video</string>
-    <string name="year_video_getting_ready">Getting your songs ready…</string>
-    <string name="year_video_fetching">Fetching the songs</string>
-    <string name="year_video_drawing">Drawing your video</string>
-    <string name="year_video_keep_open">Keep Blazify open until it\'s done.</string>
-    <string name="lyric_video_share">Share as video</string>
-    <string name="lyric_video_title">Lyrics as a video</string>
-    <string name="lyric_video_eyebrow">Lyrics</string>
-    <string name="lyric_video_meta">%1$s · %2$d s</string>
-    <string name="lyric_video_look_cover">Cover</string>
-    <string name="lyric_video_look_poster">Poster</string>
-    <string name="lyric_video_sound">Song in the video</string>
-    <string name="lyric_video_sound_on">Ready for WhatsApp Status and anywhere else.</string>
-    <string name="lyric_video_sound_off">Add the song yourself in TikTok or Instagram, so the video joins the song\'s page.</string>
-    <string name="lyric_video_start_at">Add the song in the app you post to and start it at %s.</string>
-    <string name="lyric_video_step_song">Getting the song</string>
-    <string name="lyric_video_step_line">Drawing line %1$d of %2$d</string>
-    <string name="lyric_video_no_timing">These lyrics have no timing, so a video can\'t follow them. Try lyrics from another source in the lyrics menu.</string>
-    <string name="lyric_video_look_custom">Your style</string>
-    <string name="lyric_video_look_photos">Photos</string>
-    <string name="lyric_photos_even_hint">Add up to %d. Each one gets an equal share of the video, with just the words on top.</string>
-    <string name="lyric_video_text_style">Text animation</string>
-    <string name="lyric_video_photos">Your photos</string>
-    <string name="lyric_video_photos_hint">Add up to %d. They change on the song\'s beat.</string>
-    <string name="lyric_video_photos_add">Add photos</string>
-    <string name="lyric_video_photo_remove">Remove photo</string>
-    <string name="lyric_video_text_hint">Drag the words to move them. Pinch or use A− and A+ to resize.</string>
-    <string name="lyric_video_smaller">Smaller words</string>
-    <string name="lyric_video_bigger">Bigger words</string>
-    <string name="lyric_video_reset">Reset</string>
-    <string name="lyric_style_karaoke">Karaoke</string>
-    <string name="lyric_style_pop">Pop</string>
-    <string name="lyric_style_typewriter">Typewriter</string>
-    <string name="lyric_style_blur">Focus</string>
-    <string name="lyric_style_rise">Rise</string>
-    <string name="lyric_style_neon">Neon</string>
-    <string name="lyric_style_one_word">One word</string>
-    <string name="lyric_tool_animation">Animation</string>
-    <string name="lyric_tool_font">Font</string>
-    <string name="lyric_tool_colour">Colour</string>
-    <string name="lyric_tool_effect">Effect</string>
-    <string name="lyric_tool_photos">Photos</string>
-    <string name="lyric_tool_shape">Shape</string>
-    <string name="lyric_tool_length">Length</string>
-    <string name="lyric_tool_timing">Timing</string>
-    <string name="lyric_tool_words">Words</string>
-    <string name="lyric_tool_look">Looks</string>
-    <string name="lyric_video_text_tap">Tap the words to move or resize them</string>
-    <string name="lyric_tool_text">Text</string>
-    <string name="lyric_tool_fix">Lyrics</string>
-    <string name="lyric_tool_sound">Sound</string>
-    <string name="lyric_tool_size">Size</string>
-    <string name="lyric_tool_close">Close tool</string>
-    <string name="lyric_speed">Speed</string>
-    <string name="lyric_speed_slow">Slow</string>
-    <string name="lyric_speed_normal">Normal</string>
-    <string name="lyric_speed_fast">Fast</string>
-    <string name="lyric_font_auto">Auto</string>
-    <string name="lyric_font_hint">Auto uses the animation\'s own font.</string>
-    <string name="lyric_colour_words">Words</string>
-    <string name="lyric_colour_highlight">Highlight</string>
-    <string name="lyric_colour_auto">From the song</string>
-    <string name="lyric_effect_none">None</string>
-    <string name="lyric_effect_outline">Outline</string>
-    <string name="lyric_effect_box">Box</string>
-    <string name="lyric_effect_shadow">Shadow</string>
-    <string name="lyric_effect_glow">Glow</string>
-    <string name="lyric_effect_hint">Makes the words easy to read on busy photos.</string>
-    <string name="lyric_filter">Filter</string>
-    <string name="lyric_filter_none">Original</string>
-    <string name="lyric_filter_warm">Warm</string>
-    <string name="lyric_filter_cool">Cool</string>
-    <string name="lyric_filter_mono">Black &amp; white</string>
-    <string name="lyric_filter_faded">Faded</string>
-    <string name="lyric_filter_vivid">Vivid</string>
-    <string name="lyric_vignette">Dark edges</string>
-    <string name="lyric_grain">Film grain</string>
-    <string name="lyric_photos_order">Hold a photo and drag it to change the order.</string>
-    <string name="lyric_shape_tall">Tall</string>
-    <string name="lyric_shape_tall_for">Status, Reels, TikTok, Shorts</string>
-    <string name="lyric_shape_portrait">Feed</string>
-    <string name="lyric_shape_portrait_for">Instagram and Facebook posts</string>
-    <string name="lyric_shape_square">Square</string>
-    <string name="lyric_shape_square_for">Any feed</string>
-    <string name="lyric_length_picked">Lines you picked</string>
-    <string name="lyric_length_seconds">%d s</string>
-    <string name="lyric_length_hint">Longer videos take a little longer to make.</string>
-    <string name="lyric_length_custom">Choose part</string>
-    <string name="lyric_range_start">Start</string>
-    <string name="lyric_range_end">End</string>
-    <string name="lyric_range_earlier">%s 1 second earlier</string>
-    <string name="lyric_range_later">%s 1 second later</string>
-    <string name="lyric_range_listen">Listen</string>
-    <string name="lyric_range_stop">Stop</string>
-    <string name="lyric_range_no_words">No words in this part. Move it over the lyrics.</string>
-    <string name="lyric_range_hint">Drag an end to change it, or the middle to move it. Up to 60 s.</string>
-    <string name="lyric_range_estimated">These lyrics have no timing, so the lines are spread over the song. Move the part until the words match the singing.</string>
-    <plurals name="lyric_range_lines">
-        <item quantity="one">%d line</item>
-        <item quantity="other">%d lines</item>
-    </plurals>
-    <string name="lyric_make_video">Make video</string>
-    <string name="lyric_timing_hint">Words coming too early or too late? Move them until they match the song.</string>
-    <string name="lyric_timing_earlier">Earlier</string>
-    <string name="lyric_timing_later">Later</string>
-    <string name="lyric_timing_value">%1$s s</string>
-    <string name="lyric_words_hint">Tap a line to fix a word.</string>
-    <string name="lyric_words_edit">Fix this line</string>
-    <string name="lyric_words_original">Original</string>
-    <string name="lyric_video_personal">For personal sharing. Songs and lyrics belong to their owners, and apps may mute or claim videos with music.</string>
-    <string name="year_video_step_songs">Getting song %1$d of %2$d</string>
-    <string name="year_video_step_mixing">Mixing the soundtrack</string>
-    <string name="year_video_step_minutes">Counting your minutes</string>
-    <string name="year_video_step_song">Drawing #%1$d · %2$s</string>
-    <string name="year_video_step_five">Lining up your top five</string>
-    <string name="year_video_step_end">Signing off your year</string>
-    <string name="year_video_step_finishing">Finishing the video</string>
-    <string name="year_video_left">About %d s left</string>
-    <string-array name="year_video_verbs">
-        <item>Spinning</item>
-        <item>Mixing</item>
-        <item>Grooving</item>
-        <item>Tuning</item>
-        <item>Layering</item>
-        <item>Beat-matching</item>
-        <item>Polishing</item>
-        <item>Remixing</item>
-        <item>Humming along</item>
-        <item>Pressing the record</item>
-        <item>Turning it up</item>
-        <item>Adding sparkle</item>
-    </string-array>
-    <string name="year_video_done">Your video is ready</string>
-    <string name="year_video_share">Share</string>
-    <string name="year_video_save">Save to gallery</string>
-    <string name="year_video_saved">Saved to Movies/Blazify</string>
-    <string name="year_video_another">Try another look</string>
-    <string name="year_video_failed">Couldn\'t make the video. Check your connection and try again.</string>
-    <string name="year_video_some_silent">%d of the songs couldn\'t be fetched, so their part is silent.</string>
-    <string name="year_video_need_five">Play at least five different songs this year to make a video.</string>
-    <string name="year_video_try_again">Try again</string>
-    <string name="wrapped_share_card">Share this card</string>
-    <string name="wrapped_share_card_failed">Couldn\'t share this card</string>
-
-    <!-- Words inside the Year in Music video -->
-    <string name="yv_your_year">Your %1$d</string>
-    <string name="yv_name_year">%1$s\'s %2$d</string>
-    <string name="yv_in_music">in music.</string>
-    <string name="yv_minutes_label">Minutes listened</string>
-    <plurals name="yv_days">
-        <item quantity="one">That\'s %1$d day of sound.</item>
-        <item quantity="other">That\'s %1$d days of sound.</item>
-    </plurals>
-    <plurals name="yv_hours">
-        <item quantity="one">That\'s %1$d hour of sound.</item>
-        <item quantity="other">That\'s %1$d hours of sound.</item>
-    </plurals>
-    <string name="yv_songs_played">songs played</string>
-    <string name="yv_artists">artists</string>
-    <string name="yv_top_song">Your top song</string>
-    <plurals name="yv_plays">
-        <item quantity="one">%1$d play this year</item>
-        <item quantity="other">%1$d plays this year</item>
-    </plurals>
-    <plurals name="yv_plays_short">
-        <item quantity="one">%1$d play</item>
-        <item quantity="other">%1$d plays</item>
-    </plurals>
-    <string name="yv_artist_of_year">Artist of the year</string>
-    <string name="yv_artist_of_year_line">%1$s was your artist of the year</string>
-    <string name="yv_folio">BLAZIFY — YEAR IN MUSIC</string>
-    <string name="yv_numbers">THE NUMBERS</string>
-    <string name="yv_contents">CONTENTS</string>
-    <string name="yv_number">NO. %1$s</string>
-    <string name="yv_in_this_issue">In this issue</string>
-    <string name="yv_issue_for">Five songs, one year.</string>
-    <plurals name="yv_no_lyrics">
-        <item quantity="one">No synced lyrics for this one. It played %1$d time anyway.</item>
-        <item quantity="other">No synced lyrics for this one. It played %1$d times anyway.</item>
-    </plurals>
-    <string name="yv_recap">%1$s minutes · %2$s songs · %3$s artists</string>
 </resources>

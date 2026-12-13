@@ -8,21 +8,15 @@ package com.blazify.music.playback
 
 import android.content.ContentResolver
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.os.SystemClock
-import android.view.KeyEvent
 import androidx.annotation.DrawableRes
-import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
-import androidx.media3.common.Player
 import androidx.media3.exoplayer.offline.Download
 import androidx.media3.session.LibraryResult
-import androidx.media3.session.MediaConstants
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
@@ -30,6 +24,7 @@ import androidx.media3.session.MediaSession.MediaItemsWithStartPosition
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
+import coil3.imageLoader
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
@@ -50,7 +45,6 @@ import com.blazify.music.db.entities.Song
 import com.blazify.music.extensions.toMediaItem
 import com.blazify.music.extensions.toggleRepeatMode
 import com.blazify.music.models.toMediaMetadata
-import com.blazify.music.ui.utils.resize
 import com.blazify.music.utils.dataStore
 import com.blazify.music.utils.get
 import com.blazify.music.utils.getArtistSeparator
@@ -67,7 +61,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
-import java.time.LocalDateTime
 import javax.inject.Inject
 import com.blazify.music.constants.AndroidAutoSectionsOrderKey
 import com.blazify.music.constants.AndroidAutoYouTubePlaylistsKey
@@ -110,50 +103,6 @@ constructor(
                 .build(),
             connectionResult.availablePlayerCommands,
         )
-    }
-
-    private var lastPlayPauseKeyMs = 0L
-
-    /**
-     * Play/pause from a headset or a car is a plain play/pause.
-     *
-     * Left to itself the session reads two presses close together as "next song". Bluetooth
-     * headphones often send play/pause twice as they connect, so the song people meant to
-     * resume was skipped and left paused (issue 32). A press that follows another within
-     * [PLAY_PAUSE_REPEAT_MS] is taken as the same press. The single button on a wired
-     * headset (HEADSETHOOK) keeps the double press for "next", as that is its only way to skip.
-     */
-    override fun onMediaButtonEvent(
-        session: MediaSession,
-        controllerInfo: MediaSession.ControllerInfo,
-        intent: Intent,
-    ): Boolean {
-        val event = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
-        if (event != null && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
-            com.blazify.music.utils.ProblemLog.note("Button", "${KeyEvent.keyCodeToString(event.keyCode)} from ${controllerInfo.packageName}")
-        }
-        if (event?.keyCode != KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
-            return super.onMediaButtonEvent(session, controllerInfo, intent)
-        }
-        if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount > 0) return true
-        val now = SystemClock.uptimeMillis()
-        if (now - lastPlayPauseKeyMs < PLAY_PAUSE_REPEAT_MS) return true
-        lastPlayPauseKeyMs = now
-
-        val player = session.player
-        // Headsets often press play/pause themselves as they connect. Just after one does, that
-        // press means "play": with resume on Bluetooth connect the song has already started, and
-        // a toggle would stop it again.
-        val connectedAt = if (::service.isInitialized) service.lastBluetoothConnectMs else 0L
-        val justConnected = connectedAt > 0 && now - connectedAt < BLUETOOTH_CONNECT_GRACE_MS
-        if (!justConnected && player.playWhenReady && player.playbackState != Player.STATE_ENDED && player.playbackState != Player.STATE_IDLE) {
-            player.pause()
-        } else {
-            if (player.playbackState == Player.STATE_IDLE) player.prepare()
-            if (player.playbackState == Player.STATE_ENDED) player.seekToDefaultPosition()
-            player.play()
-        }
-        return true
     }
 
     override fun onCustomCommand(
@@ -202,18 +151,7 @@ constructor(
                             .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)
                             .build(),
                     ).build(),
-                // Albums, artists and playlists as cover tiles, songs as rows (For you sets
-                // its own songs as tiles too).
-                MediaLibraryService.LibraryParams.Builder()
-                    .setExtras(
-                        Bundle(params?.extras ?: Bundle()).apply {
-                            putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_BROWSABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM)
-                            putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM)
-                        },
-                    ).setRecent(params?.isRecent ?: false)
-                    .setOffline(params?.isOffline ?: false)
-                    .setSuggested(params?.isSuggested ?: false)
-                    .build(),
+                params,
             ),
         )
 
@@ -241,13 +179,6 @@ constructor(
                             .ifEmpty { listOf(AndroidAutoSection.LIKED to true) }
                             .map { (section, _) ->
                                 when (section) {
-                                    AndroidAutoSection.FOR_YOU -> browsableMediaItem(
-                                        FOR_YOU,
-                                        context.getString(R.string.home_for_you),
-                                        null,
-                                        drawableUri(R.drawable.home_filled),
-                                        MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
-                                    )
                                     AndroidAutoSection.LIKED -> browsableMediaItem(
                                         "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_PLAYLIST_ID}",
                                         context.getString(R.string.liked_songs),
@@ -299,17 +230,10 @@ constructor(
                     }
 
 
-                    // The car's home: a few groups under their own headings, songs as covers.
-                    FOR_YOU -> FOR_YOU_GROUPS.flatMap { (key, title) ->
-                        val heading = context.getString(title)
-                        forYouSongs(key).map { it.toMediaItem("$FOR_YOU/$key", groupTitle = heading) }
-                    }
-
                     MusicService.SONG -> database.songsByCreateDateAsc().first()
                         .map { it.toMediaItem(parentId) }
 
-                    MusicService.ARTIST -> {
-                        val songCovers = database.artistSongCovers()
+                    MusicService.ARTIST ->
                         database.artistsByCreateDateAsc().first().map { artist ->
                             browsableMediaItem(
                                 "${MusicService.ARTIST}/${artist.id}",
@@ -319,11 +243,10 @@ constructor(
                                     artist.songCount,
                                     artist.songCount
                                 ),
-                                carArtwork(artist.artist.thumbnailUrl) ?: carArtwork(songCovers[artist.id]),
+                                artist.artist.thumbnailUrl?.toUri(),
                                 MediaMetadata.MEDIA_TYPE_ARTIST,
                             )
                         }
-                    }
 
                     MusicService.ALBUM ->
                         database.albumsByCreateDateAsc().first().map { album ->
@@ -333,13 +256,11 @@ constructor(
                                 album.artists.joinToString {
                                     it.name
                                 },
-                                carArtwork(album.album.thumbnailUrl),
+                                album.album.thumbnailUrl?.toUri(),
                                 MediaMetadata.MEDIA_TYPE_ALBUM,
                             )
                         }
 
-                    // Liked and downloaded songs have no cover of their own; in the car's grid a bare
-                    // icon is stretched to the whole tile, so they get Blaze cover tiles instead.
                     MusicService.PLAYLIST -> {
                         val likedSongCount = database.likedSongsCount().first()
                         val downloadedSongCount = downloadUtil.downloads.value.size
@@ -349,14 +270,14 @@ constructor(
                                 "${MusicService.PLAYLIST}/${PlaylistEntity.LIKED_PLAYLIST_ID}",
                                 context.getString(R.string.liked_songs),
                                 context.resources.getQuantityString(R.plurals.n_song, likedSongCount, likedSongCount),
-                                drawableUri(R.drawable.car_tile_liked),
+                                drawableUri(R.drawable.favorite),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                             ),
                             browsableMediaItem(
                                 "${MusicService.PLAYLIST}/${PlaylistEntity.DOWNLOADED_PLAYLIST_ID}",
                                 context.getString(R.string.downloaded_songs),
                                 context.resources.getQuantityString(R.plurals.n_song, downloadedSongCount, downloadedSongCount),
-                                drawableUri(R.drawable.car_tile_downloaded),
+                                drawableUri(R.drawable.download),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                             ),
                         ) + database.playlistsByCreateDateAsc().first().map { playlist ->
@@ -364,7 +285,7 @@ constructor(
                                 "${MusicService.PLAYLIST}/${playlist.id}",
                                 playlist.playlist.name,
                                 context.resources.getQuantityString(R.plurals.n_song, playlist.songCount, playlist.songCount),
-                                carArtwork(playlist.thumbnails.firstOrNull()),
+                                playlist.thumbnails.firstOrNull()?.toUri(),
                                 MediaMetadata.MEDIA_TYPE_PLAYLIST,
                             )
                         }
@@ -405,7 +326,7 @@ constructor(
                                         "${MusicService.YOUTUBE_PLAYLIST}/${playlist.id}",
                                         playlist.title,
                                         playlist.author?.name,
-                                        carArtwork(playlist.thumbnail),
+                                        playlist.thumbnail?.toUri(),
                                         MediaMetadata.MEDIA_TYPE_PLAYLIST,
                                     )
                                 }
@@ -507,7 +428,7 @@ constructor(
                                                     .setTitle(songItem.title)
                                                     .setSubtitle(songItem.artists.joinToArtistString(getArtistSeparator(context)) { it.name })
                                                     .setArtist(songItem.artists.joinToArtistString(getArtistSeparator(context)) { it.name })
-                                                    .setArtworkUri(carArtwork(songItem.thumbnail))
+                                                    .setArtworkUri(songItem.thumbnail.toUri())
                                                     .setIsPlayable(true)
                                                     .setIsBrowsable(false)
                                                     .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
@@ -636,7 +557,7 @@ constructor(
                                         .setTitle(songItem.title)
                                         .setSubtitle(songItem.artists.joinToArtistString(getArtistSeparator(context)) { it.name })
                                         .setArtist(songItem.artists.joinToArtistString(getArtistSeparator(context)) { it.name })
-                                        .setArtworkUri(carArtwork(songItem.thumbnail))
+                                        .setArtworkUri(songItem.thumbnail.toUri())
                                         .setIsPlayable(true)
                                         .setIsBrowsable(true)
                                         .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
@@ -689,22 +610,6 @@ constructor(
             } ?: return@future defaultResult
 
             val result = when (path.firstOrNull()) {
-                FOR_YOU -> {
-                    val group = path.getOrNull(1) ?: return@future defaultResult
-                    val songId = path.getOrNull(2) ?: return@future defaultResult
-                    var songs = forYouSongs(group)
-                    // The groups change as music is played; a song that has since left its
-                    // group still plays, ahead of the rest.
-                    if (songs.none { it.id == songId }) {
-                        songs = listOfNotNull(database.song(songId).first()) + songs
-                    }
-                    MediaItemsWithStartPosition(
-                        songs.map { it.toMediaItem() },
-                        songs.indexOfFirst { it.id == songId }.coerceAtLeast(0),
-                        startPositionMs,
-                    )
-                }
-
                 MusicService.SONG -> {
                     val songId = path.getOrNull(1) ?: return@future defaultResult
                     val allSongs = database.songsByCreateDateAsc().first()
@@ -921,64 +826,32 @@ constructor(
                 .build(),
         ).build()
 
-    /**
-     * Songs for one For you group, without songs hidden with "Don't play this song". Each group
-     * reads from the play history, so an empty one (a new install) is left out of the page.
-     */
-    private suspend fun forYouSongs(group: String): List<Song> {
-        val hidden = context.dataStore.get(HiddenSongIdsKey, emptySet())
-        val songs = when (group) {
-            FOR_YOU_QUICK_PICKS -> database.quickPicks().first()
-            FOR_YOU_MOST_PLAYED -> database.mostPlayedSongs(
-                LocalDateTime.now().minusDays(30),
-                limit = FOR_YOU_GROUP_SIZE + hidden.size,
-            ).first()
-            FOR_YOU_FORGOTTEN -> database.forgottenFavorites().first()
-            else -> emptyList()
+    private fun Song.toMediaItem(path: String, isPlayable: Boolean = true, isBrowsable: Boolean = false): MediaItem {
+        val artworkBytes = try {
+            song.thumbnailUrl?.let { url ->
+                context.imageLoader.enqueue(
+                    coil3.request.ImageRequest.Builder(context)
+                        .data(url)
+                        .build()
+                )
+                context.imageLoader.diskCache?.openSnapshot(url)?.use { snapshot ->
+                    snapshot.data.toFile().readBytes()
+                }
+            }
+        } catch (e: Exception) {
+            null
         }
-        return songs.filterNot { it.id in hidden }.distinctBy { it.id }.take(FOR_YOU_GROUP_SIZE)
-    }
-
-    /**
-     * A link the car loads a picture from, asking for a small copy. Android Auto downloads
-     * links itself, so lists come up at once and covers fill in as they arrive; sending the
-     * picture's bytes made a long list wait for every cover first. Only web links are given:
-     * the car cannot open files of this app.
-     */
-    private fun carArtwork(url: String?): Uri? =
-        url?.takeIf { it.startsWith("http") }?.resize(CAR_ARTWORK_PX, CAR_ARTWORK_PX)?.toUri()
-
-    private fun Song.toMediaItem(
-        path: String,
-        isPlayable: Boolean = true,
-        isBrowsable: Boolean = false,
-        groupTitle: String? = null,
-    ): MediaItem {
-        val extras = Bundle().apply {
-            if (song.explicit) {
-                putLong(MediaConstants.EXTRAS_KEY_IS_EXPLICIT, MediaConstants.EXTRAS_VALUE_ATTRIBUTE_PRESENT)
-            }
-            if (downloadUtil.downloads.value[id]?.state == Download.STATE_COMPLETED) {
-                putLong(MediaConstants.EXTRAS_KEY_DOWNLOAD_STATUS, MediaConstants.EXTRAS_VALUE_STATUS_DOWNLOADED)
-            }
-            if (groupTitle != null) {
-                putString(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_GROUP_TITLE, groupTitle)
-                putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_SINGLE_ITEM, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM)
-            }
-        }
-        val artistNames = artists.joinToArtistString(getArtistSeparator(context)) { it.name }
 
         return MediaItem
             .Builder()
             .setMediaId("$path/$id")
             .setMediaMetadata(
-                MediaMetadata
-                    .Builder()
-                    .setTitle(song.title)
-                    .setSubtitle(artistNames)
-                    .setArtist(artistNames)
-                    .setArtworkUri(carArtwork(song.thumbnailUrl))
-                    .setExtras(extras)
+                 MediaMetadata
+                     .Builder()
+                     .setTitle(song.title)
+                     .setSubtitle(artists.joinToArtistString(getArtistSeparator(context)) { it.name })
+                     .setArtist(artists.joinToArtistString(getArtistSeparator(context)) { it.name })
+                     .setArtworkData(artworkBytes, MediaMetadata.PICTURE_TYPE_ILLUSTRATION)
                     .setIsPlayable(isPlayable)
                     .setIsBrowsable(isBrowsable)
                     .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
@@ -986,23 +859,3 @@ constructor(
             ).build()
     }
 }
-
-private const val FOR_YOU = "foryou"
-private const val FOR_YOU_QUICK_PICKS = "quick"
-private const val FOR_YOU_MOST_PLAYED = "most"
-private const val FOR_YOU_FORGOTTEN = "forgotten"
-private val FOR_YOU_GROUPS = listOf(
-    FOR_YOU_QUICK_PICKS to R.string.quick_picks,
-    FOR_YOU_MOST_PLAYED to R.string.most_played_songs,
-    FOR_YOU_FORGOTTEN to R.string.forgotten_favorites,
-)
-private const val FOR_YOU_GROUP_SIZE = 10
-
-// Big enough for the largest car tiles, small enough to load quickly over mobile data.
-private const val CAR_ARTWORK_PX = 400
-
-// Long enough to cover a headset sending play/pause twice as it connects; short enough that
-// pressing play, then pause, by hand is never mistaken for one press.
-private const val PLAY_PAUSE_REPEAT_MS = 500L
-
-private const val BLUETOOTH_CONNECT_GRACE_MS = 3_000L

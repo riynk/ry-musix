@@ -206,9 +206,9 @@ private fun NewMiniPlayer(
     val playerConnection = LocalPlayerConnection.current ?: return
     val menuState = LocalMenuState.current
     // Floating = boxier corners + a drop shadow so the card lifts off the page.
-    // Each design has its own buttons until some are chosen for it.
+    // Rounded = same pill but with an explicit prev / play / next cluster.
     val isFloating = variant == MiniPlayerDesign.FLOATING
-    val miniActions = rememberMiniPlayerActions(variant)
+    val isRoundedControls = variant == MiniPlayerDesign.ROUNDED
     val cardShape = RoundedCornerShape(if (isFloating) 18.dp else 32.dp)
 
     // Theme settings - these rarely change
@@ -516,20 +516,115 @@ private fun NewMiniPlayer(
                     Spacer(modifier = Modifier.width(12.dp))
                 }
 
-                // The buttons this design shows, or the ones chosen for it in Look & Feel.
-                mediaMetadata?.let { metadata ->
-                    MiniPlayerActionRow(
-                        actions = miniActions,
-                        mediaMetadata = metadata,
-                        isOnAir = isOnAir,
+                if (isRoundedControls) {
+                    // Explicit transport controls for the Rounded design.
+                    MiniPlayerTransportCluster(
+                        playerConnection = playerConnection,
                         canSkipPrevious = canSkipPrevious,
                         canSkipNext = canSkipNext,
-                        colors = MiniPlayerColors(primaryColor, outlineColor, onSurfaceColor, errorColor),
-                        flat = false,
-                        flatPlayButton = {},
+                        onSurfaceColor = onSurfaceColor,
+                        primaryColor = primaryColor,
                     )
+                    Spacer(modifier = Modifier.width(6.dp))
+                } else {
+// Subscribe button - isolated composable
+                    mediaMetadata?.artists?.firstOrNull()?.id?.let { artistId ->
+                        SubscribeButton(
+                            artistId = artistId,
+                            metadata = mediaMetadata!!,
+                            primaryColor = primaryColor,
+                            outlineColor = outlineColor,
+                            onSurfaceColor = onSurfaceColor,
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(8.dp))
+
+// Add to playlist button - isolated composable
+                    mediaMetadata?.let { metadata ->
+                        AddToPlaylistButton(
+                            onClick = {
+                                menuState.show {
+                                    AddToPlaylistDialog(
+                                        isVisible = true,
+                                        onGetSong = { listOf(metadata.id) },
+                                        onDismiss = menuState::dismiss,
+                                    )
+                                }
+                            },
+                            outlineColor = outlineColor,
+                            onSurfaceColor = onSurfaceColor,
+                            // A broadcast cannot sit in a playlist: there is nothing of it to keep.
+                            enabled = !isOnAir,
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
+
+// Favorite button - isolated composable
+                mediaMetadata?.let { FavoriteButton(
+                    songId = it.id,
+                    errorColor = errorColor,
+                    outlineColor = outlineColor,
+                    onSurfaceColor = onSurfaceColor,
+                    enabled = !isOnAir,
+                )
                 }
             }
+        }
+    }
+}
+
+/** Prev · Play/Pause · Next cluster used by the Rounded mini-player design. */
+@Composable
+private fun MiniPlayerTransportCluster(
+    playerConnection: PlayerConnection,
+    canSkipPrevious: Boolean,
+    canSkipNext: Boolean,
+    onSurfaceColor: Color,
+    primaryColor: Color,
+) {
+    val isPlaying by playerConnection.isPlaying.collectAsState()
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        IconButton(
+            onClick = { playerConnection.player.seekToPreviousMediaItem() },
+            enabled = canSkipPrevious,
+            modifier = Modifier.size(32.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.skip_previous),
+                contentDescription = null,
+                tint = onSurfaceColor.copy(alpha = if (canSkipPrevious) 1f else 0.4f),
+                modifier = Modifier.size(22.dp),
+            )
+        }
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(primaryColor)
+                .clickable { playerConnection.togglePlayPause() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(if (isPlaying) R.drawable.pause else R.drawable.play),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(22.dp),
+            )
+        }
+        IconButton(
+            onClick = { playerConnection.player.seekToNext() },
+            enabled = canSkipNext,
+            modifier = Modifier.size(32.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.skip_next),
+                contentDescription = null,
+                tint = onSurfaceColor.copy(alpha = if (canSkipNext) 1f else 0.4f),
+                modifier = Modifier.size(22.dp),
+            )
         }
     }
 }
@@ -676,10 +771,6 @@ private fun NewMiniPlayerSongInfo(
     val liveBroadcasts by LocalPlayerConnection.current?.liveBroadcasts?.collectAsState()
         ?: remember { mutableStateOf(emptySet()) }
 
-    // Each line's box is the 24 units it has at normal text size, kept in dp so it does not
-    // grow with the phone's text size: at 130 % the two lines needed 62 dp of the pill's 48 and
-    // the artist was cut off. At normal size nothing moves; larger letters fit the same boxes.
-    val lineBox = with(LocalDensity.current) { 24.dp.toSp() }
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.Center,
@@ -690,7 +781,6 @@ private fun NewMiniPlayerSongInfo(
                                 text = metadata.title,
                                 color = onSurfaceColor,
                                 fontSize = 14.sp,
-                                lineHeight = lineBox,
                                 fontWeight = FontWeight.Medium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Clip,
@@ -712,7 +802,6 @@ private fun NewMiniPlayerSongInfo(
                                                   text = metadata.artists.joinToArtistString(" ${stringResource(R.string.and)} ") { it.name },
                                                   color = onSurfaceColor.copy(alpha = 0.7f),
                                                  fontSize = 12.sp,
-                                                 lineHeight = lineBox,
                                                  maxLines = 1,
                                                  overflow = TextOverflow.Clip,
                                                  modifier = Modifier.titleMarquee(),
@@ -754,7 +843,6 @@ private fun LegacyMiniPlayer(
     val isOnAir = mediaMetadata?.id in liveBroadcasts
     val canSkipNext by playerConnection.canSkipNext.collectAsStateWithLifecycle()
     val canSkipPrevious by playerConnection.canSkipPrevious.collectAsStateWithLifecycle()
-    val miniActions = rememberMiniPlayerActions(MiniPlayerDesign.FLAT)
 
     val castHandler =
         remember(playerConnection) {
@@ -926,33 +1014,19 @@ private fun LegacyMiniPlayer(
                 }
             }
 
-            // The flat bar's buttons, or the ones chosen for it; its own play button stays,
-            // as it also handles casting and Blaze Together.
-            mediaMetadata?.let { metadata ->
-                MiniPlayerActionRow(
-                    actions = miniActions,
-                    mediaMetadata = metadata,
-                    isOnAir = isOnAir,
-                    canSkipPrevious = canSkipPrevious && !isListenTogetherGuest,
-                    canSkipNext = canSkipNext && !isListenTogetherGuest,
-                    colors =
-                        MiniPlayerColors(
-                            primary = primaryColor,
-                            outline = MaterialTheme.colorScheme.outline,
-                            onSurface = MaterialTheme.colorScheme.onSurface,
-                            error = MaterialTheme.colorScheme.error,
-                        ),
-                    flat = true,
-                    flatPlayButton = {
-                        LegacyPlayPauseButton(
-                            playbackState = playbackState,
-                            isCasting = isCasting,
-                            castHandler = castHandler,
-                            playerConnection = playerConnection,
-                            listenTogetherManager = listenTogetherManager,
-                        )
-                    },
-                )
+            LegacyPlayPauseButton(
+                playbackState = playbackState,
+                isCasting = isCasting,
+                castHandler = castHandler,
+                playerConnection = playerConnection,
+                listenTogetherManager = listenTogetherManager,
+            )
+
+            IconButton(
+                enabled = canSkipNext && !isListenTogetherGuest,
+                onClick = if (isListenTogetherGuest) ({}) else ({ playerConnection.seekToNext() }),
+            ) {
+                Icon(painter = painterResource(R.drawable.skip_next), contentDescription = null)
             }
         }
 
@@ -961,7 +1035,7 @@ private fun LegacyMiniPlayer(
 }
 
 @Composable
-internal fun LegacyPlayPauseButton(
+private fun LegacyPlayPauseButton(
     playbackState: Int,
     isCasting: Boolean,
     castHandler: CastConnectionHandler?,
@@ -1107,7 +1181,7 @@ private fun LegacyMiniMediaInfo(
 // ============================================================================
 
 @Composable
-internal fun SubscribeButton(
+private fun SubscribeButton(
     artistId: String,
     metadata: MediaMetadata,
     primaryColor: Color,
@@ -1162,7 +1236,7 @@ internal fun SubscribeButton(
 }
 
 @Composable
-internal fun AddToPlaylistButton(
+private fun AddToPlaylistButton(
     onClick: () -> Unit,
     outlineColor: Color,
     onSurfaceColor: Color,
@@ -1198,7 +1272,7 @@ internal fun AddToPlaylistButton(
 }
 
 @Composable
-internal fun FavoriteButton(
+private fun FavoriteButton(
     songId: String,
     errorColor: Color,
     outlineColor: Color,

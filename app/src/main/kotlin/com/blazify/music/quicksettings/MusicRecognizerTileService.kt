@@ -13,7 +13,7 @@ class MusicRecognizerTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
         qsTile?.apply {
-            icon = Icon.createWithResource(this@MusicRecognizerTileService, R.drawable.sound_wave)
+            icon = Icon.createWithResource(this@MusicRecognizerTileService, R.drawable.mic)
             state = Tile.STATE_INACTIVE
             updateTile()
         }

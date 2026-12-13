@@ -6,21 +6,6 @@
 
 package com.blazify.music.ui.menu
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.draw.clip
 import android.content.Context
 import android.content.Intent
 import android.media.audiofx.AudioEffect
@@ -53,7 +38,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import com.blazify.music.ui.component.BlazeDownloadLoader
 import com.blazify.music.ui.component.BlazeLoader
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -237,8 +221,6 @@ fun PlayerMenu(
                 // ExoPlayer routes to this device until it disappears, at which
                 // point the platform falls back on its own.
                 playerConnection.player.setPreferredAudioDevice(device)
-                com.blazify.music.utils.BugReport.chosenOutput = device?.let { com.blazify.music.utils.BugReport.describe(it) }
-                com.blazify.music.utils.ProblemLog.note("Sound", "output picked in Blazify: " + (device?.let { com.blazify.music.utils.BugReport.describe(it) } ?: "automatic"))
                 selectedOutputId = device?.id
                 currentOutputName = device?.let { AudioOutput.nameFor(context, it) }
                     ?: AudioOutput.currentDeviceName(context)
@@ -303,12 +285,6 @@ fun PlayerMenu(
             }
         }
     }
-
-    // 3D sound, last in this menu: the same choice as Settings › Player, one tap away while listening.
-    val (spatialSound, onSpatialSoundChange) = com.blazify.music.utils.rememberEnumPreference(
-        com.blazify.music.constants.SpatialSoundKey,
-        defaultValue = com.blazify.music.eq.audio.SpatialSound.OFF,
-    )
 
     var showPitchTempoDialog by rememberSaveable {
         mutableStateOf(false)
@@ -482,7 +458,7 @@ fun PlayerMenu(
                                 Download.STATE_QUEUED, Download.STATE_DOWNLOADING ->
                                     NewAction(
                                         icon = {
-                                            BlazeDownloadLoader(
+                                            BlazeLoader(
                                                 modifier = Modifier.size(28.dp),
                                                 strokeWidth = 2.dp,
                                             )
@@ -697,7 +673,7 @@ fun PlayerMenu(
                                     },
                                     icon = {
                                         Icon(
-                                            painter = painterResource(if (isPodcast) R.drawable.sound_wave else R.drawable.album),
+                                            painter = painterResource(if (isPodcast) R.drawable.mic else R.drawable.album),
                                             contentDescription = null,
                                             modifier = Modifier.size(24.dp),
                                         )
@@ -833,13 +809,7 @@ fun PlayerMenu(
                                         }
                                     }
                                 },
-                                // The Blaze Together page, the same one the top bar opens, rather
-                                // than the older dialog, so there is one place for rooms.
-                                onClick = {
-                                    onDismiss()
-                                    playerBottomSheetState.collapseSoft()
-                                    navController.navigate("listen_together_from_topbar") { launchSingleTop = true }
-                                },
+                                onClick = { showListenTogetherDialog = true },
                             ),
                         )
                         if (isListenTogetherGuest) {
@@ -975,199 +945,8 @@ fun PlayerMenu(
                     },
             )
         }
-
-        // Last, as few people use it: switched right here, one tap, with no list to open.
-        if (isQueueTrigger != true) {
-            item { Spacer(modifier = Modifier.height(12.dp)) }
-            item {
-                SpatialSoundSwitch(
-                    current = spatialSound,
-                    onChange = onSpatialSoundChange,
-                )
-            }
-        }
     }
 }
-
-/**
- * 3D sound's three modes side by side, each with its own picture: a speaker either side of the
- * head (off), speakers all round it (surround), the song travelling round it (8D). The line below
- * says what the chosen one does.
- */
-@Composable
-private fun SpatialSoundSwitch(
-    current: com.blazify.music.eq.audio.SpatialSound,
-    onChange: (com.blazify.music.eq.audio.SpatialSound) -> Unit,
-) {
-    val colors = MaterialTheme.colorScheme
-    androidx.compose.material3.Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
-        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = colors.surfaceVariant.copy(alpha = 0.3f)),
-        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.spatial_sound),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Icon(
-                    painter = painterResource(R.drawable.headphones_small),
-                    contentDescription = null,
-                    tint = colors.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp),
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = stringResource(R.string.spatial_sound_headphones),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-            }
-            Spacer(modifier = Modifier.height(12.dp))
-            // The highlight slides to the chosen mode, and that mode's picture moves once: 8D
-            // turns a full circle round the head, the others give a small spring. The moving
-            // values are read only while laying out and drawing, so nothing recomposes per frame.
-            val modes = com.blazify.music.eq.audio.SpatialSound.entries
-            val chosenIndex by animateFloatAsState(
-                targetValue = modes.indexOf(current).toFloat(),
-                animationSpec = spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMediumLow),
-                label = "spatialSlide",
-            )
-            BoxWithConstraints(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
-                        .background(colors.surfaceVariant.copy(alpha = 0.5f))
-                        .padding(5.dp),
-            ) {
-                val gap = 6.dp
-                val segment = (maxWidth - gap * (modes.size - 1)) / modes.size
-                Box(
-                    modifier =
-                        Modifier
-                            .offset { IntOffset(((segment + gap) * chosenIndex).roundToPx(), 0) }
-                            .width(segment)
-                            .height(64.dp)
-                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                            .background(colors.primary),
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth().selectableGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(gap),
-                ) {
-                    modes.forEach { sound ->
-                        SpatialSoundChoice(
-                            sound = sound,
-                            selected = sound == current,
-                            onClick = { onChange(sound) },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text =
-                    stringResource(
-                        when (current) {
-                            com.blazify.music.eq.audio.SpatialSound.OFF -> R.string.spatial_sound_hint_off
-                            com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.string.spatial_sound_hint_surround
-                            com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.string.spatial_sound_hint_orbit
-                        },
-                    ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 6.dp),
-            )
-        }
-    }
-}
-
-/** One mode in the 3D sound switch; its picture moves once when it becomes the chosen one. */
-@Composable
-private fun SpatialSoundChoice(
-    sound: com.blazify.music.eq.audio.SpatialSound,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = MaterialTheme.colorScheme
-    val ink by animateColorAsState(
-        targetValue = if (selected) colors.onPrimary else colors.onSurfaceVariant,
-        animationSpec = tween(220),
-        label = "spatialInk",
-    )
-    val turn = remember { Animatable(0f) }
-    val size = remember { Animatable(1f) }
-    // Only a change moves it: opening the menu shows the chosen mode standing still.
-    var wasSelected by remember { mutableStateOf(selected) }
-    LaunchedEffect(selected) {
-        if (selected && !wasSelected) {
-            if (sound == com.blazify.music.eq.audio.SpatialSound.ORBIT) {
-                launch {
-                    turn.snapTo(0f)
-                    turn.animateTo(360f, tween(durationMillis = 900, easing = FastOutSlowInEasing))
-                    turn.snapTo(0f)
-                }
-            }
-            size.snapTo(if (sound == com.blazify.music.eq.audio.SpatialSound.OFF) 0.85f else 0.7f)
-            size.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = Spring.StiffnessMedium))
-        }
-        wasSelected = selected
-    }
-    Column(
-        modifier =
-            modifier
-                .height(64.dp)
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Icon(
-            painter = painterResource(spatialSoundIcon(sound)),
-            contentDescription = null,
-            tint = ink,
-            modifier =
-                Modifier
-                    .size(26.dp)
-                    .graphicsLayer {
-                        rotationZ = turn.value
-                        scaleX = size.value
-                        scaleY = size.value
-                    },
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(spatialSoundLabel(sound)),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = ink,
-            maxLines = 1,
-        )
-    }
-}
-
-private fun spatialSoundIcon(sound: com.blazify.music.eq.audio.SpatialSound) =
-    when (sound) {
-        com.blazify.music.eq.audio.SpatialSound.OFF -> R.drawable.spatial_off
-        com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.drawable.spatial_surround
-        com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.drawable.spatial_orbit
-    }
-
-private fun spatialSoundLabel(sound: com.blazify.music.eq.audio.SpatialSound) =
-    when (sound) {
-        com.blazify.music.eq.audio.SpatialSound.OFF -> R.string.spatial_sound_off
-        com.blazify.music.eq.audio.SpatialSound.SURROUND -> R.string.spatial_sound_surround
-        com.blazify.music.eq.audio.SpatialSound.ORBIT -> R.string.spatial_sound_orbit
-    }
 
 @Composable
 fun TempoPitchDialog(onDismiss: () -> Unit) {

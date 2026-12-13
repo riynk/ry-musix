@@ -27,7 +27,7 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import com.blazify.music.ui.component.BlazeDownloadLoader
+import com.blazify.music.ui.component.BlazeLoader
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -519,7 +519,7 @@ fun AlbumMenu(
                                 Material3MenuItemData(
                                     title = { Text(text = stringResource(R.string.downloading)) },
                                     icon = {
-                                        BlazeDownloadLoader(
+                                        BlazeLoader(
                                             modifier = Modifier.size(24.dp),
                                             strokeWidth = 2.dp,
                                         )

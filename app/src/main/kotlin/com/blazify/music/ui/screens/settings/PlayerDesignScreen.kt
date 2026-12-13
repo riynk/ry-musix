@@ -34,7 +34,6 @@ import coil3.toBitmap
 import com.blazify.music.constants.PlayerBackgroundStyle
 import com.blazify.music.constants.PlayerBackgroundStyleKey
 import com.blazify.music.ui.player.CassetteTape
-import com.blazify.music.ui.player.RadioDial
 import com.blazify.music.ui.player.SeekableAlbumRing
 import com.blazify.music.ui.player.VideoStage
 import com.blazify.music.ui.player.VideoStageShare
@@ -113,7 +112,6 @@ import coil3.compose.AsyncImage
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerBottomSheetState
 import com.blazify.music.LocalPlayerConnection
-import com.blazify.music.BuildConfig
 import com.blazify.music.R
 import com.blazify.music.constants.PlayerDesignKey
 import com.blazify.music.models.MediaMetadata
@@ -425,7 +423,6 @@ internal fun LivePreview(design: PlayerDesign, pc: PlayerConnection?) {
             PlayerDesign.FULL_ART -> FullArtPreview(meta, pc)
             PlayerDesign.RECORD -> RecordPreview(meta, pc, textColor)
             PlayerDesign.CASSETTE -> CassettePreview(meta, pc, textColor)
-            PlayerDesign.RADIO -> RadioPreview(meta, pc, textColor)
             PlayerDesign.VIDEO -> VideoPreview(meta, pc)
         }
     }
@@ -664,7 +661,7 @@ private fun PreviewSlider(pc: PlayerConnection?, activeColor: Color, inactiveCol
 }
 
 @Composable
-private fun PreviewTransport(pc: PlayerConnection?, onColor: Color) {
+private fun PreviewTransport(pc: PlayerConnection?, onColor: Color, ringOrder: Boolean = false) {
     val cs = MaterialTheme.colorScheme
     val isPlaying by remember(pc) { pc?.isPlaying ?: MutableStateFlow(false) }.collectAsState()
     // Circle while paused, rounded square while playing, like the real play button.
@@ -673,12 +670,15 @@ private fun PreviewTransport(pc: PlayerConnection?, onColor: Color) {
         animationSpec = tween(durationMillis = 90, easing = LinearEasing),
         label = "previewPlayRoundness",
     )
+    // Ring puts repeat first and shuffle last; the other designs do the opposite.
+    val first = if (ringOrder) R.drawable.repeat else R.drawable.shuffle
+    val last = if (ringOrder) R.drawable.shuffle else R.drawable.repeat
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MiniIcon(R.drawable.shuffle, onColor, 18)
+        MiniIcon(first, onColor, 18)
         MiniIcon(R.drawable.skip_previous, onColor, 22) { pc?.seekToPrevious() }
         Box(
             Modifier.size(46.dp).clip(RoundedCornerShape(roundness)).background(cs.primary).clickable { pc?.togglePlayPause() },
@@ -687,7 +687,7 @@ private fun PreviewTransport(pc: PlayerConnection?, onColor: Color) {
             Icon(painterResource(if (isPlaying) R.drawable.pause else R.drawable.play), null, tint = cs.onPrimary, modifier = Modifier.size(22.dp))
         }
         MiniIcon(R.drawable.skip_next, onColor, 22) { pc?.seekToNext() }
-        MiniIcon(R.drawable.repeat, onColor, 18)
+        MiniIcon(last, onColor, 18)
     }
 }
 
@@ -726,10 +726,9 @@ private fun PreviewHeader(meta: MediaMetadata?, textColor: Color) {
     }
 }
 
-// Cast only where the real player has it: the builds without Google services leave it out.
-private val PreviewBottomItems = listOfNotNull(
+private val PreviewBottomItems = listOf(
     R.drawable.queue_music to R.string.queue,
-    (R.drawable.cast to R.string.cast).takeIf { BuildConfig.CAST_AVAILABLE },
+    R.drawable.cast to R.string.cast,
     R.drawable.bedtime to R.string.sleep_timer,
     R.drawable.lyrics to R.string.lyrics,
 )
@@ -858,7 +857,7 @@ private fun RingPreview(meta: MediaMetadata?, pc: PlayerConnection?, textColor: 
             PreviewTitleActions(pc, textColor)
         }
         Spacer(Modifier.height(12.dp))
-        PreviewTransport(pc, textColor)
+        PreviewTransport(pc, textColor, ringOrder = true)
         Spacer(Modifier.weight(0.3f))
         PreviewRingLyrics(pc, textColor)
         PreviewQueuePeek(textColor)
@@ -892,45 +891,6 @@ private fun RecordPreview(meta: MediaMetadata?, pc: PlayerConnection?, textColor
         }
         Spacer(Modifier.height(12.dp))
         PreviewSlider(pc, cs.primary, textColor.copy(alpha = 0.22f), textColor)
-        Spacer(Modifier.height(10.dp))
-        PreviewTransport(pc, textColor)
-        Spacer(Modifier.height(10.dp))
-        PreviewQueuePeek(textColor)
-    }
-}
-
-/* ---------- RADIO ---------- */
-
-@Composable
-private fun RadioPreview(meta: MediaMetadata?, pc: PlayerConnection?, textColor: Color) {
-    val isPlaying by remember(pc) { pc?.isPlaying ?: MutableStateFlow(false) }.collectAsState()
-    val (pos, dur) = rememberLivePosition(pc)
-    val fraction = if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else PREVIEW_FALLBACK_PROGRESS
-    Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        PreviewHeader(meta, textColor)
-        Spacer(Modifier.weight(0.3f))
-        RadioDial(
-            isPlaying = isPlaying,
-            progress = { fraction },
-            modifier = Modifier.fillMaxWidth(0.94f),
-            thumbnailUrl = meta?.thumbnailUrl,
-            onSeek = if (pc != null && dur > 0) { f -> pc.player.seekTo((f * dur).toLong()) } else null,
-            volumeKnob = false,
-        )
-        Spacer(Modifier.weight(0.3f))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { PreviewTitle(meta, textColor) }
-            PreviewTitleActions(pc, textColor)
-        }
-        // The dial is the seek bar here, so only the times sit under the title.
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            val shownDur = if (dur > 0) dur else PREVIEW_FALLBACK_DURATION
-            Text(makeTimeString((fraction * shownDur).toLong()), fontSize = 9.sp, lineHeight = 11.2.sp, color = textColor.copy(alpha = 0.8f))
-            Text(makeTimeString(shownDur), fontSize = 9.sp, lineHeight = 11.2.sp, color = textColor.copy(alpha = 0.8f))
-        }
         Spacer(Modifier.height(10.dp))
         PreviewTransport(pc, textColor)
         Spacer(Modifier.height(10.dp))
@@ -982,7 +942,6 @@ private fun CassettePreview(meta: MediaMetadata?, pc: PlayerConnection?, textCol
             modifier = Modifier.fillMaxWidth(0.92f),
             accent = cs.primary,
             thumbnailUrl = meta?.thumbnailUrl,
-            label = meta?.title,
         )
         Spacer(Modifier.weight(0.4f))
         // Title on the left, the heart · theme · more keys on the right.
@@ -1029,25 +988,23 @@ private fun CassettePreview(meta: MediaMetadata?, pc: PlayerConnection?, textCol
             }
         }
         Spacer(Modifier.height(10.dp))
-        // Shuffle · previous · play · next · repeat, the middle three as keys. The keys share
-        // the width by weight, so all five fit however narrow the preview is; with fixed
-        // sizes the row ran wider than the phone and repeat fell off the edge.
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
-        ) {
-            Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) { MiniIcon(R.drawable.shuffle, textColor, 15) }
-            Box(Modifier.weight(1f).height(30.dp).clip(RoundedCornerShape(9.dp)).background(PreviewRetroCream).clickable { pc?.seekToPrevious() }, contentAlignment = Alignment.Center) {
+        // Shuffle · previous · play · next · repeat, the middle three as keys.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
+            MiniIcon(R.drawable.shuffle, textColor, 15)
+            Spacer(Modifier.width(8.dp))
+            Box(Modifier.size(width = 40.dp, height = 32.dp).clip(RoundedCornerShape(9.dp)).background(PreviewRetroCream).clickable { pc?.seekToPrevious() }, contentAlignment = Alignment.Center) {
                 MiniIcon(R.drawable.skip_previous, PreviewRetroInk, 17)
             }
-            Box(Modifier.weight(1.3f).height(34.dp).clip(RoundedCornerShape(9.dp)).background(cs.primary).clickable { pc?.togglePlayPause() }, contentAlignment = Alignment.Center) {
+            Spacer(Modifier.width(8.dp))
+            Box(Modifier.size(width = 50.dp, height = 36.dp).clip(RoundedCornerShape(9.dp)).background(cs.primary).clickable { pc?.togglePlayPause() }, contentAlignment = Alignment.Center) {
                 MiniIcon(if (isPlaying) R.drawable.pause else R.drawable.play, Color.White, 19)
             }
-            Box(Modifier.weight(1f).height(30.dp).clip(RoundedCornerShape(9.dp)).background(PreviewRetroCream).clickable { pc?.seekToNext() }, contentAlignment = Alignment.Center) {
+            Spacer(Modifier.width(8.dp))
+            Box(Modifier.size(width = 40.dp, height = 32.dp).clip(RoundedCornerShape(9.dp)).background(PreviewRetroCream).clickable { pc?.seekToNext() }, contentAlignment = Alignment.Center) {
                 MiniIcon(R.drawable.skip_next, PreviewRetroInk, 17)
             }
-            Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) { MiniIcon(R.drawable.repeat, textColor, 15) }
+            Spacer(Modifier.width(8.dp))
+            MiniIcon(R.drawable.repeat, textColor, 15)
         }
         Spacer(Modifier.weight(0.3f))
         // The dark tape-shell strip with Queue · Cast · Sleep timer · Lyrics.

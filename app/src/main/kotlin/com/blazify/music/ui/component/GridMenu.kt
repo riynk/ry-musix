@@ -1,6 +1,5 @@
 /**
  * Blazify Project (C) 2026
- * Metrolist Project (C) 2026
  * Licensed under GPL-3.0 | See NOTICE for contributors
  */
 
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import com.blazify.music.ui.component.BlazeLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -136,12 +136,12 @@ fun LazyGridScope.DownloadGridMenu(
         Download.STATE_QUEUED, Download.STATE_DOWNLOADING -> {
             GridMenuItem(
                 icon = {
-                    BlazeDownloadLoader(
+                    BlazeLoader(
                         modifier = Modifier.size(24.dp),
                         strokeWidth = 2.dp
                     )
                 },
-                title = R.string.downloading_tap_to_stop,
+                title = R.string.downloading,
                 onClick = onRemoveDownload
             )
         }

@@ -8,6 +8,7 @@ package com.blazify.music.ui.screens.wrapped
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.AccountInfo
 import com.blazify.music.constants.ArtistSongSortType
@@ -15,7 +16,6 @@ import com.blazify.music.db.DatabaseDao
 import com.blazify.music.db.entities.Artist
 import com.blazify.music.db.entities.PlaylistEntity
 import com.blazify.music.db.entities.SongWithStats
-import com.blazify.music.ui.screens.wrapped.components.WrappedCover
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -27,8 +27,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
@@ -52,7 +50,7 @@ class WrappedManager(
     private val _state = MutableStateFlow(WrappedState())
     val state = _state.asStateFlow()
 
-    fun createPlaylist() {
+    fun createPlaylist(imageResName: String) {
         if (_state.value.playlistCreationState != PlaylistCreationState.Idle) return
 
         _state.update { it.copy(playlistCreationState = PlaylistCreationState.Creating) }
@@ -66,7 +64,8 @@ class WrappedManager(
 
                     val playlistId = UUID.randomUUID().toString()
 
-                    val bitmap = WrappedCover.render(context, year)
+                    val drawableId = context.resources.getIdentifier(imageResName, "drawable", context.packageName)
+                    val bitmap = BitmapFactory.decodeResource(context.resources, drawableId)
                     val file = File(context.cacheDir, "$playlistId.png")
                     FileOutputStream(file).use {
                         bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
@@ -110,9 +109,8 @@ class WrappedManager(
         withContext(Dispatchers.IO) {
             val playlistMap = mutableMapOf<WrappedScreenType, String>()
 
-            // Intro Part: Random song from top 6-30. With fewer than six songs in the year
-            // there is no such pool (subList used to throw here and crash Wrapped).
-            val introSongPool = topSongs.drop(5)
+            // Intro Part: Random song from top 6-30
+            val introSongPool = topSongs.subList(5, topSongs.size)
             val introSong = introSongPool.randomOrNull()?.id ?: topSongs.last().id
             playlistMap[WrappedScreenType.Welcome] = introSong
             playlistMap[WrappedScreenType.MinutesTease] = introSong
@@ -167,28 +165,18 @@ class WrappedManager(
             playlistMap[WrappedScreenType.Top5Artists] = artistSong
 
             // End Part
-            val endSongPool = topSongs.drop(2).take(3)
-            val endSong = endSongPool.randomOrNull()?.id ?: topSongs.last().id
+            val endSongPool = topSongs.subList(2, 5)
+            val endSong = endSongPool.randomOrNull()?.id ?: topSongs[2].id
             playlistMap[WrappedScreenType.Playlist] = endSong
-            // The last page closes on the year's own number one.
-            playlistMap[WrappedScreenType.Conclusion] = topSong.id
+            playlistMap[WrappedScreenType.Conclusion] = "2-p9DM2Xvsc"
 
             Timber.tag("WrappedManager").d("Generated Playlist Map: $playlistMap")
             _state.update { it.copy(trackMap = playlistMap) }
         }
     }
 
-    /** One count at a time: Home's refresh and the Wrapped page can both ask. */
-    private val counting = Mutex()
-
-    /**
-     * Counts the year. Once counted it is kept, unless [again]: then it is counted afresh while the
-     * old numbers stay on show, so Home's card follows the songs played since the app opened.
-     */
-    suspend fun prepare(again: Boolean = false) = counting.withLock { count(again) }
-
-    private suspend fun count(again: Boolean) {
-        if (_state.value.isDataReady && !again) return
+    suspend fun prepare() {
+        if (_state.value.isDataReady) return
         Timber.tag("WrappedManager").d("Starting Wrapped data preparation")
 
         val year = WrappedConstants.year()
@@ -199,16 +187,7 @@ class WrappedManager(
             val accountInfoDeferred = async { YouTube.accountInfo().getOrNull() }
             val topSongsDeferred = async { databaseDao.mostPlayedSongsStats(fromTimestamp, toTimeStamp = toTimestamp, limit = 30).first() }
             val topArtistsDeferred = async { databaseDao.mostPlayedArtists(fromTimestamp, toTimeStamp = toTimestamp, limit = 5).first() }
-            // A folder that Android filed untagged files under ("Download") is not an album, even
-            // if the library has not been scanned again since that was fixed.
-            val topAlbumsDeferred =
-                async {
-                    databaseDao
-                        .mostPlayedAlbums(fromTimestamp, toTimeStamp = toTimestamp, limit = 10)
-                        .first()
-                        .filterNot { com.blazify.music.utils.LocalMusic.isFolderAlbum(it.album.id, it.album.title) }
-                        .take(5)
-                }
+            val topAlbumsDeferred = async { databaseDao.mostPlayedAlbums(fromTimestamp, toTimeStamp = toTimestamp, limit = 5).first() }
             val uniqueSongCountDeferred = async { databaseDao.getUniqueSongCountInRange(fromTimestamp, toTimestamp).first() }
             val uniqueArtistCountDeferred = async { databaseDao.getUniqueArtistCountInRange(fromTimestamp, toTimestamp).first() }
             val uniqueAlbumCountDeferred = async { databaseDao.getUniqueAlbumCountInRange(fromTimestamp, toTimestamp).first() }
@@ -230,7 +209,7 @@ class WrappedManager(
             @Suppress("UNCHECKED_CAST")
             val topAlbumsResult = results[3] as List<com.blazify.music.db.entities.Album>
             @Suppress("UNCHECKED_CAST")
-            val topArtistsResult = withPictures(results[2] as List<Artist>, fromTimestamp, toTimestamp)
+            val topArtistsResult = results[2] as List<Artist>
             _state.update {
                 it.copy(
                     accountInfo = results[0] as AccountInfo?,
@@ -250,45 +229,6 @@ class WrappedManager(
         _state.update { it.copy(isDataReady = true) }
         Timber.tag("WrappedManager").d("Wrapped data preparation finished")
     }
-
-    /**
-     * Artists saved through their songs often have no picture, so Wrapped showed empty circles.
-     * Each missing one is looked up on YouTube and kept in the library; failing that, the
-     * artist's most played song lends its cover.
-     */
-    private suspend fun withPictures(
-        artists: List<Artist>,
-        from: LocalDateTime,
-        to: LocalDateTime,
-    ): List<Artist> =
-        withContext(Dispatchers.IO) {
-            artists
-                .map { artist ->
-                    async {
-                        if (!artist.artist.thumbnailUrl.isNullOrBlank()) return@async artist
-                        val online =
-                            if (artist.id.startsWith("UC")) {
-                                YouTube.artist(artist.id).getOrNull()?.artist?.thumbnail
-                            } else {
-                                null
-                            }
-                        if (!online.isNullOrBlank()) {
-                            runCatching { databaseDao.update(artist.artist.copy(thumbnailUrl = online)) }
-                            return@async artist.copy(artist = artist.artist.copy(thumbnailUrl = online))
-                        }
-                        val songCover =
-                            runCatching {
-                                databaseDao
-                                    .artistSongs(artist.id, ArtistSongSortType.PLAY_TIME, true, from, to)
-                                    .first()
-                                    .firstOrNull()
-                                    ?.song
-                                    ?.thumbnailUrl
-                            }.getOrNull()
-                        if (songCover.isNullOrBlank()) artist else artist.copy(artist = artist.artist.copy(thumbnailUrl = songCover))
-                    }
-                }.awaitAll()
-        }
 
     fun dispose() {
         scope.cancel()

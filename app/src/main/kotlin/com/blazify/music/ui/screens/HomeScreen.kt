@@ -23,9 +23,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -118,7 +115,6 @@ import com.blazify.music.LocalListenTogetherManager
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.R
-import com.blazify.music.constants.AppBarHeight
 import com.blazify.music.constants.AutoRadioQueueKey
 import com.blazify.music.constants.GridItemSize
 import com.blazify.music.constants.GridItemsSizeKey
@@ -138,9 +134,6 @@ import com.blazify.music.db.entities.PlaylistSongMap
 import com.blazify.music.db.entities.Song
 import com.blazify.music.extensions.toMediaItem
 import com.blazify.music.models.toMediaMetadata
-import com.blazify.music.extensions.isInternetConfirmed
-import com.blazify.music.utils.ConnectionHealth
-import com.blazify.music.extensions.isInternetConnected
 import com.blazify.music.playback.queues.ListQueue
 import com.blazify.music.playback.queues.LocalAlbumRadio
 import com.blazify.music.playback.queues.YouTubeAlbumRadio
@@ -189,9 +182,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.min
 import kotlin.random.Random
-
-/** [HomeSection.HomePageSection] index of the "Trending 20 <country>" shelf from the charts. */
-private const val TRENDING_HERE_INDEX = -1
 
 sealed class HomeSection(
     val id: String,
@@ -625,7 +615,7 @@ fun DailyDiscoverCard(
                         )
                     val messageRes =
                         remember(dailyDiscover.seed.id) {
-                            messages[Math.floorMod(dailyDiscover.seed.id.hashCode(), messages.size)]
+                            messages[kotlin.math.abs(dailyDiscover.seed.id.hashCode()) % messages.size]
                         }
 
                     Text(
@@ -670,7 +660,6 @@ fun HomeScreen(
     val similarRecommendations by viewModel.similarRecommendations.collectAsStateWithLifecycle()
     val accountPlaylists by viewModel.accountPlaylists.collectAsStateWithLifecycle()
     val homePage by viewModel.homePage.collectAsStateWithLifecycle()
-    val trendingHere by viewModel.trendingHere.collectAsStateWithLifecycle()
     val explorePage by viewModel.explorePage.collectAsStateWithLifecycle()
     val dailyDiscover by viewModel.dailyDiscover.collectAsStateWithLifecycle()
     val communityPlaylists by viewModel.communityPlaylists.collectAsStateWithLifecycle()
@@ -712,10 +701,6 @@ fun HomeScreen(
     val shouldShowWrappedCard by viewModel.showWrappedCard.collectAsStateWithLifecycle()
     val wrappedState by viewModel.wrappedManager.state.collectAsStateWithLifecycle()
     val isWrappedDataReady = wrappedState.isDataReady
-    // The greeting card's Wrapped pill opens Wrapped, which ends on the year video.
-    val showWrappedVideoButton by viewModel.showWrappedVideoButton.collectAsStateWithLifecycle()
-    // The Wrapped card's ✕ asks first: once hidden it stays gone for the year.
-    var confirmHideWrapped by remember { mutableStateOf(false) }
 
     val isLoggedIn =
         remember(innerTubeCookie) {
@@ -792,45 +777,6 @@ fun HomeScreen(
             )
         }
     }
-    // With no connection, Home's shuffle and the greeting card's buttons play what is saved on
-    // the phone, shuffled, instead of asking YouTube for a radio or a mix that cannot come and
-    // failing on every song. [first] are put at the front when they are saved: the Speed dial's
-    // own songs, so that button still plays its grid as far as the phone has it.
-    val context = LocalContext.current
-    val offlineMixTitle = stringResource(R.string.offline_mix)
-    val offlineMixEmpty = stringResource(R.string.offline_mix_empty)
-    val playSavedSongs: (first: Set<String>, orElse: (() -> Unit)?) -> Unit = { first, orElse ->
-        scope.launch {
-            val saved = viewModel.songsOnPhone()
-            if (saved.isEmpty()) {
-                if (orElse != null) orElse() else snackbarHostState.showSnackbar(offlineMixEmpty)
-                return@launch
-            }
-            val (front, rest) = saved.partition { it.id in first }
-            playerConnection.playQueue(
-                ListQueue(offlineMixTitle, (front.shuffled() + rest.shuffled()).map { it.toMediaItem() }),
-            )
-        }
-    }
-
-    // Offline, the songs on the phone; online, [online]. A network Android has not confirmed
-    // reaches the internet (Wi-Fi with its line down, a data pack run out) gets the songs on the
-    // phone too while there are any: asking YouTube there started a mix that could not load,
-    // and played one song.
-    // The same when Blazify itself found YouTube out of reach a little while ago, which Android
-    // can take a long time to notice: then YouTube is asked again first, for a few seconds.
-    val offlineOr: (first: Set<String>, online: () -> Unit) -> Unit = { first, online ->
-        when {
-            !context.isInternetConnected() -> playSavedSongs(first, null)
-            !context.isInternetConfirmed() -> playSavedSongs(first, online)
-            ConnectionHealth.recentlyDead() ->
-                scope.launch {
-                    if (ConnectionHealth.canReachYouTube()) online() else playSavedSongs(first, online)
-                }
-            else -> online()
-        }
-    }
-
     // Track randomization job
     var randomizeJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
 
@@ -841,6 +787,11 @@ fun HomeScreen(
     val scrollToTop =
         backStackEntry?.savedStateHandle?.getStateFlow("scrollToTop", false)?.collectAsStateWithLifecycle()
 
+    val wrappedDismissed by backStackEntry
+        ?.savedStateHandle
+        ?.getStateFlow("wrapped_seen", false)
+        ?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(false) }
+
     var randomSeed by rememberSaveable { mutableLongStateOf(System.currentTimeMillis()) }
 
     LaunchedEffect(isRefreshing) {
@@ -850,24 +801,14 @@ fun HomeScreen(
     }
 
     val foundInSettings = stringResource(R.string.found_in_settings_content)
-    if (confirmHideWrapped) {
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmHideWrapped = false },
-            title = { Text(stringResource(R.string.wrapped_hide_confirm_title)) },
-            text = { Text(stringResource(R.string.wrapped_hide_confirm_body)) },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
-                    confirmHideWrapped = false
-                    viewModel.hideWrappedCard()
-                    scope.launch { snackbarHostState.showSnackbar(foundInSettings) }
-                }) { Text(stringResource(R.string.wrapped_hide_confirm_yes)) }
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { confirmHideWrapped = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-        )
+    LaunchedEffect(wrappedDismissed) {
+        if (wrappedDismissed) {
+            viewModel.markWrappedAsSeen()
+            scope.launch {
+                snackbarHostState.showSnackbar(foundInSettings)
+            }
+            backStackEntry?.savedStateHandle?.set("wrapped_seen", false) // Reset the value
+        }
     }
 
     LaunchedEffect(scrollToTop?.value) {
@@ -1020,7 +961,12 @@ fun HomeScreen(
                                         } else {
                                             playerConnection.playQueue(
                                                 if (autoRadioQueue) {
-                                                    YouTubeQueue.forSong(item)
+                                                    YouTubeQueue(
+                                                        item.endpoint ?: WatchEndpoint(
+                                                            videoId = item.id,
+                                                        ),
+                                                        item.toMediaMetadata(),
+                                                    )
                                                 } else {
                                                     ListQueue(
                                                         title = item.title,
@@ -1128,7 +1074,6 @@ fun HomeScreen(
             communityPlaylists,
             similarRecommendations,
             homePage?.sections,
-            trendingHere,
             explorePage?.moodAndGenres,
         ) {
             val list = mutableListOf<HomeSection>()
@@ -1151,8 +1096,6 @@ fun HomeScreen(
             homePage?.sections?.indices?.forEach { i ->
                 list.add(HomeSection.HomePageSection(i))
             }
-            // Drawn like a YouTube shelf, under its own index so the others keep theirs.
-            if (!chipActive && trendingHere != null) list.add(HomeSection.HomePageSection(TRENDING_HERE_INDEX))
 
             if (explorePage?.moodAndGenres != null) list.add(HomeSection.MoodAndGenres)
 
@@ -1248,7 +1191,6 @@ fun HomeScreen(
     // Your own shelves come off the phone in well under a second; YouTube's take as long
     // as the network does and always sit lower on the page. Home opens on the first.
     val localReady = firstLoadDone || (quickPicks != null && keepListening != null)
-    androidx.compose.runtime.SideEffect { com.blazify.music.utils.LaunchSignal.homeComposed.value = true }
     LaunchedEffect(Unit) {
         // Two frames of Home drawn — header, card and skeleton — and the launch logo may glide
         // in. It waits for nothing Home is still fetching.
@@ -1277,19 +1219,6 @@ fun HomeScreen(
         forgottenFavoritesLazyGridState.scrollToItem(0)
     }
 
-    // Home draws its own header, so it gives back the room kept for the top bar. It does that
-    // itself: when the room depended on the route, a change of route reached every page at once,
-    // and the page on its way out jumped up by the height of the bar as it left.
-    val pageInsets = LocalPlayerAwareWindowInsets.current.asPaddingValues()
-    val layoutDirection = LocalLayoutDirection.current
-    val homePadding =
-        PaddingValues(
-            start = pageInsets.calculateStartPadding(layoutDirection),
-            top = (pageInsets.calculateTopPadding() - AppBarHeight).coerceAtLeast(0.dp),
-            end = pageInsets.calculateEndPadding(layoutDirection),
-            bottom = pageInsets.calculateBottomPadding(),
-        )
-
     PullToRefreshBox(
         state = pullRefreshState,
         isRefreshing = isRefreshing,
@@ -1301,7 +1230,7 @@ fun HomeScreen(
                 modifier =
                     Modifier
                         .align(Alignment.TopCenter)
-                        .padding(homePadding),
+                        .padding(LocalPlayerAwareWindowInsets.current.asPaddingValues()),
             )
         },
     ) {
@@ -1332,7 +1261,7 @@ fun HomeScreen(
 
             LazyColumn(
                 state = lazylistState,
-                contentPadding = homePadding,
+                contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
             ) {
                 // Blazify header: account | logo + wordmark | settings,
                 // greeting card with overflowing hero image, and search bar
@@ -1374,21 +1303,19 @@ fun HomeScreen(
                         onForYouClick =
                             if (!isListenTogetherGuest) {
                                 {
-                                    offlineOr(emptySet()) {
-                                        playerConnection.playQueue(
-                                            if (forYouFromMix) {
-                                                YouTubeQueue(
-                                                    WatchEndpoint(
-                                                        videoId = forYouSong?.id,
-                                                        playlistId = SUPERMIX_PLAYLIST_ID,
-                                                    ),
-                                                    forYouSong?.toMediaMetadata(),
-                                                )
-                                            } else {
-                                                ListQueue(title = forYouTitle, items = picks.map { it.toMediaItem() })
-                                            },
-                                        )
-                                    }
+                                    playerConnection.playQueue(
+                                        if (forYouFromMix) {
+                                            YouTubeQueue(
+                                                WatchEndpoint(
+                                                    videoId = forYouSong?.id,
+                                                    playlistId = SUPERMIX_PLAYLIST_ID,
+                                                ),
+                                                forYouSong?.toMediaMetadata(),
+                                            )
+                                        } else {
+                                            ListQueue(title = forYouTitle, items = picks.map { it.toMediaItem() })
+                                        },
+                                    )
                                     viewModel.forYouPlayed()
                                 }
                             } else {
@@ -1401,24 +1328,17 @@ fun HomeScreen(
                         onSpeedDialClick =
                             if (!isListenTogetherGuest && speedDialOrder.isNotEmpty()) {
                                 {
-                                    offlineOr(speedDialOrder.map { it.id }.toSet()) {
-                                        playerConnection.playQueue(
-                                            ListQueue(
-                                                title = speedDialTitle,
-                                                items = speedDialOrder.map { it.toMediaItem() },
-                                            ),
-                                        )
-                                    }
+                                    playerConnection.playQueue(
+                                        ListQueue(
+                                            title = speedDialTitle,
+                                            items = speedDialOrder.map { it.toMediaItem() },
+                                        ),
+                                    )
                                     viewModel.speedDialPlayed()
                                 }
                             } else {
                                 null
                             },
-                        onWrappedVideoClick = if (showWrappedVideoButton) {
-                            { navController.navigate("wrapped") }
-                        } else {
-                            null
-                        },
                     )
                 }
 
@@ -1623,19 +1543,62 @@ fun HomeScreen(
                 if (selectedChip == null) {
                     item(key = "wrapped_card") {
                         AnimatedVisibility(visible = shouldShowWrappedCard) {
-                            val wallCovers =
-                                remember(wrappedState.topSongs) {
-                                    wrappedState.topSongs.map { it.thumbnailUrl }.filter { it.isNotBlank() }.distinct().take(15)
+                            Card(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(16.dp),
+                                colors =
+                                    CardDefaults.cardColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    ),
+                            ) {
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth(),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (isWrappedDataReady) {
+                                        val bbhFont =
+                                            try {
+                                                FontFamily(Font(R.font.bbh_bartle_regular))
+                                            } catch (e: Exception) {
+                                                FontFamily.Default
+                                            }
+                                        Column(
+                                            modifier = Modifier.padding(16.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.wrapped_ready_title),
+                                                style =
+                                                    MaterialTheme.typography.headlineLarge.copy(
+                                                        fontFamily = bbhFont,
+                                                        textAlign = TextAlign.Center,
+                                                    ),
+                                            )
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            Text(
+                                                text = stringResource(R.string.wrapped_ready_subtitle),
+                                                style =
+                                                    MaterialTheme.typography.bodyLarge.copy(
+                                                        textAlign = TextAlign.Center,
+                                                    ),
+                                            )
+                                            Spacer(modifier = Modifier.height(16.dp))
+                                            Button(onClick = {
+                                                navController.navigate("wrapped")
+                                            }) {
+                                                Text(stringResource(R.string.open))
+                                            }
+                                        }
+                                    } else {
+                                        BlazeLoader()
+                                    }
                                 }
-                            com.blazify.music.ui.screens.wrapped.components.WrappedHomeCard(
-                                ready = isWrappedDataReady,
-                                covers = wallCovers,
-                                minutes = wrappedState.totalMinutes,
-                                topArtist = wrappedState.topArtists.firstOrNull()?.artist?.name,
-                                onOpen = { navController.navigate("wrapped") },
-                                onVideo = { navController.navigate("wrapped?video=true") },
-                                onHide = { confirmHideWrapped = true },
-                            )
+                            }
                         }
                     }
                 }
@@ -1729,7 +1692,13 @@ fun HomeScreen(
                                                                                                 is SongItem -> {
                                                                                                     playerConnection.playQueue(
                                                                                                         if (autoRadioQueue) {
-                                                                                                            YouTubeQueue.forSong(randomItem)
+                                                                                                            YouTubeQueue(
+                                                                                                                randomItem.endpoint
+                                                                                                                    ?: WatchEndpoint(
+                                                                                                                        videoId = randomItem.id,
+                                                                                                                    ),
+                                                                                                                randomItem.toMediaMetadata(),
+                                                                                                            )
                                                                                                         } else {
                                                                                                             ListQueue(
                                                                                                                 title = randomItem.title,
@@ -1816,7 +1785,13 @@ fun HomeScreen(
                                                                                                     } else {
                                                                                                         playerConnection.playQueue(
                                                                                                             if (autoRadioQueue) {
-                                                                                                                YouTubeQueue.forSong(item)
+                                                                                                                YouTubeQueue(
+                                                                                                                    item.endpoint
+                                                                                                                        ?: WatchEndpoint(
+                                                                                                                            videoId = item.id,
+                                                                                                                        ),
+                                                                                                                    item.toMediaMetadata(),
+                                                                                                                )
                                                                                                             } else {
                                                                                                                 ListQueue(
                                                                                                                     title = item.title,
@@ -2103,7 +2078,10 @@ fun HomeScreen(
                                                 onSongClick = { song ->
                                                     if (!isListenTogetherGuest) {
                                                         playerConnection.playQueue(
-                                                            YouTubeQueue.forSong(song),
+                                                            YouTubeQueue(
+                                                                song.endpoint ?: WatchEndpoint(videoId = song.id),
+                                                                song.toMediaMetadata(),
+                                                            ),
                                                         )
                                                     }
                                                 },
@@ -2167,7 +2145,10 @@ fun HomeScreen(
                                                         if (mediaMetadata != null) {
                                                             playerConnection.playQueue(
                                                                 if (autoRadioQueue) {
-                                                                    YouTubeQueue.forSong(song)
+                                                                    YouTubeQueue(
+                                                                        song.endpoint ?: WatchEndpoint(videoId = song.id),
+                                                                        mediaMetadata,
+                                                                    )
                                                                 } else {
                                                                     ListQueue(
                                                                         title = song.title,
@@ -2471,9 +2452,7 @@ fun HomeScreen(
                             if (selectedChip?.title?.contains("Podcast", ignoreCase = true) == true) {
                                 return@forEach
                             }
-                            val sectionData =
-                                if (section.index == TRENDING_HERE_INDEX) trendingHere
-                                else homePage?.sections?.getOrNull(section.index)
+                            val sectionData = homePage?.sections?.getOrNull(section.index)
                             sectionData?.let {
                                 // Check if section contains songs for Play All functionality
                                 val sectionSongs = sectionData.items.filterIsInstance<SongItem>()
@@ -2514,11 +2493,6 @@ fun HomeScreen(
                                                     when {
                                                         endpoint.browseId == "FEmusic_moods_and_genres" -> {
                                                             navController.navigate("mood_and_genres")
-                                                        }
-
-                                                        // A playlist (the trending chart): the browse page shows none.
-                                                        endpoint.browseId.startsWith("VL") -> {
-                                                            navController.navigate("online_playlist/${endpoint.browseId.removePrefix("VL")}")
                                                         }
 
                                                         // Handle podcast-related browse endpoints
@@ -2604,7 +2578,10 @@ fun HomeScreen(
                                                                     if (!isListenTogetherGuest) {
                                                                         playerConnection.playQueue(
                                                                             if (autoRadioQueue) {
-                                                                                YouTubeQueue.forSong(song)
+                                                                                YouTubeQueue(
+                                                                                    song.endpoint ?: WatchEndpoint(videoId = song.id),
+                                                                                    song.toMediaMetadata(),
+                                                                                )
                                                                             } else {
                                                                                 ListQueue(
                                                                                     title = song.title,
@@ -2758,7 +2735,7 @@ fun HomeScreen(
                 lazyListState = lazylistState,
                 icon = R.drawable.shuffle,
                 onClick = {
-                    if (!isListenTogetherGuest) offlineOr(emptySet()) {
+                    if (!isListenTogetherGuest) {
                         val local =
                             when {
                                 allLocalItems.isNotEmpty() && allYtItems.isNotEmpty() -> Random.nextFloat() < 0.5
@@ -2836,12 +2813,6 @@ fun HomeScreen(
                     }
                 },
                 // Song recognition lives in the home search bar's mic icon now
-            )
-            // Test copies only (-PforceFestival=all): steps the Home logo through every festival.
-            com.blazify.music.festival.FestivalTestButton(
-                Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(start = 16.dp, bottom = pageInsets.calculateBottomPadding() + 16.dp),
             )
         }
     }

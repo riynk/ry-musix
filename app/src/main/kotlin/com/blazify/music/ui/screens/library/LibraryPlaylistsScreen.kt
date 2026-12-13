@@ -88,7 +88,7 @@ import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.constants.MiniPlayerHeight
 import com.blazify.music.db.entities.Song
 import com.blazify.music.ui.component.CreatePlaylistDialog
-import com.blazify.music.ui.component.PlaylistImportDialog
+import com.blazify.music.ui.component.SpotifyImportDialog
 import com.blazify.music.ui.menu.AddToPlaylistDialogOnline
 import com.blazify.music.ui.menu.LoadingScreen
 import com.blazify.music.viewmodels.BackupRestoreViewModel
@@ -335,6 +335,16 @@ fun LibraryPlaylistsScreen(
     var showCreatePlaylistDialog by rememberSaveable { mutableStateOf(false) }
     var showSpotifyImportDialog by rememberSaveable { mutableStateOf(false) }
 
+    if (showSpotifyImportDialog) {
+        SpotifyImportDialog(
+            onDismiss = { showSpotifyImportDialog = false },
+            onImported = { playlistId ->
+                showSpotifyImportDialog = false
+                navController.navigate("local_playlist/$playlistId")
+            },
+        )
+    }
+
     if (showCreatePlaylistDialog) {
         CreatePlaylistDialog(
             onDismiss = { showCreatePlaylistDialog = false },
@@ -373,22 +383,6 @@ fun LibraryPlaylistsScreen(
                 if (importedSongs.isNotEmpty()) showImportPlaylistDialog = true
             }
         }
-
-    if (showSpotifyImportDialog) {
-        PlaylistImportDialog(
-            onDismiss = { showSpotifyImportDialog = false },
-            onImported = { playlistId ->
-                showSpotifyImportDialog = false
-                navController.navigate("local_playlist/$playlistId")
-            },
-            onCsv = {
-                showSpotifyImportDialog = false
-                importCsvLauncher.launch(
-                    arrayOf("text/csv", "text/comma-separated-values", "application/csv", "text/plain"),
-                )
-            },
-        )
-    }
 
     AddToPlaylistDialogOnline(
         isVisible = showImportPlaylistDialog,
@@ -659,7 +653,7 @@ fun LibraryPlaylistsScreen(
                     },
                 )
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.import_playlist)) },
+                    text = { Text(stringResource(R.string.import_spotify)) },
                     leadingIcon = { Icon(painterResource(R.drawable.playlist_add), null) },
                     onClick = {
                         showFabMenu = false

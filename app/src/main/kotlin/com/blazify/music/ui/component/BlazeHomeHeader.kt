@@ -5,12 +5,11 @@
 
 package com.blazify.music.ui.component
 
+import androidx.compose.ui.layout.boundsInWindow
 import com.blazify.music.utils.loadedBitmap
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -51,7 +50,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.shadow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Brush
@@ -80,8 +78,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.role
-import androidx.compose.animation.togetherWith
 import coil3.compose.AsyncImage
 import com.blazify.music.R
 import com.blazify.music.constants.DarkModeKey
@@ -93,8 +89,6 @@ import com.blazify.music.ui.theme.BlazeThemeColor
 import com.blazify.music.utils.rememberEnumPreference
 import com.blazify.music.utils.rememberPreference
 import java.util.Calendar
-
-private val SearchRowHeight = 52.dp
 
 /**
  * Blazify home header, ported from the original Flutter app:
@@ -115,8 +109,6 @@ fun BlazeHomeHeader(
     forYouArt: String? = null,
     onSpeedDialClick: (() -> Unit)? = null,
     speedDialArt: String? = null,
-    // The year video, in the card's bottom-right corner while it is offered. Null hides it.
-    onWrappedVideoClick: (() -> Unit)? = null,
 ) {
     val darkMode by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
     val isDark = if (darkMode == DarkMode.AUTO) isSystemInDarkTheme() else darkMode == DarkMode.ON
@@ -127,10 +119,6 @@ fun BlazeHomeHeader(
     // follows the album — as the iOS header draws them. White on black read as
     // furniture; the colour says they belong to the app that is playing.
     val iconTint = MaterialTheme.colorScheme.primary
-    // The logo and name are smaller where the full size would run into the two icons: a narrow
-    // screen, or an ordinary one with very large text.
-    val compactHeader =
-        LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 330f
 
     Column(modifier = Modifier.fillMaxWidth()) {
         // Header row: account | logo + "Blazify" | settings
@@ -143,7 +131,7 @@ fun BlazeHomeHeader(
             IconButton(onClick = onAccountClick) {
                 Icon(
                     painter = painterResource(R.drawable.person),
-                    contentDescription = stringResource(R.string.account),
+                    contentDescription = null,
                     tint = iconTint,
                     modifier = Modifier.size(28.dp),
                 )
@@ -161,29 +149,26 @@ fun BlazeHomeHeader(
                     animationSpec = androidx.compose.animation.core.tween(160),
                     label = "headerLogo",
                 )
-                val logoSize = if (compactHeader) 30.dp else 42.dp
-                val logoModifier = Modifier
-                    .size(logoSize)
-                    .graphicsLayer { alpha = logoAlpha }
-                // On a festival day here, the logo dresses up and plays a celebration when tapped.
-                val festival = com.blazify.music.festival.rememberActiveFestival()
-                if (festival != null) {
-                    com.blazify.music.festival.FestivalLogo(festival, isDark, logoSize, logoModifier)
-                } else {
-                    Image(
-                        painter = painterResource(
-                            if (isDark) R.drawable.blaze_logo_white else R.drawable.blaze_logo,
-                        ),
-                        contentDescription = null,
-                        modifier = logoModifier,
-                    )
-                }
-                Spacer(Modifier.width(if (compactHeader) 6.dp else 10.dp))
+                Image(
+                    painter = painterResource(
+                        if (isDark) R.drawable.blaze_logo_white else R.drawable.blaze_logo,
+                    ),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(42.dp)
+                        .graphicsLayer { alpha = logoAlpha }
+                        .onGloballyPositioned { at ->
+                            val r = at.boundsInWindow()
+                            com.blazify.music.utils.LaunchSignal.headerLogo.value =
+                                android.graphics.RectF(r.left, r.top, r.right, r.bottom)
+                        },
+                )
+                Spacer(Modifier.width(10.dp))
                 Text(
                     text = "Blazify",
-                    fontSize = if (compactHeader) 18.sp else 26.sp,
+                    fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = if (compactHeader) 1.sp else 3.sp,
+                    letterSpacing = 3.sp,
                     maxLines = 1,
                     style = androidx.compose.ui.text.TextStyle(
                         brush = if (isDark) {
@@ -197,7 +182,7 @@ fun BlazeHomeHeader(
             IconButton(onClick = onSettingsClick) {
                 Icon(
                     painter = painterResource(R.drawable.settings),
-                    contentDescription = stringResource(R.string.settings),
+                    contentDescription = null,
                     tint = iconTint,
                     modifier = Modifier.size(28.dp),
                 )
@@ -212,11 +197,42 @@ fun BlazeHomeHeader(
         // to take only the theme's primary and darken it, so it never quite
         // matched the player below it. It reads the same colours from the same
         // artwork now, and falls back to the theme's primary when nothing plays.
-        val songColors = rememberSongColors(isDark)
-        val cardStart = songColors.start
-        val cardEnd = songColors.end
-        val cardColors = listOf(cardStart, cardEnd)
-        val onCard = songColors.ink
+        val context = LocalContext.current
+        val playerConnection = LocalPlayerConnection.current
+        val mediaMetadata = playerConnection?.mediaMetadata?.collectAsState()?.value
+        var artColors by remember { mutableStateOf<List<Color>>(emptyList()) }
+        LaunchedEffect(mediaMetadata?.id) {
+            val url = mediaMetadata?.thumbnailUrl
+            if (url == null) {
+                artColors = emptyList()
+                return@LaunchedEffect
+            }
+            val extracted =
+                withContext(Dispatchers.IO) {
+                    val request =
+                        ImageRequest.Builder(context)
+                            .data(url)
+                            .size(100, 100)
+                            .allowHardware(false)
+                            .build()
+                    val bitmap = runCatching { context.imageLoader.execute(request) }.getOrNull().loadedBitmap()
+                        ?: return@withContext emptyList()
+                    val palette =
+                        withContext(Dispatchers.Default) {
+                            Palette.from(bitmap).maximumColorCount(8).resizeBitmapArea(100 * 100).generate()
+                        }
+                    PlayerColorExtractor.extractGradientColors(palette = palette, fallbackColor = 0xFF000000.toInt())
+                }
+            artColors = extracted
+        }
+        // Only the artwork's colour is borrowed, not the player's whole gradient: that
+        // one runs down to black to melt into a full screen, and on this card its dark
+        // end melted into the page instead. The card keeps its own shape, its colour
+        // and the same colour a little darker, so both ends stay lit.
+        val cardStart = artColors.firstOrNull() ?: MaterialTheme.colorScheme.primary
+        val cardColors = listOf(cardStart, lerp(cardStart, Color.Black, if (isDark) 0.30f else 0.20f))
+        val cardEnd = cardColors.last()
+        val onCard = if (cardStart.luminance() > 0.6f) Color.Black else Color.White
         // The buttons' fill: the card's colour where they sit, darkened (or lightened
         // under dark text). Solid, because a shadow shows through a see-through fill.
         val cardMiddle = lerp(cardStart, cardEnd, 0.5f)
@@ -228,12 +244,8 @@ fun BlazeHomeHeader(
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .height(160.dp),
         ) {
-            // Her full size on any ordinary phone. On a very narrow screen she shrinks with the
-            // card, or she would cover all of it and the name and buttons with it.
-            val photoWidth = minOf(200.dp, maxWidth * 0.62f)
-            val photoHeight = photoWidth * 1.2f
             // Where the photo begins. Words that reach it go behind her and fade out.
-            val photoLeft = maxWidth - photoWidth
+            val photoLeft = maxWidth - 200.dp
             val greeting = stringResource(greetingRes())
             val hasButtons = onForYouClick != null || onSpeedDialClick != null
 
@@ -260,7 +272,7 @@ fun BlazeHomeHeader(
                 modifier = Modifier.align(Alignment.CenterStart),
             )
 
-            // Hero image: bottom-aligned with the card, spilling above it
+            // Hero image: 200x240, bottom-aligned with the card, spilling 80dp above it
             Image(
                 painter = painterResource(
                     if (isDark) R.drawable.blaze_home_dark else R.drawable.blaze_home_light,
@@ -269,11 +281,11 @@ fun BlazeHomeHeader(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .requiredWidth(photoWidth)
-                    .requiredHeight(photoHeight)
-                    // requiredHeight overflows evenly, top and bottom;
+                    .requiredWidth(200.dp)
+                    .requiredHeight(240.dp)
+                    // requiredHeight overflows evenly (40dp top and bottom);
                     // shift up so the bottom edge sits flush with the card
-                    .offset(y = (160.dp - photoHeight) / 2)
+                    .offset(y = (-40).dp)
                     .clip(RoundedCornerShape(12.dp)),
             )
 
@@ -299,95 +311,50 @@ fun BlazeHomeHeader(
                     }
                 }
             }
-
-            // In the card's corner, in front of her: a "Wrapped 2026" pill in the Blaze amber, so
-            // the year's recap reads as what it is at a glance (a bare share mark did not).
-            onWrappedVideoClick?.let { onClick ->
-                val label = stringResource(R.string.wrapped_group_title) + " " +
-                    com.blazify.music.ui.screens.wrapped.WrappedConstants.year()
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(10.dp)
-                        .height(30.dp)
-                        .clip(CircleShape)
-                        .background(Brush.horizontalGradient(listOf(BlazeThemeColor, BlazeGradientEnd)))
-                        .clickable(onClick = onClick)
-                        .semantics { role = Role.Button }
-                        .padding(horizontal = 12.dp),
-                ) {
-                    Text(
-                        text = label,
-                        color = Color(0xFF1A0E00),
-                        fontSize = 13.sp,
-                        lineHeight = 13.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        maxLines = 1,
-                    )
-                }
-            }
         }
 
+        Spacer(Modifier.height(8.dp))
 
-        // Search, and beside it its own round button for finding the song that's playing near
-        // you. The pill stays plain so it always reads the same; the button takes the colour of
-        // the song, as the card above does. The pill takes whatever width is left and its hint
-        // shortens, so no screen is too narrow for the two, and it grows with a large text size.
+        // Search bar
         if (showSearchBar) Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .clip(RoundedCornerShape(30.dp))
+                .background(if (isDark) Color.White.copy(alpha = 0.1f) else Color(0xFFEEEEEE))
+                .clickable(onClick = onSearchClick)
+                .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
-            val pillShape = RoundedCornerShape(50)
-            val hintColor = if (isDark) Color.White.copy(alpha = 0.7f) else Color(0x8A000000)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
+            Icon(
+                painter = painterResource(R.drawable.search),
+                contentDescription = null,
+                tint = if (isDark) Color.White.copy(alpha = 0.7f) else Color(0x8A000000),
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(Modifier.width(12.dp))
+            // Keep the placeholder on one line: on narrow screens it used to wrap and
+            // grow the search bar's height, so ellipsize instead.
+            Text(
+                text = stringResource(R.string.home_search_hint),
+                color = if (isDark) Color.White.copy(alpha = 0.7f) else Color(0x8A000000),
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            // Song recognition
+            Icon(
+                painter = painterResource(R.drawable.mic),
+                contentDescription = null,
+                tint = if (isDark) Color.White.copy(alpha = 0.7f) else Color(0x8A000000),
                 modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = SearchRowHeight)
-                    // Solid, because a shadow shows through a see-through fill.
-                    .then(if (isDark) Modifier else Modifier.shadow(4.dp, pillShape))
-                    .clip(pillShape)
-                    .background(if (isDark) Color(0xFF1C1C1E) else Color.White)
-                    .clickable(onClick = onSearchClick)
-                    .padding(horizontal = 20.dp, vertical = 12.dp),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.search),
-                    contentDescription = null,
-                    tint = hintColor,
-                    modifier = Modifier.size(22.dp),
-                )
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    text = stringResource(R.string.home_search_hint),
-                    color = hintColor,
-                    fontSize = 15.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            val song = animated(songColors)
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(SearchRowHeight)
-                    .songFill(song, CircleShape)
+                    .size(24.dp)
                     .clickable(onClick = onMicClick),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.sound_wave),
-                    contentDescription = stringResource(R.string.recognize_music),
-                    tint = song.ink,
-                    modifier = Modifier.size(24.dp),
-                )
-            }
+            )
         }
+
+        Spacer(Modifier.height(8.dp))
     }
 }
 

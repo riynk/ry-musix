@@ -89,17 +89,10 @@ fun EqFrequencyResponseGraph(
                 .height(200.dp)
                 .padding(4.dp)
         ) {
-            // Wide enough for the widest dB label: a fixed 40 px cut the minus sign off
-            // labels like "-7.5" on dense screens
-            val widestLabel = generateSequence(graphData.dbBottom) { it + graphData.dbStep }
-                .takeWhile { it <= graphData.dbTop }
-                .maxOfOrNull { textMeasurer.measure(dbLabel(it), labelStyle).size.width } ?: 0
-            val plotLeft = maxOf(GRAPH_PADDING_LEFT, widestLabel + 8f)
+            val plotLeft = GRAPH_PADDING_LEFT
             val plotRight = size.width - GRAPH_PADDING_RIGHT
             val plotTop = GRAPH_PADDING_TOP
-            // Tall enough for the Hz labels under the plot, which a fixed 24 px cut in half
-            val hzLabelHeight = textMeasurer.measure("10k", labelStyle).size.height
-            val plotBottom = size.height - maxOf(GRAPH_PADDING_BOTTOM, hzLabelHeight + 8f)
+            val plotBottom = size.height - GRAPH_PADDING_BOTTOM
             val plotWidth = plotRight - plotLeft
             val plotHeight = plotBottom - plotTop
 
@@ -134,7 +127,11 @@ fun EqFrequencyResponseGraph(
                         strokeWidth = if (isZero) 1.5f else 0.5f
                     )
                     // Label
-                    drawDbLabel(textMeasurer, dbLabel(db), labelStyle, y, plotLeft)
+                    val labelText = if (db == 0.0) "0" else {
+                        if (db == db.toLong().toDouble()) db.toLong().toString()
+                        else String.format("%.1f", db)
+                    }
+                    drawDbLabel(textMeasurer, labelText, labelStyle, y, plotLeft)
                     db += dbStep
                 }
 
@@ -186,12 +183,6 @@ fun EqFrequencyResponseGraph(
             }
         }
     }
-}
-
-private fun dbLabel(db: Double): String = when {
-    abs(db) < 0.01 -> "0"
-    db == db.toLong().toDouble() -> db.toLong().toString()
-    else -> String.format("%.1f", db)
 }
 
 private fun DrawScope.drawDbLabel(

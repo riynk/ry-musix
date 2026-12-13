@@ -108,8 +108,8 @@ android {
         applicationId = applicationIdOverride ?: baseApplicationId
         minSdk = 26
         targetSdk = 36
-        versionCode = 166
-        versionName = "9.21.0"
+        versionCode = 162
+        versionName = "9.17.0"
         resValue("string", "app_name", appNameOverride ?: "Rymusix")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -122,23 +122,14 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         }
 
-        // Blazify's Last.fm API account, read from local.properties (never committed) or the
-        // environment. Builds without it ask the user for their own key in Last.fm settings.
+        // LastFM API keys from GitHub Secrets
         val lastFmKey = localProperties.getProperty("LASTFM_API_KEY") ?: System.getenv("LASTFM_API_KEY") ?: ""
         val lastFmSecret = localProperties.getProperty("LASTFM_SECRET") ?: System.getenv("LASTFM_SECRET") ?: ""
 
         buildConfigField("String", "LASTFM_API_KEY", "\"$lastFmKey\"")
         buildConfigField("String", "LASTFM_SECRET", "\"$lastFmSecret\"")
         buildConfigField("String", "ARCHITECTURE", "\"universal\"")
-        // Test copies only: -PforceFestival=diwali shows that festival on any day. Release builds
-        // (and F-Droid's, which must match them byte for byte) never pass it.
-        buildConfigField("String", "FORCE_FESTIVAL", "\"${project.findProperty("forceFestival") ?: ""}\"")
-        // Test copies only: show the star prompt on every launch (-PforceStarPrompt=true).
-        buildConfigField("boolean", "FORCE_STAR_PROMPT", "${project.findProperty("forceStarPrompt") == "true"}")
-        // Test copies only: offer a made-up update on every launch (-PforceUpdatePrompt=true).
-        buildConfigField("boolean", "FORCE_UPDATE_PROMPT", "${project.findProperty("forceUpdatePrompt") == "true"}")
-        // Blazify's own Discord application, so friends see "Blazify" in your status
-        buildConfigField("Long", "DISCORD_APP_ID", "1564500874733297664L")
+        buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
     }
 
     flavorDimensions += listOf("variant")
@@ -167,10 +158,6 @@ android {
             dimension = "variant"
             buildConfigField("Boolean", "CAST_AVAILABLE", "false")
             buildConfigField("Boolean", "UPDATER_AVAILABLE", "false")
-            // F-Droid builds this from the public source and must get the same APK as ours,
-            // so it never carries the private Last.fm key; users can add their own instead.
-            buildConfigField("String", "LASTFM_API_KEY", "\"\"")
-            buildConfigField("String", "LASTFM_SECRET", "\"\"")
         }
     }
 
@@ -275,11 +262,6 @@ android {
         resValues = true
     }
 
-    // Robolectric tests read the app's assets (the Year in Music video draws with its bundled fonts).
-    testOptions {
-        unitTests.isIncludeAndroidResources = true
-    }
-
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -312,9 +294,6 @@ android {
             excludes += "META-INF/LICENSE.md"
             excludes += "META-INF/INDEX.LIST"
             excludes += "META-INF/io.netty.versions.properties"
-            // The 13 MB Japanese reading dictionary is downloaded when someone first needs it
-            // (lyrics/JapaneseDictionary.kt); keeping it out halves the APK
-            excludes += "com/atilika/kuromoji/ipadic/*.bin"
         }
     }
 }
@@ -417,9 +396,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.util)
-    // Design-preview tooling only in debug builds: in a release it adds an exported
-    // PreviewActivity that any app could open, and Blazify uses none of it
-    debugImplementation(libs.compose.ui.tooling)
+    implementation(libs.compose.ui.tooling)
     implementation(libs.compose.animation)
     implementation(libs.compose.reorderable)
 

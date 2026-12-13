@@ -282,27 +282,6 @@ internal fun LyricsLanguageButton(
     }
 }
 
-/** Next to Sources: makes a lyric video straight away, choosing the part of the song there. */
-@Composable
-internal fun LyricsMakeVideoButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FilledTonalButton(
-        onClick = onClick,
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-        colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.92f),
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
-    ) {
-        Icon(painterResource(R.drawable.lyric_movie), null, Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(stringResource(R.string.lyric_make_video))
-    }
-}
-
 /**
  * Picker that lists the current song's lyrics from every source at once, each row
  * tagged with its language/script and whether it's synced, so the user can switch
@@ -453,9 +432,7 @@ internal fun LyricsShareDialog(
     arts: String,
     songId: String,
     onDismiss: () -> Unit,
-    onShareAsImage: () -> Unit,
-    // Null when the lyrics have no timing: a video could not follow them.
-    onShareAsVideo: (() -> Unit)? = null,
+    onShareAsImage: () -> Unit
 ) {
     val context = LocalContext.current
     BasicAlertDialog(onDismissRequest = onDismiss) {
@@ -495,17 +472,6 @@ internal fun LyricsShareDialog(
                     Icon(painterResource(R.drawable.share), null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
                     Text(stringResource(R.string.share_as_image), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
-                }
-
-                onShareAsVideo?.let { onVideo ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth().clickable { onVideo() }.padding(vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(painterResource(R.drawable.slow_motion_video), null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(Modifier.width(12.dp))
-                        Text(stringResource(R.string.lyric_video_share), fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
-                    }
                 }
                 
                 Row(

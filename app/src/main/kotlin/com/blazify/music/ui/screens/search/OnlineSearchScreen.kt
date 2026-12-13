@@ -466,7 +466,7 @@ fun OnlineSearchScreen(
                         },
                         onDelete = { history ->
                             database.query {
-                                deleteSearchHistorySameAs(history.query)
+                                delete(history)
                             }
                         },
                         onClear = {
@@ -600,7 +600,7 @@ fun OnlineSearchScreen(
                     },
                     onDelete = {
                         database.query {
-                            deleteSearchHistorySameAs(history.query)
+                            delete(history)
                         }
                     },
                     onFillTextField = {

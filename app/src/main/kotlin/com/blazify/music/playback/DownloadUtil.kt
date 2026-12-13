@@ -106,9 +106,7 @@ constructor(
             // YouTube — checking just its first byte sent those downloads out with no address for
             // the rest, and they failed. That is most of a playlist someone has been listening to.
             val knownLength = runBlocking(Dispatchers.IO) { database.format(mediaId).first()?.contentLength }
-            // A reader that already met a hole in the player's copy asks for an address anyway.
-            if (dataSpec.customData != FRESH_ADDRESS &&
-                knownLength != null &&
+            if (knownLength != null &&
                 knownLength > dataSpec.position &&
                 playerCache.isCached(mediaId, dataSpec.position, knownLength - dataSpec.position)
             ) {
@@ -134,9 +132,6 @@ constructor(
                 if (YTPlayerUtils.isSongUnavailable(error)) throw error
                 throw IOException("Could not look up $mediaId", error)
             }
-            // Only the last-resort 360p file answered: a download is kept, so it waits and tries
-            // again for the real sound instead of saving the low-quality copy.
-            if (playbackData.isProgressive) throw IOException("Only a low-quality copy of $mediaId is available now")
             val format = playbackData.format
 
             // Some songs, uploads above all, arrive without a length. Asking the file itself is
@@ -205,19 +200,6 @@ constructor(
             dataSpec.withUri(streamUrl.toUri())
         }
 
-    /**
-     * Reads a song's audio the way a download does: the downloaded copy first, then what the
-     * player kept, and only then YouTube. The Year in Music video takes its chorus clips from here,
-     * so songs listened to a lot usually need no network at all. Open it with the song id as both
-     * the uri and the key.
-     */
-    fun songReader(): CacheDataSource.Factory =
-        CacheDataSource
-            .Factory()
-            .setCache(downloadCache)
-            .setUpstreamDataSourceFactory(dataSourceFactory)
-            .setCacheWriteDataSinkFactory(null)
-
     val downloadNotificationHelper =
         DownloadNotificationHelper(context, ExoDownloadService.CHANNEL_ID)
 
@@ -258,7 +240,6 @@ constructor(
                         scope.launch {
                             when (download.state) {
                                 Download.STATE_COMPLETED -> {
-                                    retries.edit().remove(download.request.id).apply()
                                     database.updateDownloadedInfo(download.request.id, true, LocalDateTime.now())
                                     // Its cover too, or it plays offline as a blank square.
                                     OfflineCovers.save(context, database.song(download.request.id).first()?.song?.thumbnailUrl)
@@ -301,11 +282,6 @@ constructor(
             )
         }
 
-    /** How many times each unfinished download has been asked for again at a start. */
-    private val retries by lazy {
-        context.getSharedPreferences("download_retries", Context.MODE_PRIVATE)
-    }
-
     init {
         // With Download only on Wi-Fi on, downloads wait for an unmetered network and
         // pick up again by themselves when the phone connects to one.
@@ -338,41 +314,11 @@ constructor(
         // Downloads the phone gave up on — the app was closed, the service was stopped, the
         // connection went — are asked for again. Someone who sent a playlist to download should
         // find it downloaded, not half of it with nothing said.
-        //
-        // But only for songs still wanted, and only a few times. A song deleted from the library
-        // and its playlists kept its failed download, which was asked for again at every start
-        // and said "Download failed" each time for a song the person had already removed; and a
-        // song YouTube never lets download failed for ever. Those are let go instead.
         if (unfinished.isNotEmpty()) {
-            scope.launch(Dispatchers.IO) {
-                val again = mutableListOf<Download>()
-                val letGo = mutableListOf<String>()
-                unfinished.forEach { download ->
-                    val id = download.request.id
-                    val song = runCatching { database.song(id).first() }.getOrNull()
-                    val wanted =
-                        song != null &&
-                            (song.song.inLibrary != null || song.song.liked ||
-                                runCatching { database.playlistSongMaps(id).isNotEmpty() }.getOrDefault(false))
-                    val tries = retries.getInt(id, 0)
-                    if (wanted && tries < MAX_RETRIES) {
-                        retries.edit().putInt(id, tries + 1).apply()
-                        again += download
-                    } else {
-                        retries.edit().remove(id).apply()
-                        letGo += id
-                    }
-                }
-                Timber.tag(TAG).i("Downloads that did not finish: asking again for ${again.size}, letting go of ${letGo.size}")
-                withContext(Dispatchers.Main) {
-                    letGo.forEach { downloadManager.removeDownload(it) }
-                    again.forEach { downloadManager.addDownload(it.request) }
-                    downloadManager.resumeDownloads()
-                }
-            }
-        } else {
-            downloadManager.resumeDownloads()
+            Timber.tag(TAG).i("Asking again for ${unfinished.size} download(s) that did not finish")
+            unfinished.forEach { downloadManager.addDownload(it.request) }
         }
+        downloadManager.resumeDownloads()
     }
 
     fun getDownload(songId: String): Flow<Download?> = downloads.map { it[songId] }
@@ -403,17 +349,5 @@ constructor(
 
     fun release() {
         scope.cancel()
-    }
-
-    companion object {
-        /**
-         * Set as a [DataSpec]'s custom data to always look the song's address up, even when the
-         * player's copy looks whole: a copy with a hole in it otherwise leaves the reader with
-         * nothing but the song id to fetch the rest from.
-         */
-        const val FRESH_ADDRESS = "blazify:fresh-address"
-
-        /** Starts at which an unfinished download is asked for again before it is let go. */
-        private const val MAX_RETRIES = 3
     }
 }

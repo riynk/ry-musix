@@ -303,7 +303,7 @@ fun CachePlaylistScreen(
                                     } else {
                                         playerConnection.playQueue(
                                             ListQueue(
-                                                title = context.getString(R.string.cached_playlist),
+                                                title = "Cache Songs",
                                                 items = cachedSongs.map { it.toMediaItem() },
                                                 startIndex = cachedSongs.indexOfFirst { it.id == song.id }
                                             )
@@ -539,7 +539,7 @@ private fun CachePlaylistHeader(
                 onClick = {
                     playerConnection.playQueue(
                         ListQueue(
-                            title = context.getString(R.string.cached_playlist),
+                            title = "Cache Songs",
                             items = songs.shuffled().map { it.toMediaItem() },
                         )
                     )
@@ -565,7 +565,7 @@ private fun CachePlaylistHeader(
                 onClick = {
                     playerConnection.playQueue(
                         ListQueue(
-                            title = context.getString(R.string.cached_playlist),
+                            title = "Cache Songs",
                             items = songs.map { it.toMediaItem() },
                         )
                     )

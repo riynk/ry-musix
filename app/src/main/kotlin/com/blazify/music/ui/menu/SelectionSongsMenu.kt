@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CardDefaults
-import com.blazify.music.ui.component.BlazeDownloadLoader
+import com.blazify.music.ui.component.BlazeLoader
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -324,7 +324,7 @@ fun SelectionSongMenu(
                                     onDismiss()
                                     playerConnection.playQueue(
                                         ListQueue(
-                                            title = context.getString(R.string.queue_selection),
+                                            title = "Selection",
                                             items = songSelection.map { it.toMediaItem() },
                                         ),
                                     )
@@ -349,7 +349,7 @@ fun SelectionSongMenu(
                                     onDismiss()
                                     playerConnection.playQueue(
                                         ListQueue(
-                                            title = context.getString(R.string.queue_selection),
+                                            title = "Selection",
                                             items = songSelection.shuffled().map { it.toMediaItem() },
                                         ),
                                     )
@@ -413,7 +413,7 @@ fun SelectionSongMenu(
                                         onDismiss()
                                         playerConnection.playQueue(
                                             ListQueue(
-                                                title = context.getString(R.string.queue_selection),
+                                                title = "Selection",
                                                 items = songSelection.shuffled().map { it.toMediaItem() },
                                             ),
                                         )
@@ -540,7 +540,7 @@ fun SelectionSongMenu(
                                     Material3MenuItemData(
                                         title = { Text(text = stringResource(R.string.downloading)) },
                                         icon = {
-                                            BlazeDownloadLoader(
+                                            BlazeLoader(
                                                 modifier = Modifier.size(24.dp),
                                                 strokeWidth = 2.dp,
                                             )
@@ -820,7 +820,7 @@ fun SelectionMediaMetadataMenu(
                                         onDismiss()
                                         playerConnection.playQueue(
                                             ListQueue(
-                                                title = context.getString(R.string.queue_selection),
+                                                title = "Selection",
                                                 items = songSelection.map { it.toMediaItem() },
                                             ),
                                         )
@@ -841,7 +841,7 @@ fun SelectionMediaMetadataMenu(
                                         onDismiss()
                                         playerConnection.playQueue(
                                             ListQueue(
-                                                title = context.getString(R.string.queue_selection),
+                                                title = "Selection",
                                                 items = songSelection.shuffled().map { it.toMediaItem() },
                                             ),
                                         )
@@ -954,7 +954,7 @@ fun SelectionMediaMetadataMenu(
                                     Material3MenuItemData(
                                         title = { Text(text = stringResource(R.string.downloading)) },
                                         icon = {
-                                            BlazeDownloadLoader(
+                                            BlazeLoader(
                                                 modifier = Modifier.size(24.dp),
                                                 strokeWidth = 2.dp,
                                             )

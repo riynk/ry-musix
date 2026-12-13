@@ -223,7 +223,7 @@
     <string name="next">Bài tiếp</string>
     <string name="like">Thích</string>
     <string name="widget_description">Widget trình phát nhạc với các nút điều khiển</string>
-    <string name="listen_together">Blaze Together</string>
+    <string name="listen_together">Nghe cùng nhau</string>
     <string name="listen_together_view_logs_desc">Gỡ lỗi các sự kiện kết nối và tin nhắn</string>
     <string name="listen_together_logs">Nhật ký kết nối</string>
     <string name="listen_together_no_logs">Chưa có nhật ký nào</string>
@@ -232,13 +232,13 @@
     <string name="listen_together_sync_volume">Đồng bộ âm lượng của chủ phòng</string>
     <string name="listen_together_sync_volume_desc">Khách sẽ khớp với mức âm lượng của chủ phòng</string>
     <string name="listen_together_description">Nghe nhạc cùng bạn bè trong thời gian thực. Hãy tạo phòng để làm chủ trì, hoặc tham gia phòng có sẵn bằng mã</string>
-    <string name="listen_together_background_disconnect_note">LƯU Ý: Khi bạn đã được kết nối nhưng không ở trong cùng một phòng, tính năng Blaze Together sẽ tự động ngắt kết nối sau 30 phút chạy ngầm để tiết kiệm pin</string>
-    <string name="listen_together_not_configured">Blaze Together chưa được thiết lập. Vui lòng cấu hình URL máy chủ tại: Blaze Together &gt; Cài đặt &gt; URL máy chủ</string>
+    <string name="listen_together_background_disconnect_note">LƯU Ý: Khi bạn đã được kết nối nhưng không ở trong cùng một phòng, tính năng Nghe Cùng Nhau sẽ tự động ngắt kết nối sau 30 phút chạy ngầm để tiết kiệm pin</string>
+    <string name="listen_together_not_configured">Listen Together chưa được thiết lập. Vui lòng cấu hình URL máy chủ tại: Listen Together &gt; Cài đặt &gt; URL máy chủ</string>
     <string name="listen_together_suggestion_received">%1$s đã gợi ý %2$s</string>
     <string name="listen_together_suggestion_sent">Đã gửi gợi ý đến chủ phòng!</string>
     <string name="listen_together_join_request_notification">%1$s muốn tham gia phòng</string>
-    <string name="listen_together_notification_channel_name">Blaze Together</string>
-    <string name="listen_together_notification_channel_desc">Thông báo cho các sự kiện Blaze Together</string>
+    <string name="listen_together_notification_channel_name">Nghe cùng nhau</string>
+    <string name="listen_together_notification_channel_desc">Thông báo cho các sự kiện Nghe cùng nhau</string>
     <string name="listen_together_room_created">Phòng đã được tạo: %s</string>
     <string name="listen_together_cannot_edit_username_in_room">Không thể thay đổi tên người dùng khi đang ở trong phòng</string>
     <string name="waiting_for_approval">Đang chờ chủ phòng phê duyệt…</string>
@@ -518,7 +518,7 @@
     <string name="wrapped_ready_title">WRAPPED CỦA BẠN ĐÃ SẴN SÀNG!</string>
     <string name="wrapped_ready_subtitle">Đã đến lúc xem bạn đã yêu thích những gì trong suốt năm qua…</string>
     <string name="wrapped_thank_you">Cảm ơn vì đã nghe!</string>
-    <string name="wrapped_special_thanks">Được tạo bằng ❤️ dành cho người yêu âm nhạc</string>
+    <string name="wrapped_special_thanks">Trân trọng cảm ơn MO Agamy vì đã tạo ra Blazify</string>
     <string name="wrapped_close">Đóng Wrapped</string>
     <string name="wrapped_create_playlist">Tạo danh sách phát</string>
     <string name="wrapped_playlist_saved">Danh sách phát đã được lưu</string>
@@ -611,10 +611,10 @@
     <string name="widget_recognizer_channel_name">Nhận dạng Âm Nhạc</string>
     <string name="widget_recognizer_channel_desc">Hiển thị một thông báo trong khi đang nhân dạng bài hát từ widget</string>
     <string name="widget_recognizer_notification_text">Đang ghi âm để nhận dạng bài hát…</string>
-    <string name="together">Blaze Together</string>
+    <string name="together">Cùng nhau</string>
     <string name="listen_together_auto_approval_suggestions">Tự động chấp nhận gợi ý bài hát</string>
     <string name="listen_together_auto_approval_suggestions_desc">Tự động chấp nhận và xếp hàng gợi ý bài hát từ khách</string>
-    <string name="listen_together_in_top_bar">Blaze Together trên thanh trên cùng</string>
+    <string name="listen_together_in_top_bar">Nghe Cùng Nhau trên thanh trên cùng</string>
     <string name="copy_all_lyrics">Sao chép lời bài hát</string>
     <string name="change">Thay đổi</string>
     <string name="ai_provider">Nhà cung cấp</string>
@@ -693,7 +693,7 @@
     <string name="plays">phát</string>
     <string name="failed_to_parse_proxy">Không thể phân tích URL proxy</string>
     <string name="turntable_widget_description">Widget âm nhạc hình tròn có nút phát và nút thích</string>
-    <string name="listen_together_in_top_bar_desc">Hiển thị \"Blaze Together\" trên thanh ứng dụng trên cùng thay vì thanh điều hướng</string>
+    <string name="listen_together_in_top_bar_desc">Hiển thị \"Nghe cùng nhau\" trên thanh ứng dụng trên cùng thay vì thanh điều hướng</string>
     <string name="ai_setup_guide">Thông tin xác thực API</string>
     <string name="ai_system_prompt_placeholder">Sử dụng {lineCount} làm ký hiệu giữ chỗ cho số dòng cần dịch</string>
     <string name="palette_dynamic">Thích ứng</string>
@@ -733,7 +733,7 @@
     <string name="discord_buttons">Nút</string>
     <string name="discord_button_1">Nút 1</string>
     <string name="discord_button_2">Nút 2</string>
-    <string name="discord_information_warning">Blazify dùng các API công khai OAuth2 và Gateway của Discord để chia sẻ bài bạn đang nghe. Việc cấp quyền diễn ra qua một phiên trình duyệt cục bộ, tự đóng sau khi lấy được mã, và không có gì được gửi tới máy chủ bên thứ ba. Mã token của bạn được lưu trên thiết bị này trong phần cài đặt đã mã hóa và không bao giờ được chia sẻ. Blazify kết nối trực tiếp tới wss://gateway.discord.gg để đăng hoạt động của bạn, và chỉ yêu cầu quyền tối thiểu cần thiết (sdk.social_layer_presence).</string>
+    <string name="discord_information_warning">Blazify gửi thông tin bài hát bạn đang phát đến Discord Gateway để cập nhật Trạng thái hoạt động (Rich Presence). Mọi dữ liệu được truyền trực tiếp từ thiết bị của bạn đến Discord — không qua bất kỳ máy chủ bên thứ ba nào. Mã token của bạn được lưu trữ ngay trên thiết bị và không bao giờ bị chia sẻ. Tuy nhiên, việc sử dụng token người dùng (user token) để kết nối Gateway không được hỗ trợ chính thức và có thể vi phạm Điều khoản dịch vụ của Discord. Hãy cân nhắc trước khi tiếp tục!</string>
     <string name="discord_activity_type">Loại hoạt động</string>
     <string name="discord_activity_playing">Đang phát</string>
     <string name="discord_activity_listening">Đang nghe</string>
@@ -1053,7 +1053,7 @@
     <string name="romanize_languages_title">Ngôn ngữ cần La-tinh hóa</string>
     <string name="report_problem">Báo cáo sự cố</string>
     <string name="hint_report_problem">Có gì không hoạt động? Hãy kể cho tôi nghe</string>
-    <string name="report_problem_body">Bạn không cần viết gì cả. Báo cáo đã có phiên bản và điện thoại của bạn, cách âm thanh đang được thiết lập lúc này và nhật ký gần đây của ứng dụng, nên chỉ cần nó là có thể tìm ra sự cố. Liên kết và tài khoản không được đưa vào, và không có gì được gửi đi trừ khi bạn tự gửi.</string>
+    <string name="report_problem_body">Mô tả chuyện đã xảy ra; nội dung sẽ được gửi kèm chi tiết bên dưới để không ai phải hỏi bạn đang dùng phiên bản nào.</string>
     <string name="report_problem_email">Gửi qua email</string>
     <string name="report_problem_open">Mở trình theo dõi sự cố</string>
     <string name="report_problem_copy">Sao chép vào bảng nhớ tạm</string>
@@ -1096,7 +1096,7 @@
     <string name="social_instagram">Instagram</string>
     <string name="settings_group_connections">Kết nối</string>
     <string name="hint_integrations">Discord Rich Presence, scrobble Last.fm</string>
-    <string name="hint_together_settings">Đồng bộ và cài đặt phòng của Blaze Together</string>
+    <string name="hint_together_settings">Đồng bộ và cài đặt phòng của Nghe cùng nhau</string>
     <string name="guest">Khách</string>
     <string name="manage_account">Quản lý tài khoản</string>
     <string name="tap_to_sign_in">Chạm để đăng nhập</string>
@@ -1185,366 +1185,4 @@
     <string name="home_search_hint">Tìm bài hát, album, nghệ sĩ…</string>
     <string name="reconnect">Kết nối lại</string>
     <string name="no_recognition_history">Chưa có lịch sử nhận dạng</string>
-    <string name="import_spotify">Nhập từ Spotify</string>
-    <string name="sponsorblock">Bỏ qua phần không phải bài hát</string>
-    <string name="listenbrainz_integration">ListenBrainz</string>
-    <string name="repeat_times">Phát lại vài lần</string>
-    <string name="repeat_times_hint">Lặp lại bài hát theo số lần đã chọn, rồi phát tiếp</string>
-    <string name="repeat_times_left">Còn %1$d lần nữa</string>
-    <string name="repeat_times_choose">Lặp lại thêm mấy lần?</string>
-    <string name="repeat_times_stop">Dừng lặp lại</string>
-    <plurals name="repeat_times_count">
-        <item quantity="other">%1$d lần</item>
-    </plurals>
-    <string name="listenbrainz_scrobbling">Gửi lịch sử nghe của tôi đến ListenBrainz</string>
-    <string name="listenbrainz_desc">Lịch sử nghe nhạc mở, thuộc về bạn và bạn có thể mang theo, do đội ngũ MusicBrainz vận hành.</string>
-    <string name="listenbrainz_signed_in">Đang gửi với tên %1$s</string>
-    <string name="listenbrainz_token">Token người dùng</string>
-    <string name="listenbrainz_token_hint">Sao chép token người dùng từ trang cài đặt ListenBrainz của bạn và dán vào đây.</string>
-    <string name="listenbrainz_checking">Đang kiểm tra token…</string>
-    <string name="listenbrainz_refused">ListenBrainz không chấp nhận token này.</string>
-    <string name="listenbrainz_save">Kiểm tra và lưu</string>
-    <string name="listenbrainz_save_desc">Đảm bảo token hoạt động trước khi gửi bất cứ thứ gì</string>
-    <string name="listenbrainz_get_token">Lấy token</string>
-    <string name="listenbrainz_get_token_desc">Mở trang cài đặt ListenBrainz của bạn</string>
-    <string name="listenbrainz_forget">Xoá token này</string>
-    <string name="listenbrainz_forget_desc">Ngừng gửi và xoá token khỏi điện thoại này</string>
-    <string name="sponsorblock_desc">Dùng các đánh dấu từ cộng đồng SponsorBlock để bỏ qua đoạn nói chuyện, phần danh đề và quảng cáo tài trợ trong video ca nhạc. Blazify chỉ hỏi bằng vài ký tự đầu của một mã, nên máy chủ không bao giờ biết bạn đang phát gì.</string>
-    <string name="sponsorblock_categories">Những gì cần bỏ qua</string>
-    <string name="sponsorblock_non_music">Mọi thứ không phải âm nhạc</string>
-    <string name="sponsorblock_sponsor">Quảng cáo tài trợ</string>
-    <string name="sponsorblock_self_promotion">Tự quảng bá</string>
-    <string name="sponsorblock_intro">Đoạn mở đầu</string>
-    <string name="sponsorblock_outro">Đoạn kết và danh đề</string>
-    <string name="import_action">Nhập</string>
-    <string name="open_playlist">Mở danh sách phát</string>
-    <string name="import_spotify_link">Liên kết danh sách phát Spotify</string>
-    <string name="import_spotify_hint">Mở danh sách phát trong Spotify, chạm Chia sẻ rồi Sao chép liên kết. Danh sách phát phải ở chế độ công khai.</string>
-    <string name="import_spotify_reading">Đang đọc danh sách phát…</string>
-    <string name="import_spotify_progress">Đang tìm bài %1$d / %2$d…</string>
-    <string name="import_spotify_done">Đã tìm thấy %1$d / %2$d bài hát.</string>
-    <string name="import_spotify_missing">Không tìm thấy: %1$s</string>
-    <string name="import_spotify_only_hundred">Spotify chỉ chia sẻ 100 bài hát đầu tiên của một danh sách phát, nên các bài sau đó không được nhập.</string>
-    <string name="import_spotify_failed">Không thể đọc danh sách phát đó. Hãy kiểm tra liên kết và đảm bảo danh sách phát ở chế độ công khai.</string>
-    <string name="genres">Thể loại</string>
-    <string name="all_genres">Tất cả thể loại</string>
-    <string name="fewer_genres">Thu gọn thể loại</string>
-    <string name="lyrics_sources">Nguồn</string>
-    <string name="home_for_you">Dành cho bạn</string>
-    <string name="japanese_dict_title">Từ điển cách đọc tiếng Nhật</string>
-    <string name="japanese_dict_needed">Tải xuống để hiển thị lời bài hát tiếng Nhật bằng chữ La-tinh (%1$d MB, chỉ một lần)</string>
-    <string name="japanese_dict_installed">Đã tải xuống. Lời bài hát tiếng Nhật có thể hiển thị bằng chữ La-tinh</string>
-    <string name="japanese_dict_downloading">Đang tải xuống… %1$d%%</string>
-    <string name="japanese_dict_failed">Tải xuống chưa hoàn tất. Hãy kiểm tra kết nối và thử lại</string>
-    <string name="japanese_dict_prompt">Hiển thị lời bài hát tiếng Nhật bằng chữ La-tinh? Việc này sẽ tải xuống %1$d MB một lần.</string>
-    <string name="japanese_dict_download">Tải xuống</string>
-    <string name="japanese_dict_not_now">Để sau</string>
-    <string name="lastfm_own_key">Khóa API Last.fm của bạn</string>
-    <string name="lastfm_own_key_set">Đã thêm</string>
-    <string name="lastfm_own_key_missing">Cần có trước khi đăng nhập</string>
-    <string name="lastfm_own_key_explain">Phiên bản Blazify này không kèm khóa Last.fm. Hãy tạo một khóa miễn phí trên Last.fm trong khoảng hai phút, rồi dán khóa API và shared secret vào đây.</string>
-    <string name="lastfm_own_key_create">Tạo khóa trên Last.fm</string>
-    <string name="lastfm_api_key">Khóa API</string>
-    <string name="lastfm_shared_secret">Shared secret</string>
-    <string name="lastfm_own_key_invalid">Hãy dán cả hai giá trị, mỗi giá trị dài 32 chữ cái và chữ số</string>
-    <string name="queue_plays_next">Tiếp theo sẽ phát %s</string>
-    <string name="repeat">Lặp lại</string>
-    <string name="copy_link_hint">Liên kết đến bài hát này trên YouTube Music</string>
-    <string name="add_to_library_hint">Lưu vào Thư viện của bạn</string>
-    <string name="remove_from_library_hint">Xoá khỏi Thư viện của bạn</string>
-    <string name="listen_together_song_hint">Phát cùng lúc với bạn bè trong một phòng</string>
-    <string name="listen_together_host_not_allowed">Máy chủ này chưa cho phép Blazify tạo phòng. Bạn vẫn có thể tham gia phòng do người khác tạo.</string>
-    <string name="song_not_found">Không tìm thấy bài hát</string>
-    <string name="song_not_found_hint">Đưa điện thoại lại gần nguồn nhạc, chờ đến đoạn có lời hát hoặc giai điệu rõ ràng rồi thử lại.</string>
-    <string name="finding_the_song">Đang tìm bài hát…</string>
-    <string name="block_artist">Chặn %1$s</string>
-    <string name="block_artist_hint">Bài hát của họ sẽ không xuất hiện trong gợi ý, đài phát, Trang chủ hay tìm kiếm</string>
-    <string name="unblock_artist">Bỏ chặn %1$s</string>
-    <string name="unblock_artist_hint">Cho phép bài hát của họ xuất hiện trở lại</string>
-    <string name="artist_blocked">Bạn sẽ không nghe thấy %1$s trừ khi tự chọn họ</string>
-    <string name="artist_unblocked">%1$s có thể xuất hiện trở lại</string>
-    <string name="blocked_artists">Nghệ sĩ bị chặn</string>
-    <string name="blocked_artists_desc">Những nghệ sĩ bạn không muốn nghe</string>
-    <string name="jump_to_playing">Đến bài đang phát</string>
-    <string name="share_playlist">Chia sẻ danh sách phát</string>
-    <string name="share_playlist_ways">Một liên kết hoặc một mã để quét bằng camera</string>
-    <string name="share_playlist_hint">Bất kỳ ai có Blazify đều có thể mở và giữ danh sách phát này. Các bài hát nằm ngay trong liên kết, không đi qua trang web nào.</string>
-    <string name="shared_playlist_title">Giữ danh sách phát này?</string>
-    <string name="shared_playlist_kept">Đã giữ %1$d / %2$d bài hát</string>
-    <string name="shared_playlist_failed">Không thể giữ danh sách phát đó</string>
-    <string name="share_playlist_trimmed">Một liên kết chứa tối đa %1$d bài hát, nên %2$d bài cuối bị bỏ ra.</string>
-    <string name="blocked_artists_empty">Không có nghệ sĩ nào bị chặn. Chọn Chặn trong menu của nghệ sĩ hoặc bài hát để chặn.</string>
-    <string name="about_open_source">Miễn phí và mã nguồn mở theo giấy phép GPL-3.0</string>
-    <string name="player_design_video">Video Art</string>
-    <string name="video_on_mobile_title">Bạn đang dùng dữ liệu di động</string>
-    <string name="video_on_mobile_desc">Video tốn dữ liệu hơn ảnh bìa rất nhiều, nên ảnh bìa đang được hiển thị thay thế. Bài hát vẫn tiếp tục phát dù thế nào.</string>
-    <string name="video_on_mobile_switch">Phát video khi dùng dữ liệu di động</string>
-    <string name="video_on_mobile_switch_desc">Trong trình phát Video Art. Video tốn dữ liệu hơn ảnh bìa rất nhiều</string>
-    <string name="local_music_reason">Lý do: %1$s</string>
-    <plurals name="shared_playlist_body">
-        <item quantity="other">%1$s, %2$d bài hát, được chia sẻ với bạn.</item>
-    </plurals>
-    <string name="sync_lyrics_title">Đồng bộ lời bài hát</string>
-    <string name="sync_lyrics_menu_desc">Chạm theo nhịp khi bài hát phát để căn thời gian cho từng dòng</string>
-    <string name="sync_lyrics_hint">Chạm khi mỗi dòng bắt đầu</string>
-    <string name="sync_lyrics_tap">Chạm</string>
-    <string name="sync_lyrics_restart">Làm lại từ đầu</string>
-    <string name="sync_lyrics_progress">%1$d / %2$d dòng</string>
-    <string name="sync_lyrics_done">Mọi dòng đã có thời gian. Hãy lưu để giữ lại.</string>
-    <string name="sync_lyrics_saved">Đã đồng bộ lời bài hát</string>
-    <string name="sync_lyrics_other_song">Phát bài hát này để đồng bộ lời</string>
-    <string name="sync_lyrics_leave">Thoát mà không lưu?</string>
-    <string name="sync_lyrics_leave_desc">Những mốc thời gian bạn đã chạm sẽ bị mất.</string>
-    <string name="sync_lyrics_leave_confirm">Thoát</string>
-    <string name="queue_selection">Bài hát đã chọn</string>
-    <string name="offline_mix">Đã lưu trên điện thoại này</string>
-    <string name="offline_mix_empty">Không có kết nối và chưa có bài hát nào được lưu trên điện thoại này. Hãy tải bài hát xuống để nghe ngoại tuyến.</string>
-    <string name="accounts_and_channels">Tài khoản và kênh</string>
-    <string name="accounts_restart_note">Blazify sẽ khởi động lại với tài khoản bạn chọn, kèm danh sách phát và thư viện của tài khoản đó. Các bài đã tải xuống vẫn được giữ.</string>
-    <string name="accounts_channels_heading">Các kênh trong tài khoản này</string>
-    <string name="accounts_other_heading">Tài khoản khác</string>
-    <string name="accounts_add_another">Thêm tài khoản khác</string>
-    <string name="accounts_remove">Xoá khỏi điện thoại này</string>
-    <string name="accounts_remove_title">Xóa %1$s khỏi điện thoại này?</string>
-    <string name="accounts_remove_text">Để dùng lại tài khoản này ở đây, bạn cần đăng nhập lại. Tài khoản Google không bị thay đổi gì.</string>
-    <string name="accounts_remove_confirm">Xóa</string>
-    <string name="accounts_choose_channel">Chọn kênh</string>
-    <string name="accounts_choose_channel_note">Danh sách phát và thư viện của bạn lấy từ kênh bạn chọn. Bạn có thể đổi sau trong tài khoản.</string>
-    <string name="accounts_switching">Đang chuyển…</string>
-    <string name="accounts_expired">Tài khoản đó đã bị đăng xuất. Hãy thêm lại để sử dụng.</string>
-    <string name="removed_song_from_queue">Đã xóa \"%s\" khỏi hàng đợi</string>
-    <string name="downloading_tap_to_stop">Đang tải xuống… chạm để dừng</string>
-    <string name="stop_downloading_title">Dừng tải xuống?</string>
-    <string name="stop_downloading_text">Các bài đang chờ hoặc đang tải sẽ bị dừng. Những bài đã tải xong vẫn ở trên điện thoại của bạn.</string>
-    <string name="stop_downloading_confirm">Dừng</string>
-    <string name="keep_downloading">Tiếp tục tải</string>
-    <string name="signing_in">Đang đăng nhập…</string>
-    <string name="accounts_add_account">Thêm tài khoản</string>
-    <string name="accounts_sign_in_hint">Đăng nhập bằng Google để xem danh sách phát và thư viện</string>
-    <string name="accounts_tap_to_manage">Tài khoản, kênh và đồng bộ của bạn</string>
-    <string name="update_card_title">Có bản cập nhật</string>
-    <string name="update_card_text">Blazify %1$s đã sẵn sàng để tải xuống</string>
-    <plurals name="accounts_more_saved">
-        <item quantity="other">Thêm %1$d tài khoản trên điện thoại này</item>
-    </plurals>
-    <string name="mini_player_buttons">Nút</string>
-    <string name="mini_player_buttons_desc">Ba nút, từ trái sang phải. Chạm vào một vị trí, rồi chọn nút đặt vào đó; nếu chọn nút đang dùng, hai nút sẽ đổi chỗ.</string>
-    <string name="mini_player_buttons_reset">Đặt lại</string>
-    <string name="festival_greeting_tihar">Chúc mừng lễ Tihar</string>
-    <string name="festival_greeting_diwali">Chúc mừng lễ Diwali</string>
-    <string name="festival_wish_lights">Ánh sáng, yêu thương và âm nhạc đến bạn và người thân</string>
-    <string name="festival_touches">Điểm xuyết lễ hội</string>
-    <string name="festival_touches_desc">Logo Blazify mang không khí lễ hội vào các dịp lễ lớn ở nước bạn. Chạm vào để cùng ăn mừng.</string>
-    <string name="festival_greeting_christmas">Giáng sinh vui vẻ</string>
-    <string name="festival_greeting_new_year">Chúc mừng năm mới</string>
-    <string name="festival_greeting_music_day">Chúc mừng Ngày Âm nhạc Thế giới</string>
-    <string name="festival_greeting_holi">Chúc mừng lễ Holi</string>
-    <string name="festival_greeting_dashain">Chúc mừng lễ Dashain</string>
-    <string name="festival_greeting_lunar_new_year">Chúc mừng năm mới Âm lịch</string>
-    <string name="festival_greeting_eid">Eid Mubarak</string>
-    <string name="festival_turn_off">Tắt chế độ lễ hội</string>
-    <string name="festival_wish_joy">Niềm vui, yêu thương và âm nhạc đến bạn và người thân</string>
-    <string name="festival_turned_off">Đã tắt chế độ lễ hội. Bật lại trong Giao diện › Trang chủ.</string>
-    <string name="artist_latest_release">Phát hành mới nhất</string>
-    <string name="artist_you_and">Bạn và %1$s</string>
-    <string name="star_prompt_title_short">Bạn thích Blazify chứ?</string>
-    <string name="star_prompt_body_short">Một ngôi sao trên GitHub giúp người khác tìm thấy nó. Miễn phí, không quảng cáo.</string>
-    <string name="import_spotify_csv_tip">Để có cả danh sách, hãy xuất nó thành tệp CSV (Exportify làm việc này bằng đăng nhập Spotify của bạn), rồi dùng Cài đặt › Sao lưu và khôi phục › Nhập danh sách phát CSV.</string>
-    <string name="import_playlist_any">Dán liên kết danh sách phát từ Spotify, Apple Music, YouTube Music, JioSaavn, Deezer hoặc Gaana.</string>
-    <string name="import_playlist_paste">Dán liên kết</string>
-    <string name="import_playlist_how">Trong ứng dụng kia, mở danh sách phát, chạm Chia sẻ rồi Sao chép liên kết. Danh sách phải ở chế độ công khai.</string>
-    <string name="import_playlist_found">Liên kết từ %1$s. Chạm Nhập để chuyển sang.</string>
-    <string name="import_playlist_unknown">Đây không phải liên kết danh sách phát hay album của ứng dụng nào trong số này.</string>
-    <string name="import_playlist_checked">Đã kiểm tra %1$d/%2$d</string>
-    <string name="import_playlist_cut">%1$s chỉ chia sẻ %2$d bài hát đầu tiên của danh sách này, nên các bài sau đó không được nhập.</string>
-    <string name="import_playlist_other">Ứng dụng khác</string>
-    <string name="import_playlist_other_where">Xuất danh sách phát thành tệp CSV từ ứng dụng đó (hoặc qua trang như TuneMyMusic), rồi dùng Cài đặt › Sao lưu và khôi phục › Nhập danh sách phát CSV.</string>
-    <string name="import_playlist_other_desc">Tidal, Amazon Music và các ứng dụng khác: xuất danh sách phát thành tệp CSV và chọn ở đây</string>
-    <string name="festival_greeting_halloween">Chúc mừng Halloween</string>
-    <string name="star_prompt_already">Đã gắn sao rồi</string>
-    <string name="update_prompt_title">Blazify %s đã có mặt</string>
-    <string name="update_prompt_body">Tính năng mới và bản sửa lỗi đã sẵn sàng. Nhạc và thư viện của bạn vẫn giữ nguyên.</string>
-    <string name="update_prompt_update">Cập nhật</string>
-    <string name="spatial_sound">Âm thanh 3D</string>
-    <string name="spatial_sound_off">Tắt</string>
-    <string name="spatial_sound_surround">Âm thanh vòm</string>
-    <string name="spatial_sound_orbit">8D</string>
-    <string name="spatial_sound_desc_off">Tắt. Âm thanh vòm đặt bài hát quanh bạn; 8D đưa bài hát xoay vòng quanh đầu bạn. Nghe bằng tai nghe là tốt nhất</string>
-    <string name="spatial_sound_desc_surround">Âm thanh vòm: bài hát phát ra từ các loa quanh bạn, với độ rộng và không gian phòng phía sau</string>
-    <string name="spatial_sound_desc_orbit">8D: bài hát chậm rãi xoay quanh đầu bạn</string>
-    <string name="search_offline">Tìm bài hát trên điện thoại này…</string>
-    <string name="search_offline_notice">Không có kết nối. Đang hiện các bài hát phát được khi ngoại tuyến: đã tải xuống, trong bộ nhớ đệm và trên thiết bị này.</string>
-    <string name="offline_home_group">Trang chủ khi không có kết nối</string>
-    <string name="offline_home_cached">Bài hát trong bộ nhớ đệm</string>
-    <string name="offline_home_cached_desc">Bài hát được lưu trọn vẹn trong bộ nhớ đệm bài hát sau khi bạn phát</string>
-    <string name="offline_home_downloaded">Bài hát đã tải xuống</string>
-    <string name="offline_home_downloaded_desc">Các bài hát bạn đã tải xuống</string>
-    <string name="offline_home_device">Bài hát trên thiết bị này</string>
-    <string name="offline_home_device_desc">Tệp nhạc của riêng bạn trên điện thoại này</string>
-    <string name="whats_new">Có gì mới</string>
-    <string name="hint_whats_new">Tính năng mới, mỗi tính năng có một bản demo ngắn</string>
-    <string name="whats_new_title">Có gì mới trong %1$s</string>
-    <string name="whats_new_section_new">Mới trong phiên bản này</string>
-    <string name="whats_new_section_core">Blazify làm được gì</string>
-    <string name="whats_new_see_all">Xem tất cả tính năng</string>
-    <string name="whats_new_see_fewer">Thu gọn</string>
-    <string name="whats_new_release_notes">Ghi chú phát hành đầy đủ</string>
-    <string name="whats_new_skip">Bỏ qua</string>
-    <string name="whats_new_see_more">Xem thêm</string>
-    <string name="whats_new_kind_new">Mới</string>
-    <string name="whats_new_kind_improved">Cải tiến</string>
-    <string name="whats_new_kind_fixed">Đã sửa</string>
-    <string name="whats_new_card_position">%1$d trên %2$d</string>
-    <string name="whats_new_lyric_video_title">Lời bài hát <annotation type="accent">thành video</annotation></string>
-    <string name="whats_new_lyric_video_desc">Tạo video từ lời bài hát: chọn đoạn, rồi tạo kiểu cho chữ hoặc đặt chúng lên ảnh của bạn. Chạm vào chữ để di chuyển hoặc đổi kích thước.</string>
-    <string name="whats_new_android_auto_title">Tốt hơn trên <annotation type="accent">ô tô</annotation></string>
-    <string name="whats_new_android_auto_desc">Android Auto mở ở Dành cho bạn, hiển thị bài hát, album và nghệ sĩ của bạn bằng ảnh bìa và tải ngay. Không còn tải mãi trên một số điện thoại.</string>
-    <string name="whats_new_wrapped_title">Năm của bạn, <annotation type="accent">Wrapped</annotation></string>
-    <string name="whats_new_wrapped_desc">Các bài hát hàng đầu của bạn phát thành một bản mix liền mạch và mỗi trang chuyển động theo nhịp. Mở từ thẻ trên Trang chủ.</string>
-    <string name="whats_new_year_video_title">Năm của bạn <annotation type="accent">thành video</annotation></string>
-    <string name="whats_new_year_video_desc">30 giây từ top 5 của bạn với âm thanh và lời thật. Chia sẻ từ thẻ chào mừng.</string>
-    <string name="whats_new_together_page_title"><annotation type="accent">Blaze Together</annotation> hoàn toàn mới</string>
-    <string name="whats_new_together_page_desc">Làm chủ phòng hoặc tham gia chỉ với một công tắc, dán mã hoặc liên kết, và xem ngay ai đang nghe.</string>
-    <string name="whats_new_languages_title"><annotation type="accent">Thêm 18 ngôn ngữ</annotation></string>
-    <string name="whats_new_languages_desc">Mọi màn hình giờ có tiếng Thụy Điển, Phần Lan, Na Uy, Tamil, Telugu, Malayalam, Punjab, Ba Tư, Mã Lai và nhiều hơn nữa.</string>
-    <string name="whats_new_report_title">Báo cáo <annotation type="accent">tự nói lên vấn đề</annotation></string>
-    <string name="whats_new_report_desc">Một chạm cho biết điều gì đã sai, và báo cáo mang theo những gì cần để sửa, không có gì riêng tư.</string>
-    <string name="whats_new_fewer_stops_title"><annotation type="accent">Ít bị dừng hơn</annotation>, nhiều nhạc hơn</string>
-    <string name="whats_new_fewer_stops_desc">Bài đã tải giữ ảnh bìa khi ngoại tuyến, bản bị hỏng được tải lại và chạm nhanh không còn làm dừng bài hát.</string>
-    <string name="whats_new_spatial_sound_title"><annotation type="accent">Âm thanh 3D</annotation> đưa bài hát chuyển động quanh bạn</string>
-    <string name="whats_new_spatial_sound_desc">Âm thanh vòm đặt bài hát lên các loa quanh bạn, 8D xoay quanh đầu bạn. Có trong cài đặt Trình phát.</string>
-    <string name="whats_new_offline_search_title"><annotation type="accent">Tìm kiếm</annotation> hoạt động khi không có kết nối</string>
-    <string name="whats_new_offline_search_desc">Tìm các bài hát đã tải xuống, trong bộ nhớ đệm và trên máy theo tên bài, nghệ sĩ hoặc album.</string>
-    <string name="whats_new_trending_title"><annotation type="accent">Thịnh hành</annotation> theo quốc gia của bạn</string>
-    <string name="whats_new_trending_desc">Biểu đồ và một mục mới trên Trang chủ cho thấy những gì đang phổ biến nơi bạn sống.</string>
-    <string name="whats_new_keeps_playing_title">Bài tiếp theo <annotation type="accent">hợp với tâm trạng của bạn</annotation></string>
-    <string name="whats_new_keeps_playing_desc">Sau một bài hát từ Trang chủ là những bài cùng ngôn ngữ và phong cách, và nhạc vẫn tiếp tục phát khi danh sách kết thúc.</string>
-    <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> tìm đúng video âm nhạc gốc</string>
-    <string name="whats_new_video_art_finder_desc">Không còn bản cover, bản live hay video lời bài hát khi bài hát đã có video chính thức.</string>
-    <string name="whats_new_accounts_title"><annotation type="accent">Chuyển tài khoản</annotation> chỉ với một chạm</string>
-    <string name="whats_new_accounts_desc">Các tài khoản Google bạn đã đăng nhập được giữ lại để bạn chuyển qua lại giữa chúng.</string>
-    <string name="whats_new_queue_swipe_title"><annotation type="accent">Vuốt sang phải</annotation> để phát bài hát tiếp theo</string>
-    <string name="whats_new_queue_swipe_desc">Hàng đợi không còn khóa: kéo để sắp xếp lại, vuốt sang trái để xóa.</string>
-    <string name="whats_new_recognition_wave_title"><annotation type="accent">Nhận dạng bài hát</annotation> lắng nghe với sóng âm</string>
-    <string name="whats_new_recognition_wave_desc">Hiển thị khi đang nghe và đang tìm, kèm mẹo khi không tìm thấy bài hát.</string>
-    <string name="whats_new_core_downloads_title"><annotation type="accent">Tải xuống</annotation> bài hát để nghe ngoại tuyến</string>
-    <string name="whats_new_core_downloads_desc">Chạm vào mũi tên trên bài hát, album hoặc danh sách phát, và nó sẽ phát không cần kết nối.</string>
-    <string name="whats_new_core_lyrics_title"><annotation type="accent">Lời bài hát đồng bộ</annotation> sáng lên theo từng từ</string>
-    <string name="whats_new_core_lyrics_desc">Có bản dịch và La-tinh hóa, từ các nguồn bạn chọn.</string>
-    <string name="whats_new_core_player_designs_title"><annotation type="accent">Bảy kiểu trình phát</annotation> để bạn chọn</string>
-    <string name="whats_new_core_player_designs_desc">Cổ điển, Vòng tròn, Ảnh bìa toàn màn hình, Đĩa than, Băng cassette, Radio và Video Art, mang màu của bài hát.</string>
-    <string name="whats_new_core_equalizer_title"><annotation type="accent">Bộ cân bằng 10 dải</annotation> có cấu hình sẵn</string>
-    <string name="whats_new_core_equalizer_desc">Kéo từng dải, chọn cấu hình sẵn hoặc nhập hồ sơ AutoEQ cho tai nghe của bạn.</string>
-    <string name="whats_new_core_sleep_timer_title"><annotation type="accent">Hẹn giờ ngủ</annotation> tự dừng nhạc giúp bạn</string>
-    <string name="whats_new_core_sleep_timer_desc">Chạm vào mặt trăng trong trình phát và chọn số phút, hoặc dừng khi hết bài.</string>
-    <string name="whats_new_core_together_title"><annotation type="accent">Blaze Together</annotation> phát đồng bộ cùng bạn bè</string>
-    <string name="whats_new_core_together_desc">Chia sẻ mã phòng và mọi người cùng nghe một bài hát vào cùng một lúc.</string>
-    <string name="whats_new_core_recognition_title"><annotation type="accent">Nhận dạng</annotation> bài hát đang phát quanh bạn</string>
-    <string name="whats_new_core_recognition_desc">Chạm vào sóng âm trên thanh tìm kiếm và Blazify sẽ cho biết tên bài hát.</string>
-    <string name="whats_new_core_local_music_title"><annotation type="accent">Nhạc của riêng bạn</annotation> phát cùng nhạc trực tuyến</string>
-    <string name="whats_new_core_local_music_desc">Tệp nhạc trên điện thoại dùng chung thư viện, hàng đợi và trình phát.</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Giao diện</annotation> thay đổi phong cách ứng dụng</string>
-    <string name="whats_new_core_look_and_feel_desc">Chủ đề, trình phát, trình phát mini, lời bài hát và Trang chủ, có xem trước trực tiếp khi bạn chỉnh.</string>
-    <string name="whats_new_core_video_art_title"><annotation type="accent">Video Art</annotation> phát video âm nhạc</string>
-    <string name="whats_new_core_video_art_desc">Video chính thức của bài hát phát phía sau trình phát, tắt tiếng và khớp nhịp.</string>
-    <string name="whats_new_core_cast_title"><annotation type="accent">Truyền</annotation> lên TV của bạn</string>
-    <string name="whats_new_core_cast_desc">Gửi nhạc tới Chromecast hoặc Google TV ngay từ trình phát.</string>
-    <string name="player_design_radio">Radio</string>
-    <string name="whats_new_radio_player_title"><annotation type="accent">Chiếc radio cổ</annotation> phát nhạc của bạn</string>
-    <string name="whats_new_radio_player_desc">Một kiểu trình phát mới: ảnh bìa trong ô kính, kim dò đài chạy theo bài hát, một núm để phát và tạm dừng, một núm để chỉnh âm lượng.</string>
-    <string name="whats_new_import_title">Mang danh sách phát từ <annotation type="accent">mọi ứng dụng</annotation></string>
-    <string name="whats_new_import_desc">Dán liên kết từ Spotify, Apple Music, YouTube Music, JioSaavn, Deezer hoặc Gaana. Blazify nhận ra ứng dụng và tìm từng bài hát.</string>
-    <string name="together_tagline">Nghe cùng một bài hát vào cùng một lúc với bạn bè, dù họ ở bất cứ đâu.</string>
-    <string name="together_your_name">Tên của bạn</string>
-    <string name="together_name_hint">Bạn bè sẽ thấy tên này trong phòng</string>
-    <string name="together_start_room">Tạo phòng</string>
-    <string name="together_code_hint">Mã 8 ký tự từ chủ phòng</string>
-    <string name="together_host_hint">Bạn chọn nhạc. Bạn sẽ nhận được mã, liên kết và mã QR để chia sẻ.</string>
-    <string name="together_join_hint">Hãy xin mã từ chủ phòng, hoặc mở liên kết mời mà họ đã gửi.</string>
-    <string name="together_paste">Dán</string>
-    <string name="together_how_title">Cách phòng hoạt động</string>
-    <string name="together_how_sync_title">Luôn đồng bộ</string>
-    <string name="together_how_sync_desc">Mọi người nghe cùng một giây của cùng một bài hát. Phát, tạm dừng và chuyển bài đều theo chủ phòng.</string>
-    <string name="together_how_invite_title">Mời theo cách của bạn</string>
-    <string name="together_how_invite_desc">Chia sẻ mã, liên kết hoặc mã QR. Chủ phòng duyệt từng khách vào, hoặc cho tất cả vào tự động trong cài đặt.</string>
-    <string name="together_how_suggest_title">Ai cũng thêm được bài hát</string>
-    <string name="together_how_suggest_desc">Khách gợi ý bài hát từ menu của bất kỳ bài nào, và chủ phòng chọn bài nào vào hàng đợi.</string>
-    <string name="together_how_free_title">Miễn phí, không cần tài khoản</string>
-    <string name="together_how_free_desc">Chỉ cần chọn một cái tên. Không cần đăng nhập, không phải trả tiền.</string>
-    <string name="together_listeners">Người nghe · %d</string>
-    <string name="together_away">Vắng mặt</string>
-    <string name="together_manage_hint">Nhấn vào một người nghe để quản lý</string>
-    <string name="together_now_playing">Đang phát</string>
-    <string name="together_playing">Đang phát</string>
-    <string name="together_paused">Đã tạm dừng</string>
-    <string name="together_nothing_playing">Chưa phát gì</string>
-    <string name="together_nothing_playing_host">Phát bài bất kỳ và mọi người trong phòng đều nghe thấy.</string>
-    <string name="together_nothing_playing_guest">Chủ phòng chưa chọn bài hát.</string>
-    <string name="together_up_next">%d bài tiếp theo</string>
-    <string name="together_suggested_by">Gợi ý bởi %s</string>
-    <string name="together_share_invite">Chia sẻ</string>
-    <string name="together_invite_text">Nghe nhạc cùng mình trên Blazify nhé. Phòng %1$s: %2$s</string>
-    <string name="together_qr">Mã QR</string>
-    <string name="together_scan_to_join">Quét để tham gia</string>
-    <string name="together_scan_desc">Hướng camera điện thoại vào mã này để mở lời mời.</string>
-    <string name="wrapped_msg_1_tease">Hy vọng bạn sẽ không thất vọng...</string>
-    <string name="wrapped_msg_1_reveal">Mới **%d phút** thôi. Đang khởi động à?</string>
-    <string name="wrapped_msg_2_tease">Mới thử chân xuống nước thôi nhỉ?</string>
-    <string name="wrapped_msg_2_reveal">**%d phút** là một cú ngâm mình nhanh trong đại dương âm nhạc.</string>
-    <string name="wrapped_msg_3_tease">Năm nay bận rộn lắm hả?</string>
-    <string name="wrapped_msg_3_reveal">**%d phút**: ngắn gọn, ngọt ngào, đi thẳng vào vấn đề.</string>
-    <string name="wrapped_msg_4_tease">Người ta nói im lặng là vàng...</string>
-    <string name="wrapped_msg_4_reveal">Nhưng bạn lại chọn **%d phút** ồn ào.</string>
-    <string name="wrapped_msg_5_tease">Có vẻ bạn mới biết đến Blazify gần đây...</string>
-    <string name="wrapped_msg_5_reveal">Và bạn đã dành **%d phút** cho âm nhạc.</string>
-    <string name="wrapped_msg_6_tease">Bạn có cuộc sống ngoài âm nhạc.</string>
-    <string name="wrapped_msg_6_reveal">**%d phút** là sự cân bằng lành mạnh. Chúng mình tôn trọng điều đó.</string>
-    <string name="wrapped_msg_7_tease">Không quá yên ắng, không quá ồn ào.</string>
-    <string name="wrapped_msg_7_reveal">Vừa đủ chill trong **%d phút**.</string>
-    <string name="wrapped_msg_8_tease">Một điểm dừng chân thoáng qua.</string>
-    <string name="wrapped_msg_8_reveal">Cảm ơn bạn đã ghé chơi **%d phút**.</string>
-    <string name="wrapped_msg_9_tease">Âm nhạc đúng là chân ái của bạn.</string>
-    <string name="wrapped_msg_9_reveal">**%d phút** là nhạc nền xịn cho cả năm của bạn.</string>
-    <string name="wrapped_msg_10_tease">Chúng mình thấy bạn ở đây khá thường xuyên.</string>
-    <string name="wrapped_msg_10_reveal">Luôn giữ mood suốt **%d phút**.</string>
-    <string name="wrapped_msg_11_tease">Chắc quãng đường đi làm của bạn vui lắm.</string>
-    <string name="wrapped_msg_11_reveal">**%d phút** giai điệu.</string>
-    <string name="wrapped_msg_12_tease">Đều đặn. Đáng tin. Nhịp nhàng.</string>
-    <string name="wrapped_msg_12_reveal">Bạn biết mình thích gì, suốt **%d phút**.</string>
-    <string name="wrapped_msg_13_tease">Bạn có bao giờ tháo tai nghe ra không?</string>
-    <string name="wrapped_msg_13_reveal">**%d phút** cho thấy âm nhạc là dưỡng khí của bạn.</string>
-    <string name="wrapped_msg_14_tease">Pin của bạn đang xin tha.</string>
-    <string name="wrapped_msg_14_reveal">Nhưng đôi tai thì mê mẩn **%d phút** ấy.</string>
-    <string name="wrapped_msg_15_tease">Phát hiện năng lượng nhân vật chính.</string>
-    <string name="wrapped_msg_15_reveal">Cuộc đời bạn là một bộ phim trong **%d phút**.</string>
-    <string name="wrapped_msg_16_tease">Đi bộ, làm việc, ngủ...</string>
-    <string name="wrapped_msg_16_reveal">Suốt **%d phút** ấy luôn có một bài hát vang lên.</string>
-    <string name="wrapped_msg_17_tease">Bạn... ổn chứ?</string>
-    <string name="wrapped_msg_17_reveal">Bạn sống luôn ở đây **%d phút** rồi đấy.</string>
-    <string name="wrapped_msg_18_tease">Chúng mình lo cho màng nhĩ của bạn quá.</string>
-    <string name="wrapped_msg_18_reveal">Đẳng cấp top 1%%. **%d phút** là huyền thoại.</string>
-    <string name="wrapped_msg_19_tease">Bạn sợ sự im lặng, đúng không?</string>
-    <string name="wrapped_msg_19_reveal">Cả năm ngập tràn âm thanh: **%d phút**.</string>
-    <string name="wrapped_msg_20_tease">Chuyên gia thử tải có chứng nhận.</string>
-    <string name="wrapped_msg_20_reveal">Bạn bắt máy chủ của chúng mình tăng ca suốt **%d phút**.</string>
-    <string name="wrapped_msg_fallback_tease">Hình như chúng mình đếm lạc mất rồi!</string>
-    <string name="wrapped_msg_fallback_reveal">Nhưng chắc chắn bạn đã nghe **%d phút** nhạc.</string>
-    <string name="report_problem_what">Có vấn đề gì?</string>
-    <string name="report_kind_no_sound">Không có tiếng</string>
-    <string name="report_kind_wont_play">Bài hát không phát được</string>
-    <string name="report_kind_stops">Tự dừng hoặc tự chuyển bài</string>
-    <string name="report_kind_crash">Ứng dụng tự đóng hoặc bị treo</string>
-    <string name="report_kind_other">Vấn đề khác</string>
-    <string name="report_problem_show">Xem mọi thứ sẽ được gửi</string>
-    <string name="report_problem_hide">Ẩn chi tiết</string>
-    <string name="report_problem_copied">Đã sao chép báo cáo. Chỉ cần dán vào tin nhắn của bạn, không cần thêm gì.</string>
-    <string name="report_problem_paste_in_issue">Đã sao chép báo cáo. Hãy dán vào ô mô tả.</string>
-    <string name="whats_new_any_lyrics_title">Video từ <annotation type="accent">mọi lời bài hát</annotation></string>
-    <string name="whats_new_any_lyrics_desc">Lời không có mốc thời gian, như phần lớn bài hát tiếng Nepal và tiếng Hindi, giờ cũng thành video được. Di chuyển đoạn cho đến khi chữ khớp với giọng hát.</string>
-    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> chỉ cách một chạm</string>
-    <string name="whats_new_wrapped_button_desc">Nút Wrapped trên thẻ lời chào mở năm của bạn, và khi đóng thẻ Wrapped, ứng dụng giờ sẽ hỏi trước.</string>
-    <string name="whats_new_report_language_title">Báo cáo sự cố <annotation type="accent">bằng ngôn ngữ của bạn</annotation></string>
-    <string name="whats_new_report_language_desc">Phần chọn sự cố và nội dung được gửi đi giờ đã có 59 ngôn ngữ.</string>
-    <string name="whats_new_long_words_title">Thư viện hiển thị gọn <annotation type="accent">từ dài</annotation></string>
-    <string name="whats_new_long_words_desc">Trong tiếng Nga và các ngôn ngữ có từ dài khác, nút Nhập sẽ thu gọn cho vừa và tiêu đề không còn bị ngắt giữa chừng một từ.</string>
 </resources>

@@ -27,7 +27,6 @@ import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.ArtistConjunctions
 import com.blazify.innertube.models.YouTubeLocale
 import com.blazify.kugou.KuGou
-import com.blazify.music.lyrics.JapaneseDictionary
 import com.blazify.lastfm.LastFM
 import com.blazify.music.BuildConfig
 import com.blazify.music.utils.ListenBrainz
@@ -125,8 +124,6 @@ class App :
         // Plant logging BEFORE cipher init so the synchronous config-store load
         // (bundled asset + cached overlay) is captured, not just the async remote refresh.
         Timber.plant(Timber.DebugTree())
-        // Keeps the recent log on the phone too, so a problem report can say what happened.
-        com.blazify.music.utils.ProblemLog.install(this)
 
         // Read the settings straight away and keep the copy current, so the first screen is
         // built with them rather than with defaults and then built again.
@@ -219,19 +216,11 @@ class App :
             KuGou.useTraditionalChinese = true
         }
 
-        // Japanese lyric romanization reads a dictionary downloaded on request
-        JapaneseDictionary.init(this@App)
-
-        // Blazify's own Last.fm key when this build has one, otherwise the key the user
-        // added in Last.fm settings (the F-Droid build ships without ours)
-        if (BuildConfig.LASTFM_API_KEY.isNotEmpty()) {
-            LastFM.initialize(apiKey = BuildConfig.LASTFM_API_KEY, secret = BuildConfig.LASTFM_SECRET)
-        } else {
-            LastFM.initialize(
-                apiKey = settings[LastFMUserApiKeyKey].orEmpty(),
-                secret = settings[LastFMUserSecretKey].orEmpty(),
-            )
-        }
+        // Initialize LastFM with API keys from BuildConfig (GitHub Secrets)
+        LastFM.initialize(
+            apiKey = BuildConfig.LASTFM_API_KEY.takeIf { it.isNotEmpty() } ?: "",
+            secret = BuildConfig.LASTFM_SECRET.takeIf { it.isNotEmpty() } ?: "",
+        )
 
         if (settings[ProxyEnabledKey] == true) {
             val username = settings[ProxyUsernameKey].orEmpty()
@@ -453,7 +442,6 @@ class App :
     companion object {
         suspend fun forgetAccount(context: Context) {
             Timber.d("forgetAccount: Starting logout process")
-            com.blazify.music.utils.KeptHome.forget(context)
 
             // Clear DataStore preferences
             Timber.d("forgetAccount: Clearing DataStore preferences")

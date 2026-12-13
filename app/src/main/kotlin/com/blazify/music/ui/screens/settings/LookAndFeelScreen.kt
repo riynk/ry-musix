@@ -68,7 +68,6 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerConnection
-import com.blazify.music.BuildConfig
 import com.blazify.music.R
 import com.blazify.music.constants.AppBarHeight
 import com.blazify.music.constants.DarkModeKey
@@ -181,8 +180,6 @@ fun LookAndFeelScreen(
     val (navBarStyle, onNavBarStyleChange) = rememberEnumPreference(NavBarStyleKey, NavBarStyle.PILL)
     var showNavBarStyleDialog by rememberSaveable { mutableStateOf(false) }
     val (showHomeGreeting, onShowHomeGreetingChange) = rememberPreference(ShowHomeGreetingKey, defaultValue = true)
-    val (festivalTouches, onFestivalTouchesChange) =
-        rememberPreference(com.blazify.music.constants.FestivalTouchesKey, defaultValue = true)
     val (showHomeSearchBar, onShowHomeSearchBarChange) = rememberPreference(ShowHomeSearchBarKey, defaultValue = true)
 
     var tab by rememberSaveable { mutableStateOf(LookFeelTab.THEME) }
@@ -294,15 +291,6 @@ fun LookAndFeelScreen(
                                         },
                                         onClick = { onShowHomeSearchBarChange(!showHomeSearchBar) },
                                     ),
-                                    Material3SettingsItem(
-                                        icon = painterResource(R.drawable.celebration),
-                                        title = { Text(stringResource(R.string.festival_touches)) },
-                                        description = { Text(stringResource(R.string.festival_touches_desc)) },
-                                        trailingContent = {
-                                            Switch(checked = festivalTouches, onCheckedChange = onFestivalTouchesChange)
-                                        },
-                                        onClick = { onFestivalTouchesChange(!festivalTouches) },
-                                    ),
                                 ),
                             )
                         }
@@ -313,8 +301,6 @@ fun LookAndFeelScreen(
                                 selected = selectedMiniPlayerDesign,
                                 onSelect = { onMiniPlayerDesignChange(it.id) },
                             )
-                            Spacer(Modifier.height(8.dp))
-                            MiniPlayerButtonsPicker(design = selectedMiniPlayerDesign)
                         }
                 }
             }
@@ -584,7 +570,7 @@ internal fun LyricsSampleInterior(
                 ) {
                     Icon(painterResource(R.drawable.translate), null, tint = Color.White, modifier = Modifier.size(7.dp))
                     Spacer(Modifier.width(3.dp))
-                    Text(stringResource(R.string.language_group_title), fontSize = 5.5.sp, lineHeight = 6.sp, color = Color.White)
+                    Text("Language", fontSize = 5.5.sp, lineHeight = 6.sp, color = Color.White)
                 }
             }
             // Stanzas fill the whole page height — dimmed · bright active · dimmed —
@@ -669,9 +655,9 @@ internal fun LyricsSampleInterior(
             Spacer(Modifier.height(8.dp))
             // The player's bottom actions, with Lyrics lit because that's the page you're on.
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                listOfNotNull(
+                listOf(
                     R.drawable.queue_music to R.string.queue,
-                    (R.drawable.cast to R.string.cast).takeIf { BuildConfig.CAST_AVAILABLE },
+                    R.drawable.cast to R.string.cast,
                     R.drawable.bedtime to R.string.sleep_timer,
                     R.drawable.lyrics to R.string.lyrics,
                 ).forEach { (icon, label) ->

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blazify: Free Music Player and YouTube Music Client | Download</title>
-<meta name="description" content="Download Blazify, a free, open-source music player and YouTube Music client for Android, iPhone, Windows and Linux. Offline downloads, synced lyrics, an equalizer.">
+<title>Blazify | Open source music player for Android and desktop</title>
+<meta name="description" content="A free, open-source music player for Android, Windows, Linux and iPhone. Streams millions of songs, plays the music already on your phone, and follows the words as they are sung. No ads, no account, no tracking.">
 <meta name="keywords" content="open source music player android, youtube music alternative, spotify alternative android, ad free music player, free music player no ads, offline music player android, foss music player, synced lyrics app, innertune alternative, metrolist">
 <!-- 64px, not the 512px logo. A browser fetches the icon early and at high
      priority, so the old one spent 82KB of a slow connection on something
@@ -15,23 +15,6 @@
      with a query string on the end. Without this they compete with each other
      and split whatever the page earns between them. -->
 <link rel="canonical" href="https://rajendra7169.github.io/blazify/">
-<link rel="alternate" hreflang="en" href="https://rajendra7169.github.io/blazify/">
-<link rel="alternate" hreflang="es" href="https://rajendra7169.github.io/blazify/es/">
-<link rel="alternate" hreflang="pt" href="https://rajendra7169.github.io/blazify/pt/">
-<link rel="alternate" hreflang="fr" href="https://rajendra7169.github.io/blazify/fr/">
-<link rel="alternate" hreflang="de" href="https://rajendra7169.github.io/blazify/de/">
-<link rel="alternate" hreflang="it" href="https://rajendra7169.github.io/blazify/it/">
-<link rel="alternate" hreflang="ru" href="https://rajendra7169.github.io/blazify/ru/">
-<link rel="alternate" hreflang="tr" href="https://rajendra7169.github.io/blazify/tr/">
-<link rel="alternate" hreflang="ar" href="https://rajendra7169.github.io/blazify/ar/">
-<link rel="alternate" hreflang="hi" href="https://rajendra7169.github.io/blazify/hi/">
-<link rel="alternate" hreflang="id" href="https://rajendra7169.github.io/blazify/id/">
-<link rel="alternate" hreflang="vi" href="https://rajendra7169.github.io/blazify/vi/">
-<link rel="alternate" hreflang="ja" href="https://rajendra7169.github.io/blazify/ja/">
-<link rel="alternate" hreflang="ko" href="https://rajendra7169.github.io/blazify/ko/">
-<link rel="alternate" hreflang="zh-CN" href="https://rajendra7169.github.io/blazify/zh-CN/">
-<link rel="alternate" hreflang="zh-TW" href="https://rajendra7169.github.io/blazify/zh-TW/">
-<link rel="alternate" hreflang="x-default" href="https://rajendra7169.github.io/blazify/">
 
 <!-- Absolute, because most crawlers will not resolve a relative og:image
      against the page. If this ever moves to a custom domain, this is the
@@ -39,7 +22,7 @@
 <meta property="og:url" content="https://rajendra7169.github.io/blazify/">
 <meta property="og:site_name" content="Blazify">
 <meta property="og:title" content="Blazify | Stream it. Feel it. Blaze it.">
-<meta property="og:description" content="A free, open-source music player and YouTube Music client for Android, iPhone, Windows and Linux. Word-by-word synced lyrics, a ten-band equalizer, and no ads or tracking of its own.">
+<meta property="og:description" content="A free, open-source music player for Android, Windows, Linux and iPhone. Word-by-word synced lyrics, a ten-band equalizer and offline downloads. No ads, no tracking.">
 <meta property="og:image" content="https://rajendra7169.github.io/blazify/assets/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,7 +30,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blazify | Stream it. Feel it. Blaze it.">
-<meta name="twitter:description" content="A free, open-source music player and YouTube Music client for Android, iPhone, Windows and Linux. Synced lyrics, equalizer, no ads or tracking of its own.">
+<meta name="twitter:description" content="A free, open-source music player for Android, Windows, Linux and iPhone. Synced lyrics, equalizer, offline downloads. No ads, no tracking.">
 <meta name="twitter:image" content="https://rajendra7169.github.io/blazify/assets/share-card.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,7 +99,7 @@ nav{
 }
 .nav-in{display:flex;align-items:center;gap:28px;padding:16px 0}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
-.brand img{width:36px;height:36px;flex:0 0 36px;object-fit:contain}
+.brand img{width:36px;height:36px}
 .brand span{font-family:'Anton',sans-serif;font-size:25px;letter-spacing:.4px;
   background:var(--flame);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav-links{display:flex;gap:26px;font-size:15px;font-weight:400}
@@ -128,73 +111,23 @@ nav{
   transition:transform .25s, box-shadow .25s;
 }
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,140,50,.36)}
-/* The language picker: quiet, outlined, so the amber pill stays the thing to press. */
-.lang{position:relative;border:0;padding:0;margin:0;background:none;border-radius:0}
-.lang[open]{border-color:transparent}
-.lang summary::after,.lang[open] summary::after{content:none}
-.lang summary{
-  list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  padding:9px 14px;border-radius:99px;border:1px solid var(--line);
-  color:var(--cream);font-size:14px;font-weight:600;letter-spacing:.3px;
+/* Outlined on purpose: the amber pill next to it is the thing to press. */
+.nav-star{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  padding:9px 15px;border-radius:99px;border:1px solid var(--line);
+  color:var(--cream);text-decoration:none;font-size:14px;font-weight:500;
   transition:border-color .25s,color .25s,background .25s;
 }
-.lang summary::-webkit-details-marker{display:none}
-.lang summary .ic{width:17px;height:17px}
-.lang summary:hover,.lang[open] summary{border-color:var(--amber);color:var(--amber);background:rgba(255,167,38,.07)}
-.lang summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.lang ul{
-  position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;z-index:60;
-  min-width:190px;max-height:min(70vh,460px);overflow:auto;
-  background:#151210;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);
+.nav-star:hover{border-color:var(--amber);color:var(--amber);background:rgba(255,167,38,.07)}
+.nav-star .gh{width:17px;height:17px}
+.nav-star b{
+  font-weight:600;font-variant-numeric:tabular-nums;color:var(--amber);
+  padding-left:8px;border-left:1px solid var(--line);
 }
-.lang li a{display:block;padding:9px 12px;border-radius:10px;color:var(--cream);text-decoration:none;font-size:14.5px}
-.lang li a:hover,.lang li a:focus-visible{background:rgba(255,167,38,.1);color:var(--amber);outline:none}
-.lang li a[aria-current]{color:var(--amber);font-weight:600}
-
-/* Starring, asked for beside the thing being starred rather than in the menu bar. */
-.star-gh{
-  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;align-self:center;
-  margin:0 auto 18px;padding:10px 18px;border-radius:99px;
-  background:rgba(14,11,9,.82);border:1px solid rgba(255,255,255,.14);
-  color:#FFF6EC;text-decoration:none;font-size:14.5px;font-weight:600;
-  box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .25s,background .25s;
-}
-.star-gh:hover{transform:translateY(-2px);background:rgba(14,11,9,.95)}
-/* Little GitHub marks and stars drifting up off the button, so the one thing on
-   this page that asks for nothing but a click is easy to notice. */
-.gh-fx{
-  position:absolute;bottom:55%;left:var(--x);width:var(--s);height:var(--s);
-  pointer-events:none;opacity:0;color:var(--c);z-index:-1;
-  animation:ghRise var(--d) cubic-bezier(.2,.7,.3,1) forwards;
-}
-.gh-fx svg{width:100%;height:100%;display:block}
-.gh-fx.star svg{fill:currentColor;stroke:none}
-@keyframes ghRise{
-  0%{opacity:0;transform:translate(-50%,0) scale(.6) rotate(0deg)}
-  18%{opacity:.95}
-  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-1 * var(--rise))) scale(1) rotate(var(--rot))}
-}
-@media (prefers-reduced-motion:reduce){.gh-fx{display:none}}
-/* On a wide screen the phone stands in the gap between the two headlines, and
-   the button sits exactly centred above it rather than wherever the phone's
-   narrower box happens to put it. */
-@media (min-width:941px){
-  .star-gh{position:absolute;left:50%;bottom:calc(100% + 18px);margin:0;transform:translateX(-50%)}
-  .star-gh:hover{transform:translate(-50%,-2px)}
-}
-.star-gh .gh{width:18px;height:18px}
-.star-gh b{font-variant-numeric:tabular-nums;color:var(--amber);padding-left:9px;border-left:1px solid rgba(255,255,255,.18)}
-
+.nav-star:hover b{border-left-color:rgba(255,167,38,.4)}
 @media (max-width:520px){
-  .nav-in{gap:10px}
-  .brand{gap:8px;min-width:0}
-  .brand span{font-size:22px}
-  .lang summary{padding:8px 11px}
-  .nav-cta{padding:9px 16px;font-size:14px}
-  /* As wide as the card allows, not the narrower phone below it, centred on it. */
-  .star-gh{font-size:13.5px;padding:9px 15px;white-space:normal;width:max-content;max-width:calc(100vw - 88px);position:relative;left:50%;transform:translateX(-50%);margin:0 0 18px}
-  .star-gh:hover{transform:translate(-50%,-2px)}
-  .star-gh span{text-align:start;line-height:1.3}
+  .nav-star .lbl{display:none}
+  .nav-star{padding:9px 12px;gap:7px}
 }
 
 /* ── hero ─────────────────────────────────────────────── */
@@ -220,32 +153,11 @@ nav{
   margin:0 0 6px;
 }
 .h-shout{
-  font-family:'Anton',sans-serif;font-size:clamp(38px,5.6vw,80px);line-height:.86;
-  letter-spacing:-.5px;
-  /* The gradient only paints inside the box, and a line this tight leaves accents
-     (É, Ả, Ç) and marks below (Ạ) outside it, where they vanished. Room above and
-     below for them, given back by the margins so the layout does not move. */
-  padding:.2em 0 .14em;margin:-.2em 0 -.14em;
+  font-family:'Anton',sans-serif;font-size:clamp(46px,8.4vw,118px);line-height:.86;
+  margin:0;letter-spacing:-.5px;
   background:var(--flame);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
-/* Anton and Instrument Serif carry Latin and Cyrillic only. In other scripts the
-   phone's own heaviest face stands in, a little smaller and with room for the
-   taller letters, so the shout still shouts and nothing is cut off at the foot. */
-:lang(ja) .h-shout,:lang(ko) .h-shout,:lang(zh-CN) .h-shout,:lang(zh-TW) .h-shout,
-:lang(hi) .h-shout,:lang(ar) .h-shout,:lang(ru) .h-shout{
-  font-family:system-ui,-apple-system,'Noto Sans','Noto Sans CJK JP','Noto Sans Devanagari','Noto Sans Arabic',sans-serif;
-  font-weight:900;font-size:clamp(28px,4.4vw,64px);line-height:1.18;letter-spacing:0;padding-bottom:.06em;
-}
-:lang(ja) .h-soft,:lang(ko) .h-soft,:lang(zh-CN) .h-soft,:lang(zh-TW) .h-soft,
-:lang(hi) .h-soft,:lang(ar) .h-soft{
-  font-family:system-ui,-apple-system,'Noto Sans',sans-serif;font-style:normal;font-weight:500;
-  font-size:clamp(20px,2.6vw,36px);line-height:1.3;
-}
-/* As wide as the star button that sits in this gap on a wide screen, so a long
-   headline in any language stops before it rather than running underneath. */
-.h-mid{width:clamp(60px,21vw,320px)}
-/* One line each; the script below brings a long word down until it fits. */
-.h-shout,.h-soft{white-space:nowrap}
+.h-mid{width:clamp(60px,9vw,132px)}
 
 /* the amber slab, with the phone breaking out of its top edge */
 .slab{
@@ -896,7 +808,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "Music Player",
       "operatingSystem": "Android 8.0+, Windows, Linux, iOS",
-      "softwareVersion": "9.21.0",
+      "softwareVersion": "9.16.0",
       "url": "https://rajendra7169.github.io/blazify/",
       "downloadUrl": "https://github.com/rajendra7169/blazify/releases/latest",
       "installUrl": "https://github.com/rajendra7169/blazify/releases/latest",
@@ -905,7 +817,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
       "image": "https://rajendra7169.github.io/blazify/assets/logo-512.png",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "isAccessibleForFree": true,
-      "description": "A free, open-source music player and YouTube Music client for Android, iPhone, Windows and Linux, with word-by-word synced lyrics and a ten-band equalizer. No advertising or tracking of its own, and no account required.",
+      "description": "A free, open-source music player for Android, Windows, Linux and iPhone. Streams millions of songs with word-by-word synced lyrics, a ten-band equalizer and offline downloads. No advertising, no tracking, no account required.",
       "featureList": [
         "Word-by-word synced lyrics",
         "Ten-band equalizer with 13 presets",
@@ -954,38 +866,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Apps that stream audio from YouTube are removed from it, which is why no player in this category is there. It is a rule about distribution, not a judgement about the app."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which Blazify APK should I download, and are both safe?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Take Blazify-gms.apk, the everyday build, which can also cast to a television. On a phone without Google services, take Blazify.apk, the same app without casting. Both are built from the same public source code and both are safe. Download them only from the official website, the GitHub releases page or F-Droid; APK mirror sites often carry an old version."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Was Blazify removed?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Blazify is active and gets a new version about every two weeks. Every release stays on the releases page and on F-Droid, and the app tells you itself when a new one is out."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Blazify on iPhone?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The iPhone version is installed as an IPA file, because apps like this are not allowed in the App Store. The Blazify on iPhone page explains how, step by step, with a video."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I import a playlist from a CSV file into Blazify?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Go to Library, Playlists, tap the add button and choose Import a CSV playlist (it is also in Settings, Backup and restore). Pick the file, choose which columns hold the song title and the artist, and tap Continue. From Spotify, choose Import from Spotify and paste a public playlist link, or export the whole list as a CSV file first."
           }
         },
         {
@@ -1045,7 +925,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M5.9 5.9l12.2 12.2"/></symbol>
 <symbol id="i-noeye" viewBox="0 0 24 24"><path d="M3 12s3.6-6.2 9-6.2 9 6.2 9 6.2-3.6 6.2-9 6.2S3 12 3 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c0-4 3.2-6.6 7.2-6.6s7.2 2.6 7.2 6.6"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" stroke-linejoin="round"/></symbol>
 <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
 <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.8 18.4L2.8 12l6-6.4M15.2 5.6l6 6.4-6 6.4M13.6 3.6l-3.2 16.8"/></symbol>
 <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.6" r="3"/><path d="M5.9 19.2c.6-3 3.1-4.6 6.1-4.6s5.5 1.6 6.1 4.6"/></symbol>
@@ -1087,29 +966,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
       <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/rajendra7169/blazify">Source</a>
     </div>
-    <!-- Every language is its own page, so a search in Spanish finds the Spanish one.
-         A details element, so the list opens without any script at all. -->
-    <details class="lang" id="langPick">
-      <summary aria-label="Language"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span>EN</span></summary>
-      <ul id="langList">
-        <li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li>
-        <li><a href="es/" hreflang="es" lang="es">Español</a></li>
-        <li><a href="pt/" hreflang="pt" lang="pt">Português</a></li>
-        <li><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
-        <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>
-        <li><a href="it/" hreflang="it" lang="it">Italiano</a></li>
-        <li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li>
-        <li><a href="tr/" hreflang="tr" lang="tr">Türkçe</a></li>
-        <li><a href="ar/" hreflang="ar" lang="ar">العربية</a></li>
-        <li><a href="hi/" hreflang="hi" lang="hi">हिन्दी</a></li>
-        <li><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
-        <li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
-        <li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li>
-        <li><a href="ko/" hreflang="ko" lang="ko">한국어</a></li>
-        <li><a href="zh-CN/" hreflang="zh-CN" lang="zh-CN">简体中文</a></li>
-        <li><a href="zh-TW/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li>
-      </ul>
-    </details>
+    <a class="nav-star" href="https://github.com/rajendra7169/blazify" rel="noopener">
+      <svg class="ic gh" aria-hidden="true"><use href="#i-github"/></svg>
+      <span class="lbl">Star</span>
+      <b id="starCount" hidden></b>
+    </a>
     <a class="nav-cta" href="#get">Get Blazify</a>
   </div>
   <div class="seek"><i id="seekBar"></i></div>
@@ -1118,7 +979,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 <header class="hero" id="top">
   <div class="shell">
     <div class="hero-frame">
-      <h1 class="sr">Blazify: a free, open-source music player and YouTube Music client for Android, iPhone, Windows and Linux, with word-by-word synced lyrics and no ads or tracking of its own. An open-source alternative to Spotify and YouTube Music.</h1>
+      <h1 class="sr">Blazify: a free, open source music player for Android, Windows, Linux and iPhone, with no advertisements and no tracking. An alternative to Spotify and YouTube Music that plays any song on demand, downloads for offline listening, and shows word by word synced lyrics.</h1>
       <span class="eyebrow">No ads · Offline downloads · Background play</span>
 
       <div class="headline">
@@ -1140,17 +1001,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
           <a class="btn" href="#get">Download free <i>↓</i></a>
           <div class="proof">
             <span class="dots"><b><svg class="ic"><use href="#i-head"/></svg></b><b><svg class="ic"><use href="#i-flame"/></svg></b><b><svg class="ic"><use href="#i-note"/></svg></b></span>
-            <small><strong id="dlCount">20,000+</strong> downloads<br>and counting</small>
+            <small><strong id="dlCount">668</strong> downloads<br>and counting</small>
           </div>
           <div class="eq" aria-hidden="true"></div>
         </div>
 
         <div class="phone">
-          <a class="star-gh" href="https://github.com/rajendra7169/blazify" rel="noopener">
-            <svg class="ic gh" aria-hidden="true"><use href="#i-github"/></svg>
-            <span>Star Blazify on GitHub</span>
-            <b id="starCount" hidden></b>
-          </a>
           <div class="device">
             <span class="vol"></span><span class="vol b"></span><span class="pwr"></span>
             <div class="screen"><span class="notch"></span>
@@ -1191,8 +1047,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 <path fill="url(#gflame)" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.14-.52.38.38 0 0 0-.52.14l-1.86 3.23a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.52-.14.38.38 0 0 0-.14.52L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
         <button class="howto" type="button" data-guide="android"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>How to install</button>
         <h3>Android</h3>
-        <div class="ver" id="verAndroid">Version 9.21.0 · 17 MB · Android 8+</div>
-        <p>Download the Blazify APK: streaming, synced lyrics, equalizer, Android Auto and home-screen widgets.</p>
+        <div class="ver" id="verAndroid">Version 9.16.0 · 28 MB · Android 8+</div>
+        <p>Streaming, offline downloads, synced lyrics, equalizer, Android Auto and home-screen widgets.</p>
         <button class="dl" type="button" data-pick="android">Download APK</button>
         <a id="dlAndroidCast" hidden href="https://github.com/rajendra7169/blazify/releases/latest"></a>
         <a id="dlAndroidFoss" hidden href="https://github.com/rajendra7169/blazify/releases/latest"></a>
@@ -1204,9 +1060,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 <path fill="url(#gflame)" d="M2.4 5.5l8.2-1.12v7.24H2.4zm9.3-1.27L22 2.8v8.82h-10.3zM2.4 12.62h8.2v7.25L2.4 18.6zm9.3 0H22v8.9l-10.3-1.5z"/></svg>
         <button class="howto" type="button" data-guide="windows"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>How to install</button>
         <h3>Windows</h3>
-        <div class="ver" id="verWindows">Version 1.4.1 · installer</div>
+        <div class="ver" id="verWindows">Version 1.0.5 · 164 MB · installer</div>
         <p>The desktop player with its audio library bundled in. Installs without an administrator password.</p>
-        <a class="dl" href="https://rajendrapandey.info.np/projects/blazify">Download for Windows</a>
+        <a class="dl" href="https://github.com/rajendra7169/blazify-desktop/releases/latest">Download for Windows</a>
       </article>
 
       <article class="card rise">
@@ -1227,7 +1083,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 </svg>
         <button class="howto" type="button" data-guide="linux"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>How to install</button>
         <h3>Linux</h3>
-        <div class="ver" id="verLinux">Version 1.4.1 · deb · AppImage · tar.gz</div>
+        <div class="ver" id="verLinux">Version 1.0.5 · deb · AppImage · tar.gz</div>
         <p>Podcasts, chapters, transcripts and media-key support. Three package shapes for any distribution.</p>
         <button class="dl" type="button" data-pick="linux">Download for Linux</button>
       </article>
@@ -1242,6 +1098,32 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
         <p>Search, library, playlists and synced lyrics, sideloaded with SideStore or AltStore. No App Store needed.</p>
         <a class="dl" href="https://github.com/rajendra7169/blazify-ios/releases/latest">Download IPA</a>
       </article>
+  </div>
+
+  <!-- The beta, for people who would rather find the bugs than wait for them to
+       be found. Hidden until there is a beta newer than the stable release. -->
+  <div class="beta rise" id="betaCard" hidden>
+    <div>
+      <span class="tag">Early access</span>
+      <h3>Try the next version first</h3>
+      <p id="betaVer">The beta carries what is coming to Android next. It is tested, but not yet
+        lived with, so keep the stable version if you would rather nothing surprised you.</p>
+      <p>Found something wrong, or something missing? Tell us and it gets fixed before the stable
+        release. That is what a beta is for.</p>
+      <div class="links">
+        <a href="https://github.com/rajendra7169/blazify/issues/new?template=bug_report.yml">Report a problem</a>
+        <a href="https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml">Ask for a feature</a>
+        <a href="https://github.com/rajendra7169/blazify/discussions">Say what you think</a>
+      </div>
+    </div>
+    <div class="betaget">
+      <a class="dl" id="dlBetaCast" href="https://github.com/rajendra7169/blazify/releases">Download the beta</a>
+      <small>For any ordinary phone. Plays to a Chromecast, a smart speaker or a television.</small>
+      <a class="dl ghost" id="dlBetaFoss" href="https://github.com/rajendra7169/blazify/releases">Beta without Google</a>
+      <small>For a phone with no Google services — de-Googled, LineageOS, a Huawei. No casting.</small>
+      <button class="dl ghost" type="button" data-pick="betanotes">What has changed</button>
+      <p>Already have Blazify? Turn on <b>Settings › About › Updater › Get beta updates</b> and it
+        will offer each beta by itself. Turn it off to go back to stable.</p>
     </div>
   </div>
 </section>
@@ -1252,39 +1134,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
     <h2 class="title rise">See it <em>move</em></h2>
     <p class="lede rise">Real screens, straight from the app. Colour is pulled from whatever is playing.</p>
 
-    <!-- Always left to right: the strip's motion is built for it, and a right-to-left
-         page would otherwise carry every screenshot out of view. -->
-    <div class="rail rise" dir="ltr">
-      <div class="track" style="--dur:80s">
+    <div class="rail rise">
+      <div class="track" style="--dur:40s">
       <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/home.webp" type="image/webp"><img src="assets/home.png" alt="Home screen" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Home, with colour from the artwork</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/search.webp" type="image/webp"><img src="assets/search.png" alt="Search with recent searches" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Search, with your recent searches</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player.webp" type="image/webp"><img src="assets/player.png" alt="Classic player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Classic player, one of six designs</p></figure>
+      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player.webp" type="image/webp"><img src="assets/player.png" alt="Now playing" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Player, one of five designs</p></figure>
       <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/lyrics.webp" type="image/webp"><img src="assets/lyrics.png" alt="Synced lyrics" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Lyrics, highlighted word by word</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-ring.webp" type="image/webp"><img src="assets/player-ring.png" alt="Ring player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Ring player, time around the art</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/yours.webp" type="image/webp"><img src="assets/yours.png" alt="Yours tab" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Yours: recently played and recommended</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-record.webp" type="image/webp"><img src="assets/player-record.png" alt="Record player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Record player, a spinning vinyl</p></figure>
       <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/equalizer.webp" type="image/webp"><img src="assets/equalizer.png" alt="Equalizer" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Equalizer, ten bands and 13 presets</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-cassette.webp" type="image/webp"><img src="assets/player-cassette.png" alt="Cassette player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Cassette player, a tape that plays</p></figure>
       <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/look-and-feel.webp" type="image/webp"><img src="assets/look-and-feel.png" alt="Look and feel" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Look &amp; Feel, with a live preview</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-video-art.webp" type="image/webp"><img src="assets/player-video-art.png" alt="Video Art player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Video Art, the music video behind the controls</p></figure>
-      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/settings.webp" type="image/webp"><img src="assets/settings.png" alt="Settings" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Settings</p></figure>
+      <figure class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/splash.webp" type="image/webp"><img src="assets/splash.png" alt="Splash screen" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Splash</p></figure>
       <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/home.webp" type="image/webp"><img src="assets/home.png" alt="Home screen" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Home, with colour from the artwork</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/search.webp" type="image/webp"><img src="assets/search.png" alt="Search with recent searches" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Search, with your recent searches</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player.webp" type="image/webp"><img src="assets/player.png" alt="Classic player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Classic player, one of six designs</p></figure>
+      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player.webp" type="image/webp"><img src="assets/player.png" alt="Now playing" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Player, one of five designs</p></figure>
       <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/lyrics.webp" type="image/webp"><img src="assets/lyrics.png" alt="Synced lyrics" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Lyrics, highlighted word by word</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-ring.webp" type="image/webp"><img src="assets/player-ring.png" alt="Ring player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Ring player, time around the art</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/yours.webp" type="image/webp"><img src="assets/yours.png" alt="Yours tab" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Yours: recently played and recommended</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-record.webp" type="image/webp"><img src="assets/player-record.png" alt="Record player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Record player, a spinning vinyl</p></figure>
       <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/equalizer.webp" type="image/webp"><img src="assets/equalizer.png" alt="Equalizer" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Equalizer, ten bands and 13 presets</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-cassette.webp" type="image/webp"><img src="assets/player-cassette.png" alt="Cassette player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Cassette player, a tape that plays</p></figure>
       <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/look-and-feel.webp" type="image/webp"><img src="assets/look-and-feel.png" alt="Look and feel" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Look &amp; Feel, with a live preview</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/player-video-art.webp" type="image/webp"><img src="assets/player-video-art.png" alt="Video Art player" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Video Art, the music video behind the controls</p></figure>
-      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/settings.webp" type="image/webp"><img src="assets/settings.png" alt="Settings" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Settings</p></figure>
+      <figure aria-hidden="true" class="shot"><div class="device"><span class="vol"></span><span class="vol b"></span><span class="pwr"></span><div class="screen"><span class="notch"></span><picture><source srcset="assets/splash.webp" type="image/webp"><img src="assets/splash.png" alt="Splash screen" width="480" height="1040" loading="lazy" decoding="async"></picture></div></div><p>Splash</p></figure>
       </div>
     </div>
 
     <h3 class="sub rise">On the desktop</h3>
-    <div dir="ltr" class="rail rise">
+    <div class="rail rise">
       <div class="track" style="--dur:46s">
       <figure class="shot wide"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Blazify</span></div><picture><source srcset="assets/desktop/home.webp" type="image/webp"><img src="assets/desktop/home.png" alt="Blazify desktop home" width="960" height="540" loading="lazy" decoding="async"></picture></div><p>Home</p></figure>
       <figure class="shot wide"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Blazify - Now playing</span></div><picture><source srcset="assets/desktop/player-and-audio.webp" type="image/webp"><img src="assets/desktop/player-and-audio.png" alt="Desktop player" width="960" height="540" loading="lazy" decoding="async"></picture></div><p>Player and audio</p></figure>
@@ -1347,20 +1215,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 
       <details class="rise"><summary>Why does Android warn me?</summary>
         <p>Android shows that warning for any app not installed from a store, whoever wrote it. It is telling you that nobody has vetted the file. That is true, and it is exactly why the source being public matters.</p></details>
-
-      <details class="rise"><summary>Which APK should I download, and are both safe?</summary>
-        <p>Take <b>Blazify-gms.apk</b>, the everyday build, which can also cast to a television. On a phone without Google services (de-Googled, LineageOS, a Huawei), take <b>Blazify.apk</b>: the same app without casting.</p>
-        <p>Both are built from the same public source code, and both are safe. Download them only from this page, the <a href="https://github.com/rajendra7169/blazify/releases/latest">releases page</a> or <a href="https://f-droid.org/packages/com.blazify.music/" rel="noopener">F-Droid</a>. APK mirror sites often carry an old version.</p></details>
-
-      <details class="rise"><summary>Was Blazify removed?</summary>
-        <p>No. Blazify is active and gets a new version about every two weeks. Every release stays on the releases page and on F-Droid, and the app tells you itself when a new one is out.</p></details>
-
-      <details class="rise"><summary>Is Blazify on iPhone?</summary>
-        <p>Yes. The iPhone version is installed as an IPA file, because apps like this are not allowed in the App Store. <a href="iphone/">Blazify on iPhone</a> explains how, step by step, with a video.</p></details>
-
-      <details class="rise"><summary>How do I import a playlist from a CSV file?</summary>
-        <p>Go to <b>Library › Playlists</b>, tap the add button and choose <b>Import a CSV playlist</b> (it is also in Settings › Backup and restore). Pick the file, choose which columns hold the song title and the artist, and tap Continue.</p>
-        <p>From Spotify, choose <b>Import from Spotify</b> and paste a public playlist link, or export the whole list as a CSV file first and import that.</p></details>
 
       <details class="rise"><summary>Does it need root?</summary>
         <p>No. It is an ordinary app and runs on any phone with Android 8.0 or newer.</p></details>
@@ -1458,7 +1312,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 
       <p>The other difference is reach. <b>Nearly all of them run on one platform.</b> Blazify is one project across Android, Windows, Linux and iPhone, written by one person in Kathmandu, where a dropped connection is ordinary and mobile data is not cheap. That is why the music already on your phone plays beside everything streamed, and why offline was never an afterthought.</p>
 
-      <p>It is <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" rel="noopener">GPL-3.0</a>, so you can read every line of it. Playback is <a href="https://developer.android.com/media/media3" rel="noopener">Media3</a>, lyrics come from <a href="https://lrclib.net" rel="noopener">LrcLib</a> among others, and it is on <a href="https://f-droid.org/packages/com.blazify.music/" rel="noopener">F-Droid</a>, whose build servers compile it from source and check the result matches the file published here.</p>
+      <p>It is <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" rel="noopener">GPL-3.0</a>, so you can read every line of it. Playback is <a href="https://developer.android.com/media/media3" rel="noopener">Media3</a>, lyrics come from <a href="https://lrclib.net" rel="noopener">LrcLib</a> among others, and it is submitted to <a href="https://f-droid.org" rel="noopener">F-Droid</a>, whose build servers compile it from source and check the result matches the file published here.</p>
     </div>
   </div>
 </section>
@@ -1469,47 +1323,45 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
 
     <div class="rm-lanes">
       <div class="rm-lane next rise">
-        <h3 class="rm-h"><span class="rm-dot" aria-hidden="true"></span>Recently released<small>9.19 and 9.20</small></h3>
+        <h3 class="rm-h"><span class="rm-dot" aria-hidden="true"></span>Just released<small>9.16.0</small></h3>
         <p>Out now. Update from Settings › Updater, or download it above.</p>
         <ul>
-<li><div class="rm-row"><span><b>More than one account</b><small>One tap switches between them</small></span></div></li>
-<li><div class="rm-row"><span><b>A queue with no lock</b><small>Drag, swipe right to play next, left to remove</small></span></div></li>
-<li><div class="rm-row"><span><b>3D sound</b><small>Surround around you, or 8D circling your head</small></span></div></li>
-<li><div class="rm-row"><span><b>A new Radio player</b><small>A vintage radio with a dial you drag to seek</small></span></div></li>
-<li><div class="rm-row"><span><b>Search works offline</b><small>Finds your downloaded and on-device songs</small></span></div></li>
-<li><div class="rm-row"><span><b>Bluetooth speakers keep playing</b><small>No more silence after a few seconds</small></span></div></li>
-<li><div class="rm-row"><span><b>Up next matches your mood</b><small>More songs in the same language and style</small></span></div></li>
-<li><div class="rm-row"><span><b>Festival logos</b><small>Tihar, Diwali, Christmas, New Year and more</small></span></div></li>
-<li><div class="rm-row"><span><b>What's new cards</b><small>One card per new feature after each update</small></span></div></li>
-</ul>
+          <li><div class="rm-row"><span><b>Video Art player</b><small>The song's own video behind the player, in step and muted</small></span></div></li>
+          <li><div class="rm-row"><span><b>Import from Spotify</b><small>Paste a share link and the playlist is rebuilt</small></span></div></li>
+          <li><div class="rm-row"><span><b>Skip the talking</b><small>SponsorBlock, with the lyrics shifted to match</small></span></div></li>
+          <li><div class="rm-row"><span><b>Radio stations play</b><small>Live broadcasts, marked LIVE while on air</small></span></div></li>
+          <li><div class="rm-row"><span><b>Block an artist</b><small>Out of Home, search, picks and radio</small></span></div></li>
+          <li><div class="rm-row"><span><b>Swipe to play next</b><small>One flick moves a song up the queue</small></span></div></li>
+          <li><div class="rm-row"><span><b>Share a playlist</b><small>As a link or a QR code</small></span></div></li>
+          <li><div class="rm-row"><span><b>Sideways, properly</b><small>Every player design laid out for a phone on its side</small></span></div></li>
+          <li><div class="rm-row"><span><b>15 more languages</b><small>Spanish, Portuguese, Hindi, Arabic, Chinese and more</small></span></div></li>
+        </ul>
       </div>
 
       <div class="rm-lane planned rise">
-        <h3 class="rm-h"><span class="rm-dot" aria-hidden="true"></span>Planned<small>2 ideas</small></h3>
+        <h3 class="rm-h"><span class="rm-dot" aria-hidden="true"></span>Planned<small>3 ideas</small></h3>
         <p>Decided, and waiting their turn. Votes set the order.</p>
         <ul>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/14" rel="noopener"><span><b>Search inside lyrics</b><small>Find a line and jump to it</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/9" rel="noopener"><span><b>New release alerts</b><small>From artists you follow</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-</ul>
+          <li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/14" rel="noopener"><span><b>Search inside lyrics</b><small>Find a line and jump to it</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
+          <li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/9" rel="noopener"><span><b>New release alerts</b><small>From artists you follow</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
+          <li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/11" rel="noopener"><span><b>More than one account</b><small>Switch without signing out</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
+        </ul>
       </div>
 
       <div class="rm-lane considering rise">
-        <h3 class="rm-h"><span class="rm-dot" aria-hidden="true"></span>Considering<small>6 ideas</small></h3>
+        <h3 class="rm-h"><span class="rm-dot" aria-hidden="true"></span>Considering<small>3 ideas</small></h3>
         <p>Not decided yet. Enough votes move an idea up to Planned.</p>
         <ul>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/8" rel="noopener"><span><b>Animated album art</b><small>Moving covers in the player</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/issues/25" rel="noopener"><span><b>Save downloads to your phone</b><small>As music files other apps can play</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/45" rel="noopener"><span><b>Import liked songs</b><small>Bring your YouTube Music likes in</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/55" rel="noopener"><span><b>A new player theme</b><small>Another design to choose from</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/6" rel="noopener"><span><b>Your own music server</b><small>Jellyfin, Navidrome, Subsonic</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-<li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/7" rel="noopener"><span><b>Android TV</b><small>Big-screen, remote-friendly</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
-</ul>
+          <li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/8" rel="noopener"><span><b>Animated art and video</b><small>Moving covers, and the music video</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
+          <li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/7" rel="noopener"><span><b>Android TV</b><small>Big-screen, remote-friendly</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
+          <li><a class="rm-row" href="https://github.com/rajendra7169/blazify/discussions/6" rel="noopener"><span><b>Your own music server</b><small>Jellyfin, Navidrome, Subsonic</small></span><span class="rm-vote"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote</span></a></li>
+        </ul>
       </div>
     </div>
 
     <div class="rm-cta rise">
       <a class="rm-primary" href="https://github.com/rajendra7169/blazify/discussions/categories/ideas" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Vote on ideas</a>
-      
+      <a href="https://github.com/rajendra7169/blazify/discussions/17" rel="noopener">Pick what's built first</a>
       <a href="https://github.com/rajendra7169/blazify/issues/new?template=feature_request.yml" rel="noopener">Suggest a feature</a>
       <a href="https://github.com/rajendra7169/blazify/blob/main/ROADMAP.md" rel="noopener">Full roadmap</a>
     </div>
@@ -1623,20 +1475,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 104px;position:relative;z
       <div class="f-col">
         <h5>Download</h5>
         <a href="https://github.com/rajendra7169/blazify/releases/latest">Android</a>
-        <a href="https://rajendrapandey.info.np/projects/blazify">Windows</a>
-        <a href="https://rajendrapandey.info.np/projects/blazify">Linux</a>
+        <a href="https://github.com/rajendra7169/blazify-desktop/releases/latest">Windows</a>
+        <a href="https://github.com/rajendra7169/blazify-desktop/releases/latest">Linux</a>
         <a href="https://github.com/rajendra7169/blazify-ios">iPhone</a>
-        <a href="https://apkpure.com/blazify/com.blazify.music" rel="nofollow noopener">APKPure</a>
+        <a href="https://apkpure.com/blazify/com.blazify.music" rel="noopener">APKPure</a>
         <a href="https://appteka.store/app/b16r317210" rel="noopener">Appteka</a>
-        <a href="https://f-droid.org/packages/com.blazify.music/" rel="noopener">F-Droid</a>
-      </div>
-      <div class="f-col">
-        <h5>Learn more</h5>
-        <a href="spotify-alternative/">A free Spotify alternative</a>
-        <a href="iphone/">Blazify on iPhone</a>
-        <a href="windows/">Blazify on Windows</a>
-        <a href="linux/">Blazify on Linux</a>
-        <a href="compare/">Compared with other players</a>
       </div>
       <div class="f-col">
         <h5>Project</h5>
@@ -2055,7 +1898,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
           speaker or a television, and carries one small piece of Google's software
           to do it.</span></span>${sizeOf(castId)}</a>
         <a href="${href(plainId)}"><span style="flex:1"><b>Without Google</b>
-          <span>For a phone with no Google services (de-Googled, LineageOS, a Huawei).
+          <span>For a phone with no Google services — de-Googled, LineageOS, a Huawei.
           The same app, without playing to a television.</span></span>${sizeOf(plainId)}</a>
       </div>
       <p class="guide-note">Not sure? Take <b>the usual one</b>. Take <b>Without Google</b> only if
@@ -2110,13 +1953,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
     if (src && mk) { const c = src.cloneNode(true); c.id = 'guideMark'; mk.replaceWith(c); }
     document.getElementById('guideBody').innerHTML = `
       <div class="pick">
-        <a href="https://rajendrapandey.info.np/projects/blazify"><span style="flex:1"><b>.deb</b>
+        <a href="https://github.com/rajendra7169/blazify-desktop/releases/latest"><span style="flex:1"><b>.deb</b>
           <span>Debian, Ubuntu, Mint, Pop!_OS. Install with
           <code>sudo apt install ./Blazify.deb</code></span></span><em>most people</em></a>
-        <a href="https://rajendrapandey.info.np/projects/blazify"><span style="flex:1"><b>.AppImage</b>
+        <a href="https://github.com/rajendra7169/blazify-desktop/releases/latest"><span style="flex:1"><b>.AppImage</b>
           <span>Fedora, Arch, openSUSE, or anywhere else. One file, nothing
           installed, and its audio library travels inside it</span></span><em>any distro</em></a>
-        <a href="https://rajendrapandey.info.np/projects/blazify"><span style="flex:1"><b>.tar.gz</b>
+        <a href="https://github.com/rajendra7169/blazify-desktop/releases/latest"><span style="flex:1"><b>.tar.gz</b>
           <span>The same application as a plain folder, if you would rather
           unpack it yourself</span></span></a>
       </div>
@@ -2144,13 +1987,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
 
   const REPOS = ['blazify', 'blazify-desktop', 'blazify-ios'];
   const KEY = 'blazify-downloads-v2';
-  /* What the page says until GitHub answers, and the least it ever says. GitHub
-     allows each visitor 60 questions an hour and then answers nothing, and a repo
-     that fails counts as none, so a low total here means a refusal, not fewer downloads. */
-  const FLOOR = 20000;
 
   const show = n => {
-    if (typeof n !== 'number' || !isFinite(n) || n <= FLOOR) return;  // never paint NaN or less over the fallback
+    if (typeof n !== 'number' || !isFinite(n) || n <= 0) return;  // never paint NaN over a real fallback
     const from = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || n === from) {
       el.textContent = n.toLocaleString();
@@ -2175,7 +2014,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
 
   /**
    * Whether tag a is newer than tag b, counting 9.15.0 above 9.15.0-beta.2 and beta.2 above
-   * beta.1: the order the app itself uses when it decides what to offer.
+   * beta.1 — the order the app itself uses when it decides what to offer.
    */
   const newerTag = (a, b) => {
     const split = tag => {
@@ -2243,7 +2082,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
   };
 
   /* The beta card only makes sense while a beta is ahead of the stable release. */
-  /* The release notes are written for the release page: headings, bold, links. This keeps the
+  /* The release notes are written for the release page — headings, bold, links. This keeps the
      bullets under the headings that list things, and leaves the words plain. */
   const readNotes = body => {
     if (!body) return [];
@@ -2314,18 +2153,20 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
     setHref('dlAndroidFoss', v.androidPlain, v.androidPlainSize);
     applyBeta(v.beta);
     if (v.android) setText('verAndroid', 'Version ' + v.android + (v.androidSize ? ' · ' + v.androidSize : '') + ' · Android 8+');
-    // The desktop version is written in the page: GitHub's release list stops at an
-    // older one, and the page asks nothing of where the desktop app is released now.
+    if (v.desktop) {
+      setText('verWindows', 'Version ' + v.desktop + (v.winSize ? ' · ' + v.winSize : '') + ' · installer');
+      setText('verLinux', 'Version ' + v.desktop + ' · deb · AppImage · tar.gz');
+    }
     if (v.ios) setText('verIos', 'Version ' + v.ios + (v.iosSize ? ' · ' + v.iosSize : '') + ' · sideload');
   };
 
   const readVersions = sets => {
     const a = newest(sets[0]), d = newest(sets[1]), i = newest(sets[2]);
-    const apk = asset(a, 'Blazify.apk'), ipa = asset(i, 'Blazify.ipa');
+    const apk = asset(a, 'Blazify.apk'), exe = asset(d, 'Blazify-setup.exe'), ipa = asset(i, 'Blazify.ipa');
     const android = buildsOf(a);
     // The newest release of any kind: a beta only when it is ahead of the stable one.
     // The newest beta by its version, not by where it happens to sit in the list: a release that
-    // is published again (as beta 1 was, after being taken down) comes back with a new date and
+    // is published again — as beta 1 was, after being taken down — comes back with a new date and
     // would otherwise look like the newest thing there is.
     const ahead = (sets[0] || [])
       .filter(r => !r.draft && r.prerelease)
@@ -2350,6 +2191,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
           }
         : null,
       desktop: d && d.tag_name ? d.tag_name.replace(/^v/, '') : null,
+      winSize: mb(exe && exe.size),
       ios: i && i.tag_name ? i.tag_name.replace(/^v/, '') : null,
       iosSize: mb(ipa && ipa.size),
     };
@@ -2433,52 +2275,6 @@ document.querySelectorAll('.rise').forEach(el => io.observe(el));
       say(url);
     }
   });
-})();
-</script>
-<script>
-/* Headlines that fit. "FEEL IT." and "ЧУВСТВУЙТЕ." cannot share one size, so each
-   line starts at its styled size and steps down until it fits its own column. */
-(() => {
-  const fit = () => document.querySelectorAll('.h-shout, .h-soft').forEach(el => {
-    el.style.fontSize = '';
-    const room = el.parentElement.clientWidth;
-    let size = parseFloat(getComputedStyle(el).fontSize);
-    const floor = el.classList.contains('h-shout') ? 26 : 16;
-    while (el.scrollWidth > room + 1 && size > floor) {
-      size -= 2;
-      el.style.fontSize = size + 'px';
-    }
-  });
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  let wait;
-  addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(fit, 120); });
-})();
-</script>
-<script>
-/* The particles for the star button: one every second or so while it is on
-   screen, a small burst when a pointer comes over it, none at all for anyone
-   who has asked their device for less motion. */
-(() => {
-  const chip = document.querySelector('.star-gh');
-  if (!chip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let seen = false;
-  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(chip);
-  const spawn = () => {
-    const fx = document.createElement('span');
-    const star = Math.random() < 0.6;
-    fx.className = 'gh-fx' + (star ? ' star' : '');
-    fx.innerHTML = '<svg aria-hidden="true"><use href="#' + (star ? 'i-star' : 'i-github') + '"/></svg>';
-    const r = (a, b) => a + Math.random() * (b - a);
-    fx.style.cssText =
-      '--x:' + r(10, 90) + '%;--s:' + r(12, 19) + 'px;--d:' + r(1.6, 2.4) + 's;' +
-      '--dx:' + r(-22, 22) + 'px;--rise:' + r(42, 78) + 'px;--rot:' + r(-40, 40) + 'deg;' +
-      '--c:' + (star ? '#FFA726' : '#FFF4E6');
-    fx.addEventListener('animationend', () => fx.remove());
-    chip.appendChild(fx);
-  };
-  setInterval(() => { if (seen && !document.hidden) spawn(); }, 950);
-  chip.addEventListener('pointerenter', () => { for (let i = 0; i < 6; i++) setTimeout(spawn, i * 70); });
 })();
 </script>
 </body>

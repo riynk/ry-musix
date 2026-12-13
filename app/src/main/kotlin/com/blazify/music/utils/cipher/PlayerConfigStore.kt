@@ -1,6 +1,7 @@
 package com.blazify.music.utils.cipher
 
 import android.content.Context
+import android.util.Base64
 import com.blazify.innertube.YouTube
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -13,6 +14,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import timber.log.Timber
 import java.io.File
+import java.nio.charset.StandardCharsets
 
 /**
  * Owns the player-config table at runtime: bundled asset as the offline default, overlaid
@@ -30,10 +32,9 @@ object PlayerConfigStore {
     /**
      * Where remote tables come from, in the order they are asked.
      *
-     * [OWN] is our copy on the player-configs branch on GitLab, kept in step with the upstream
-     * registry by a scheduled job there, so playback doesn't depend on someone else's repository
-     * staying where it is. [MIRROR] is the older copy on GitHub, through a CDN: no job updates it
-     * any more, but it still knows every player up to the move, for networks that block GitLab.
+     * [OWN] is our copy on the player-configs branch, kept in step with the upstream registry
+     * by a scheduled job, so playback doesn't depend on someone else's repository staying where
+     * it is. [MIRROR] is the same file through a CDN, for networks that block raw GitHub.
      * [UPSTREAM] is the registry itself, asked when our copy can't be read or doesn't know the
      * player yet: the hours before the job catches up, or if the job ever stops.
      *
@@ -41,22 +42,24 @@ object PlayerConfigStore {
      * every cached source laid over it, so a source that is behind can never take away a
      * player another one already taught.
      */
-    internal enum class Source(val url: String, val cacheName: String) {
+    internal enum class Source(private val encodedUrl: String, val cacheName: String) {
         OWN(
-            "https://gitlab.com/hackerraja7169/blazify/-/raw/player-configs/player_configs.json",
+            "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3JhamVuZHJhNzE2OS9ibGF6aWZ5L3BsYXllci1jb25maWdzL3BsYXllcl9jb25maWdzLmpzb24=",
             "configs_own",
         ),
         MIRROR(
-            "https://cdn.jsdelivr.net/gh/rajendra7169/blazify@player-configs/player_configs.json",
+            "aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL3JhamVuZHJhNzE2OS9ibGF6aWZ5QHBsYXllci1jb25maWdzL3BsYXllcl9jb25maWdzLmpzb24=",
             "configs_mirror",
         ),
 
         // Keeps the file names from when this was the only source, so a copy cached back then still loads.
         UPSTREAM(
-            "https://raw.githubusercontent.com/MetrolistGroup/faraday/master/registry/player_configs.json",
+            "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL01ldHJvbGlzdEdyb3VwL2ZhcmFkYXkvbWFzdGVyL3JlZ2lzdHJ5L3BsYXllcl9jb25maWdzLmpzb24=",
             "configs_remote",
         ),
         ;
+
+        val url: String by lazy { String(Base64.decode(encodedUrl, Base64.DEFAULT), StandardCharsets.UTF_8) }
     }
 
     // Lowest first. Our copy goes on top: when it disagrees with upstream it is either a fix made

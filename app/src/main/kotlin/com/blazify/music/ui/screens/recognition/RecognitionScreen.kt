@@ -26,8 +26,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -88,6 +86,7 @@ import com.blazify.music.R
 import com.blazify.music.db.entities.RecognitionHistory
 import com.blazify.music.ui.component.IconButton
 import com.blazify.music.ui.utils.backToMain
+import com.blazify.music.utils.SearchRoutes
 import com.blazify.shazamkit.models.RecognitionResult
 import com.blazify.shazamkit.models.RecognitionStatus
 import kotlinx.coroutines.Dispatchers
@@ -103,7 +102,6 @@ fun RecognitionScreen(
     val context = LocalContext.current
     val database = LocalDatabase.current
     val coroutineScope = rememberCoroutineScope()
-    val recognizedPlayer = rememberRecognizedPlayer(navController)
 
     // Only reset in Ready state: Listening/Processing belong to a running widget-service
     // recognition that must not be cancelled; Success/NoMatch/Error are results pending
@@ -212,7 +210,7 @@ fun RecognitionScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.arrow_back),
-                            contentDescription = stringResource(R.string.back),
+                            contentDescription = null,
                         )
                     }
                 },
@@ -227,28 +225,6 @@ fun RecognitionScreen(
             )
         },
     ) { paddingValues ->
-        // Behind everything, and only while there is something going on.
-        AnimatedVisibility(
-            visible = recognitionStatus is RecognitionStatus.Listening,
-            enter = fadeIn(),
-            exit = fadeOut(),
-        ) {
-            FlyingNotes(
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-            )
-        }
-        AnimatedVisibility(
-            visible = recognitionStatus is RecognitionStatus.Processing,
-            enter = fadeIn(),
-            exit = fadeOut(),
-        ) {
-            FindingSparks(
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-            )
-        }
-
         Column(
             modifier =
                 Modifier
@@ -287,9 +263,10 @@ fun RecognitionScreen(
                         SuccessState(
                             result = status.result,
                             onPlayOnApp = { result ->
-                                recognizedPlayer.play(result.title, result.artist, result.youtubeVideoId)
+                                // Search for the track on YouTube Music
+                                val searchQuery = "${result.title} ${result.artist}"
+                                navController.navigate(SearchRoutes.resultRoute(searchQuery))
                             },
-                            finding = recognizedPlayer.finding,
                             onTryAgain = {
                                 startRecognition()
                             },
@@ -300,6 +277,7 @@ fun RecognitionScreen(
 
                     is RecognitionStatus.NoMatch -> {
                         NoMatchState(
+                            message = status.message,
                             onTryAgain = {
                                 startRecognition()
                             },
@@ -322,7 +300,6 @@ fun RecognitionScreen(
 
 @Composable
 private fun ReadyState(onStartRecognition: () -> Unit) {
-    val recognizeLabel = stringResource(R.string.recognize_music)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -341,10 +318,7 @@ private fun ReadyState(onStartRecognition: () -> Unit) {
                                     Color.Transparent,
                                 ),
                         ),
-                    )
-                    // TalkBack read the big circle as an unnamed button.
-                    .clickable { onStartRecognition() }
-                    .semantics { contentDescription = recognizeLabel },
+                    ).clickable { onStartRecognition() },
             contentAlignment = Alignment.Center,
         ) {
             Box(
@@ -355,10 +329,11 @@ private fun ReadyState(onStartRecognition: () -> Unit) {
                         .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center,
             ) {
-                SoundWaveBars(
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    lively = false,
-                    modifier = Modifier.size(84.dp),
+                Icon(
+                    painter = painterResource(R.drawable.mic),
+                    contentDescription = null,
+                    modifier = Modifier.size(64.dp),
+                    tint = MaterialTheme.colorScheme.onPrimary,
                 )
             }
         }
@@ -373,18 +348,45 @@ private fun ReadyState(onStartRecognition: () -> Unit) {
 
 @Composable
 private fun ListeningState(onCancel: () -> Unit) {
-    val cancelLabel = stringResource(R.string.cancel)
+    val infiniteTransition = rememberInfiniteTransition(label = "pulse")
+    val scale by infiniteTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.2f,
+        animationSpec =
+            infiniteRepeatable(
+                animation = tween(1000, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+        label = "scale",
+    )
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
+        // Container large enough for scaled animation (200dp * 1.2 = 240dp)
         Box(
             modifier = Modifier.size(260.dp),
             contentAlignment = Alignment.Center,
         ) {
-            SoundRipples(
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.fillMaxSize(),
+            // Outer pulsing ring
+            Box(
+                modifier =
+                    Modifier
+                        .size(200.dp)
+                        .scale(scale)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
+            )
+
+            // Inner pulsing ring
+            Box(
+                modifier =
+                    Modifier
+                        .size(180.dp)
+                        .scale(scale * 0.9f)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
             )
 
             // Main button
@@ -394,14 +396,14 @@ private fun ListeningState(onCancel: () -> Unit) {
                         .size(160.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primary)
-                        .clickable { onCancel() }
-                        .semantics { contentDescription = cancelLabel },
+                        .clickable { onCancel() },
                 contentAlignment = Alignment.Center,
             ) {
-                SoundWaveBars(
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    lively = true,
-                    modifier = Modifier.size(96.dp),
+                Icon(
+                    painter = painterResource(R.drawable.mic),
+                    contentDescription = null,
+                    modifier = Modifier.size(64.dp),
+                    tint = MaterialTheme.colorScheme.onPrimary,
                 )
             }
         }
@@ -470,7 +472,7 @@ private fun ProcessingState() {
         }
 
         Text(
-            text = stringResource(R.string.finding_the_song),
+            text = stringResource(R.string.processing),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -484,7 +486,6 @@ private fun SuccessState(
     onTryAgain: () -> Unit,
     onClose: () -> Unit,
     onSaveToHistory: (RecognitionResult) -> Unit,
-    finding: Boolean = false,
 ) {
     // Save to history when success is shown
     LaunchedEffect(result) {
@@ -554,22 +555,13 @@ private fun SuccessState(
         ) {
             Button(
                 onClick = { onPlayOnApp(result) },
-                enabled = !finding,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (finding) {
-                    // Finding the same song on YouTube Music, a second or so.
-                    androidx.compose.material3.CircularProgressIndicator(
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(18.dp),
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(R.drawable.play),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
+                Icon(
+                    painter = painterResource(R.drawable.play),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.play_on_app))
             }
@@ -579,7 +571,7 @@ private fun SuccessState(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.sound_wave),
+                    painter = painterResource(R.drawable.mic),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -606,22 +598,37 @@ private fun SuccessState(
 
 @Composable
 private fun NoMatchState(
+    message: String,
     onTryAgain: () -> Unit,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        SongNotFoundArt(modifier = Modifier.size(220.dp))
+        Box(
+            modifier =
+                Modifier
+                    .size(120.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.errorContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.close),
+                contentDescription = null,
+                modifier = Modifier.size(48.dp),
+                tint = MaterialTheme.colorScheme.onErrorContainer,
+            )
+        }
 
         Text(
-            text = stringResource(R.string.song_not_found),
+            text = stringResource(R.string.no_match_found),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )
 
         Text(
-            text = stringResource(R.string.song_not_found_hint),
+            text = message,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

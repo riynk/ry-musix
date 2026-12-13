@@ -93,6 +93,7 @@ import com.blazify.music.constants.MiniPlayerBottomSpacing
 import com.blazify.music.constants.MiniPlayerHeight
 import com.blazify.music.constants.NavigationBarHeight
 import com.blazify.music.constants.PauseSearchHistoryKey
+import com.blazify.music.db.entities.SearchHistory
 import com.blazify.music.extensions.toMediaItem
 import com.blazify.music.models.toMediaMetadata
 import com.blazify.music.playback.queues.ListQueue
@@ -161,6 +162,11 @@ fun OnlineSearchResult(
     val hideVideoSongs by rememberPreference(HideVideoSongsKey, defaultValue = false)
     val autoRadioQueue by rememberPreference(AutoRadioQueueKey, defaultValue = true)
 
+    BackHandler(enabled = isSearchFocused) {
+        isSearchFocused = false
+        focusManager.clearFocus()
+    }
+
     // Extract query from navigation arguments
     val encodedQuery = navController.currentBackStackEntry?.arguments?.getString("query") ?: ""
     val decodedQuery = remember(encodedQuery) { SearchRoutes.decodeQuery(encodedQuery) }
@@ -168,17 +174,6 @@ fun OnlineSearchResult(
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(decodedQuery, TextRange(decodedQuery.length)))
     }
-
-    // Leaving the suggestions without searching goes back to the results with the words they
-    // belong to. Keeping the half-edited words left the results under a box that said
-    // something else, or nothing at all.
-    val backToResults: () -> Unit = {
-        isSearchFocused = false
-        focusManager.clearFocus()
-        query = TextFieldValue(decodedQuery, TextRange(decodedQuery.length))
-    }
-
-    BackHandler(enabled = isSearchFocused) { backToResults() }
 
     val onSearch: (String) -> Unit =
         remember {
@@ -195,7 +190,7 @@ fun OnlineSearchResult(
                         if (!pauseSearchHistory) {
                             coroutineScope.launch(Dispatchers.IO) {
                                 database.query {
-                                    addSearchHistory(searchQuery)
+                                    insert(SearchHistory(query = searchQuery))
                                 }
                             }
                         }
@@ -401,18 +396,12 @@ fun OnlineSearchResult(
                 if (query.text.isNotEmpty()) {
                     IconButton(
                         onClick = {
-                            // Emptied, the box is asking for new words: show the suggestions and the
-                            // keyboard, as deleting the words one by one does. Left unfocused it
-                            // showed an empty box above the old results (issue 35).
                             query = TextFieldValue("")
-                            isSearchFocused = true
-                            runCatching { focusRequester.requestFocus() }
-                            keyboardController?.show()
                         },
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.close),
-                            contentDescription = stringResource(R.string.clear_search),
+                            contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -569,29 +558,20 @@ fun OnlineSearchResult(
                 }
             }
             if (isSearchFocused) {
-                // The suggestions have no background of their own (Search paints it once),
-                // so here, laid over the last results, they need one or those show through.
-                Box(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .background(if (pureBlack) Color.Black else MaterialTheme.colorScheme.background),
-                ) {
-                    OnlineSearchScreen(
-                        query = query.text,
-                        onQueryChange = { query = it },
-                        onSearch = onSearch,
-                        onDismiss = backToResults,
-                        pureBlack = pureBlack,
-                    )
-                }
+                OnlineSearchScreen(
+                    query = query.text,
+                    onQueryChange = { query = it },
+                    onSearch = onSearch,
+                    onDismiss = {
+                        isSearchFocused = false
+                        focusManager.clearFocus()
+                    },
+                    pureBlack = pureBlack,
+                )
             }
-            // The results' song-finder button belongs to the results; over the suggestions it
-            // only covered them (issue 24).
             HideOnScrollFAB(
-                visible = !isSearchFocused,
                 lazyListState = lazyListState,
-                icon = R.drawable.sound_wave,
+                icon = R.drawable.mic,
                 onClick = { navController.navigate("recognition") },
             )
         }

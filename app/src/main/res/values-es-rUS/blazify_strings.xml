@@ -275,7 +275,7 @@
     <string name="wrapped_ready_title">¡TU RECAP ESTÁ LISTO!</string>
     <string name="wrapped_ready_subtitle">Hora de ver lo que te gustó este año.</string>
     <string name="wrapped_thank_you">Gracias por escuchar</string>
-    <string name="wrapped_special_thanks">Hecho con ❤️ para los amantes de la música</string>
+    <string name="wrapped_special_thanks">Agradecimiento especial a MO Agamy por crear Blazify</string>
     <string name="wrapped_close">Cerrar Recap</string>
     <string name="wrapped_playlist_title">Tu Recap %s</string>
     <string name="wrapped_create_playlist">Crear lista de reproducción</string>
@@ -324,7 +324,7 @@
     <string name="error_title">Error</string>
     <string name="error_eq_apply_failed">No se pudo aplicar el perfil de ecualización: %1$s</string>
     <string name="keep_screen_on_when_player_is_expanded">Mantener la pantalla encendida cuando el reproductor esté expandido</string>
-    <string name="listen_together">Blaze Together</string>
+    <string name="listen_together">Escuchar juntos</string>
     <string name="listen_together_server_url">URL del servidor</string>
     <string name="listen_together_username">Nombre de usuario</string>
     <string name="listen_together_connected">Conectado</string>
@@ -344,13 +344,13 @@
     <string name="listen_together_logs">Registros de conexión</string>
     <string name="listen_together_no_logs">Aún no hay registros</string>
     <string name="listen_together_description">Escucha música con tus amigos en tiempo real. Crea una sala para ser el anfitrión o únete a una sala existente con un código.</string>
-    <string name="listen_together_background_disconnect_note">Nota: cuando estás conectado pero no estás en una sala, Blaze Together se desconecta tras 30 minutos en segundo plano para ahorrar batería</string>
-    <string name="listen_together_not_configured">Blaze Together no está configurado. Por favor, configura la URL del servidor en Ajustes → Integraciones → Blaze Together.</string>
+    <string name="listen_together_background_disconnect_note">Nota: Es posible que se te desconecte si creas una sala mientras no hay música reproduciéndose y luego cambias a otra aplicación.</string>
+    <string name="listen_together_not_configured">Escuchar juntos no está configurado. Por favor, configura la URL del servidor en Ajustes → Integraciones → Escuchar juntos.</string>
     <string name="listen_together_suggestion_received">%1$s solicitó %2$s</string>
     <string name="listen_together_suggestion_sent">¡Sugerencia enviada al anfitrión!</string>
     <string name="listen_together_join_request_notification">%1$s quiere unirse a la sala</string>
-    <string name="listen_together_notification_channel_name">Blaze Together</string>
-    <string name="listen_together_notification_channel_desc">Notificaciones para eventos de Blaze Together</string>
+    <string name="listen_together_notification_channel_name">Escuchar juntos</string>
+    <string name="listen_together_notification_channel_desc">Notificaciones para eventos de Escuchar juntos</string>
     <string name="listen_together_room_created">Sala creada: %s</string>
     <string name="listen_together_cannot_edit_username_in_room">No puedes editar el nombre de usuario mientras estás en una sala</string>
     <string name="waiting_for_approval">Esperando aprobación del anfitrión</string>
@@ -406,7 +406,7 @@
     <string name="tap_to_play">Toca para abrir Blazify</string>
     <string name="widget_music_player">Reproductor de Música</string>
     <string name="widget_turntable">Disco giratorio</string>
-    <string name="together">Blaze Together</string>
+    <string name="together">En compañia</string>
     <string name="listen_together_choose_server">Elije el servidor</string>
     <string name="listen_together_custom_server">Servidor personalizado</string>
     <string name="listen_together_use_custom_server">Usar servidor personalizado</string>
@@ -416,8 +416,8 @@
     <string name="listen_together_auto_approval_joins_desc">Aprobar automáticamente las solicitudes de ingreso en lugar de revisarlas manualmente</string>
     <string name="listen_together_sync_volume">Sincronizar volumen del anfitrión</string>
     <string name="listen_together_sync_volume_desc">Los invitados siguen el nivel de volumen del anfitrión</string>
-    <string name="listen_together_in_top_bar">Mover Blaze Together a la barra superior</string>
-    <string name="listen_together_in_top_bar_desc">Mostrar Blaze Together en la barra superior en lugar de la barra de navegación</string>
+    <string name="listen_together_in_top_bar">Mover Escuchar Juntos a la barra superior</string>
+    <string name="listen_together_in_top_bar_desc">Mostrar Escuchar Juntos en la barra superior en lugar de la barra de navegación</string>
     <string name="enter_room_code">Ingresa el código de la sala</string>
     <string name="listen_together_settings_desc">Configurar servidor, nombre de usuario y más</string>
     <string name="copy_code">Copiar código</string>
@@ -531,7 +531,7 @@
     <string name="discord_buttons">Botones</string>
     <string name="discord_button_1">Botón 1</string>
     <string name="discord_button_2">Botón 2</string>
-    <string name="discord_information_warning">Blazify usa las API públicas OAuth2 y Gateway de Discord para compartir lo que escuchas. La autorización se hace mediante una sesión de navegador local que se cierra sola después de capturar el código, y no se envía nada a servidores de terceros. Tu token se guarda en este dispositivo en preferencias cifradas y nunca se comparte. Blazify se conecta directamente a wss://gateway.discord.gg para publicar tu actividad y solo pide el alcance mínimo necesario (sdk.social_layer_presence).</string>
+    <string name="discord_information_warning">Esta función utiliza la biblioteca KizzyRPC para conectarse a la puerta de enlace de Discord y configurar tu estado de presencia enriquecida. Aunque no se conoce ningún caso de suspensión de cuentas por un uso similar, este método no está oficialmente respaldado por Discord y puede considerarse una infracción de los Términos de servicio. Tu token se extrae localmente y nunca se envía a servidores de terceros. Procede bajo tu propia responsabilidad.</string>
     <string name="discord_activity_type">Tipo de actividad</string>
     <string name="discord_activity_playing">Reproduciendo</string>
     <string name="discord_activity_listening">Escuchando</string>
@@ -1067,7 +1067,7 @@
     <string name="romanize_languages_title">Idiomas que romanizar</string>
     <string name="report_problem">Reportar un problema</string>
     <string name="hint_report_problem">¿Algo no funciona? Cuéntamelo</string>
-    <string name="report_problem_body">No necesitas escribir nada. El reporte incluye tu versión y tu modelo de teléfono, cómo está configurado el sonido ahora mismo y el registro reciente de la app, así que basta con él para encontrar el problema. Los enlaces y las cuentas quedan fuera, y no se envía nada a menos que lo envíes tú.</string>
+    <string name="report_problem_body">Describe lo que ha pasado y se enviará con los detalles de abajo, para que nadie tenga que preguntarte qué versión usas.</string>
     <string name="report_problem_email">Enviarlo por correo</string>
     <string name="report_problem_open">Abrir el gestor de incidencias</string>
     <string name="report_problem_copy">Copiarlo al portapapeles</string>
@@ -1112,7 +1112,7 @@
     <string name="social_instagram">Instagram</string>
     <string name="settings_group_connections">Conexiones</string>
     <string name="hint_integrations">Discord Rich Presence, scrobbling de Last.fm</string>
-    <string name="hint_together_settings">Sincronización y configuración de sala de Blaze Together</string>
+    <string name="hint_together_settings">Sincronización y configuración de sala de Escuchar juntos</string>
     <string name="guest">Invitado</string>
     <string name="manage_account">Administrar tu cuenta</string>
     <string name="tap_to_sign_in">Toca para iniciar sesión</string>
@@ -1203,371 +1203,4 @@
     <string name="home_search_hint">Busca canciones, álbumes, artistas…</string>
     <string name="reconnect">Volver a conectar</string>
     <string name="no_recognition_history">No hay historial de reconocimiento</string>
-    <string name="import_spotify">Importar desde Spotify</string>
-    <string name="sponsorblock">Saltar lo que no es la canción</string>
-    <string name="listenbrainz_integration">ListenBrainz</string>
-    <string name="repeat_times">Reproducir varias veces</string>
-    <string name="repeat_times_hint">Repite la canción un número de veces y luego sigue</string>
-    <string name="repeat_times_left">Faltan %1$d</string>
-    <string name="repeat_times_choose">¿Cuántas veces más?</string>
-    <string name="repeat_times_stop">Dejar de repetir</string>
-    <plurals name="repeat_times_count">
-        <item quantity="one">%1$d vez</item>
-        <item quantity="many">%1$d veces</item>
-        <item quantity="other">%1$d veces</item>
-    </plurals>
-    <string name="listenbrainz_scrobbling">Enviar lo que escucho a ListenBrainz</string>
-    <string name="listenbrainz_desc">Un historial de escucha abierto, tuyo y que puedes llevarte, de la gente de MusicBrainz.</string>
-    <string name="listenbrainz_signed_in">Enviando como %1$s</string>
-    <string name="listenbrainz_token">Token de usuario</string>
-    <string name="listenbrainz_token_hint">Copia el token de usuario de la página de ajustes de ListenBrainz y pégalo aquí.</string>
-    <string name="listenbrainz_checking">Comprobando el token…</string>
-    <string name="listenbrainz_refused">ListenBrainz no aceptó ese token.</string>
-    <string name="listenbrainz_save">Comprobar y guardar</string>
-    <string name="listenbrainz_save_desc">Verifica que el token funciona antes de enviar nada</string>
-    <string name="listenbrainz_get_token">Obtener un token</string>
-    <string name="listenbrainz_get_token_desc">Abre tu página de ajustes de ListenBrainz</string>
-    <string name="listenbrainz_forget">Olvidar este token</string>
-    <string name="listenbrainz_forget_desc">Deja de enviar y borra el token de este teléfono</string>
-    <string name="sponsorblock_desc">Usa las marcas de la comunidad de SponsorBlock para saltar charlas, créditos y patrocinios en los videos musicales. Blazify pregunta con unos pocos caracteres de un código, así que el servidor nunca sabe qué estás escuchando.</string>
-    <string name="sponsorblock_categories">Qué saltar</string>
-    <string name="sponsorblock_non_music">Todo lo que no sea música</string>
-    <string name="sponsorblock_sponsor">Patrocinios</string>
-    <string name="sponsorblock_self_promotion">Autopromoción</string>
-    <string name="sponsorblock_intro">Intros</string>
-    <string name="sponsorblock_outro">Finales y créditos</string>
-    <string name="import_action">Importar</string>
-    <string name="open_playlist">Abrir lista</string>
-    <string name="import_spotify_link">Enlace de la lista de Spotify</string>
-    <string name="import_spotify_hint">Abre la lista en Spotify, toca Compartir y luego Copiar enlace. La lista tiene que ser pública.</string>
-    <string name="import_spotify_reading">Leyendo la lista…</string>
-    <string name="import_spotify_progress">Buscando la canción %1$d de %2$d…</string>
-    <string name="import_spotify_done">Se encontraron %1$d de %2$d canciones.</string>
-    <string name="import_spotify_missing">No encontrada: %1$s</string>
-    <string name="import_spotify_only_hundred">Spotify solo comparte las primeras 100 canciones de una lista, así que las demás no se importaron.</string>
-    <string name="import_spotify_failed">No se pudo leer esa lista. Revisa el enlace y que la lista sea pública.</string>
-    <string name="genres">Géneros</string>
-    <string name="all_genres">Todos los géneros</string>
-    <string name="fewer_genres">Menos géneros</string>
-    <string name="lyrics_sources">Fuentes</string>
-    <string name="home_for_you">Para ti</string>
-    <string name="queue_plays_next">%s suena a continuación</string>
-    <string name="repeat">Repetir</string>
-    <string name="copy_link_hint">Un enlace a esta canción en YouTube Music</string>
-    <string name="add_to_library_hint">Guárdala en tu biblioteca</string>
-    <string name="remove_from_library_hint">Quítala de tu biblioteca</string>
-    <string name="listen_together_song_hint">Escucha al mismo tiempo con amigos en una sala</string>
-    <string name="listen_together_host_not_allowed">Este servidor todavía no permite que Blazify cree salas. Aún puedes unirte a la sala de otra persona.</string>
-    <string name="block_artist">Bloquear a %1$s</string>
-    <string name="block_artist_hint">Sus canciones no aparecerán en sugerencias, radio, Inicio ni búsquedas</string>
-    <string name="unblock_artist">Desbloquear a %1$s</string>
-    <string name="unblock_artist_hint">Deja que sus canciones vuelvan a aparecer</string>
-    <string name="artist_blocked">No escucharás a %1$s a menos que lo elijas tú</string>
-    <string name="artist_unblocked">%1$s puede volver a aparecer</string>
-    <string name="blocked_artists">Artistas bloqueados</string>
-    <string name="blocked_artists_desc">Artistas que pediste no escuchar</string>
-    <string name="jump_to_playing">Ir a la que suena</string>
-    <string name="share_playlist">Compartir lista</string>
-    <string name="share_playlist_ways">Un enlace o un código para apuntar con la cámara</string>
-    <string name="share_playlist_hint">Cualquiera con Blazify puede abrirla y quedarse con la lista. Las canciones viajan dentro del enlace, no por ningún sitio web.</string>
-    <string name="shared_playlist_title">¿Guardar esta lista?</string>
-    <string name="shared_playlist_kept">Se guardaron %1$d de %2$d canciones</string>
-    <string name="shared_playlist_failed">No se pudo guardar esa lista</string>
-    <string name="share_playlist_trimmed">Un enlace admite %1$d canciones, así que quedan fuera las últimas %2$d.</string>
-    <string name="blocked_artists_empty">No hay artistas bloqueados. Elige Bloquear en el menú de un artista o de una canción.</string>
-    <string name="about_open_source">Libre y de código abierto bajo GPL-3.0</string>
-    <string name="player_design_video">Video Art</string>
-    <string name="video_on_mobile_title">Estás usando datos móviles</string>
-    <string name="video_on_mobile_desc">Los videos gastan muchos más datos que la portada, así que se muestra la portada. La canción sigue sonando igual.</string>
-    <string name="video_on_mobile_switch">Reproducir videos con datos móviles</string>
-    <string name="video_on_mobile_switch_desc">En el reproductor Video Art. Los videos gastan muchos más datos que la portada</string>
-    <string name="local_music_reason">Motivo: %1$s</string>
-    <plurals name="shared_playlist_body">
-        <item quantity="one">%1$s, una canción, compartida contigo.</item>
-        <item quantity="many">%1$s, %2$d canciones, compartidas contigo.</item>
-        <item quantity="other">%1$s, %2$d canciones, compartidas contigo.</item>
-    </plurals>
-    <string name="sync_lyrics_title">Sincronizar la letra</string>
-    <string name="sync_lyrics_menu_desc">Toca al ritmo de la canción para marcar el tiempo de cada línea</string>
-    <string name="sync_lyrics_hint">Toca cuando empiece cada línea</string>
-    <string name="sync_lyrics_tap">Tocar</string>
-    <string name="sync_lyrics_restart">Empezar de nuevo</string>
-    <string name="sync_lyrics_progress">%1$d de %2$d líneas</string>
-    <string name="sync_lyrics_done">Cada línea tiene su tiempo. Guarda para conservarlos.</string>
-    <string name="sync_lyrics_saved">Letra sincronizada</string>
-    <string name="sync_lyrics_other_song">Reproduce esta canción para sincronizar su letra</string>
-    <string name="sync_lyrics_leave">¿Salir sin guardar?</string>
-    <string name="sync_lyrics_leave_desc">Se perderán los tiempos que marcaste.</string>
-    <string name="sync_lyrics_leave_confirm">Salir</string>
-    <string name="queue_selection">Canciones seleccionadas</string>
-    <string name="japanese_dict_title">Diccionario de lectura japonesa</string>
-    <string name="japanese_dict_needed">Descárgalo para ver las letras japonesas en alfabeto latino (%1$d MB, una sola vez)</string>
-    <string name="japanese_dict_installed">Descargado. Las letras japonesas se pueden mostrar en alfabeto latino</string>
-    <string name="japanese_dict_downloading">Descargando… %1$d%%</string>
-    <string name="japanese_dict_failed">La descarga no terminó. Revisa tu conexión y vuelve a intentarlo</string>
-    <string name="japanese_dict_prompt">¿Mostrar las letras japonesas en alfabeto latino? Se descargarán %1$d MB una sola vez.</string>
-    <string name="japanese_dict_download">Descargar</string>
-    <string name="japanese_dict_not_now">Ahora no</string>
-    <string name="lastfm_own_key">Tu clave de API de Last.fm</string>
-    <string name="lastfm_own_key_set">Agregada</string>
-    <string name="lastfm_own_key_missing">Necesaria para poder iniciar sesión</string>
-    <string name="lastfm_own_key_explain">Esta versión de Blazify no incluye una clave de Last.fm. Crea una gratis en Last.fm en unos dos minutos y luego pega aquí la clave de API y el secreto compartido.</string>
-    <string name="lastfm_own_key_create">Crear una clave en Last.fm</string>
-    <string name="lastfm_api_key">Clave de API</string>
-    <string name="lastfm_shared_secret">Secreto compartido</string>
-    <string name="lastfm_own_key_invalid">Pega los dos valores, cada uno de 32 letras y números</string>
-    <string name="song_not_found">No se encontró la canción</string>
-    <string name="song_not_found_hint">Acerca el teléfono a la música, espera una parte con voz o una melodía clara y vuelve a intentarlo.</string>
-    <string name="finding_the_song">Buscando la canción…</string>
-    <string name="offline_mix">Guardadas en este teléfono</string>
-    <string name="offline_mix_empty">Sin conexión y todavía no hay canciones guardadas en este teléfono. Descarga canciones para escucharlas sin conexión.</string>
-    <string name="accounts_and_channels">Cuentas y canales</string>
-    <string name="accounts_restart_note">Blazify se reinicia con la que elijas y se cargan sus listas y su biblioteca. Tus descargas se conservan.</string>
-    <string name="accounts_channels_heading">Canales de esta cuenta</string>
-    <string name="accounts_other_heading">Otras cuentas</string>
-    <string name="accounts_add_another">Agregar otra cuenta</string>
-    <string name="accounts_remove">Quitar de este teléfono</string>
-    <string name="accounts_remove_title">¿Quitar %1$s de este teléfono?</string>
-    <string name="accounts_remove_text">Para volver a usar esta cuenta aquí, tendrás que iniciar sesión de nuevo. No cambia nada en la cuenta de Google.</string>
-    <string name="accounts_remove_confirm">Quitar</string>
-    <string name="accounts_choose_channel">Elige un canal</string>
-    <string name="accounts_choose_channel_note">Tus listas y tu biblioteca vienen del canal que elijas. Puedes cambiarlo después en tu cuenta.</string>
-    <string name="accounts_switching">Cambiando…</string>
-    <string name="accounts_expired">Se cerró la sesión de esa cuenta. Vuelve a agregarla para usarla.</string>
-    <string name="removed_song_from_queue">Se quitó \"%s\" de la cola</string>
-    <string name="downloading_tap_to_stop">Descargando… toca para detener</string>
-    <string name="stop_downloading_title">¿Detener la descarga?</string>
-    <string name="stop_downloading_text">Se detienen las canciones en espera o en descarga. Las que ya terminaron se quedan en tu teléfono.</string>
-    <string name="stop_downloading_confirm">Detener</string>
-    <string name="keep_downloading">Seguir descargando</string>
-    <string name="signing_in">Iniciando sesión…</string>
-    <string name="accounts_add_account">Agregar una cuenta</string>
-    <string name="accounts_sign_in_hint">Inicia sesión con Google para tus listas y tu biblioteca</string>
-    <string name="accounts_tap_to_manage">Tu cuenta, canales y sincronización</string>
-    <string name="update_card_title">Actualización disponible</string>
-    <string name="update_card_text">Blazify %1$s está listo para descargar</string>
-    <plurals name="accounts_more_saved">
-        <item quantity="one">Hay %1$d cuenta más en este teléfono</item>
-        <item quantity="other">Hay %1$d cuentas más en este teléfono</item>
-    </plurals>
-    <string name="mini_player_buttons">Botones</string>
-    <string name="mini_player_buttons_desc">Tres botones, de izquierda a derecha. Toca un lugar y luego lo que va ahí; si eliges uno que ya está en uso, los dos se intercambian.</string>
-    <string name="mini_player_buttons_reset">Restablecer</string>
-    <string name="festival_greeting_tihar">Feliz Tihar</string>
-    <string name="festival_greeting_diwali">Feliz Diwali</string>
-    <string name="festival_wish_lights">Luz, amor y música para ti y los tuyos</string>
-    <string name="festival_touches">Toques festivos</string>
-    <string name="festival_touches_desc">Un logo de Blazify festivo en las grandes fiestas de tu país. Tócalo para celebrar.</string>
-    <string name="festival_greeting_christmas">Feliz Navidad</string>
-    <string name="festival_greeting_new_year">Feliz Año Nuevo</string>
-    <string name="festival_greeting_music_day">Feliz Día Mundial de la Música</string>
-    <string name="festival_greeting_holi">Feliz Holi</string>
-    <string name="festival_greeting_dashain">Feliz Dashain</string>
-    <string name="festival_greeting_lunar_new_year">Feliz Año Nuevo Lunar</string>
-    <string name="festival_greeting_eid">Eid Mubarak</string>
-    <string name="festival_turn_off">Desactivar el modo festivo</string>
-    <string name="festival_wish_joy">Alegría, amor y música para ti y los tuyos</string>
-    <string name="festival_turned_off">El modo festivo está desactivado. Vuelve a activarlo en Aspecto › Inicio.</string>
-    <string name="artist_latest_release">Último lanzamiento</string>
-    <string name="artist_you_and">Tú y %1$s</string>
-    <string name="star_prompt_title_short">¿Te gusta Blazify?</string>
-    <string name="star_prompt_body_short">Una estrella en GitHub ayuda a que otros lo encuentren. Es gratis y sin anuncios.</string>
-    <string name="import_spotify_csv_tip">Para la lista completa, expórtala como archivo CSV (Exportify lo hace con tu propio inicio de sesión de Spotify) y luego usa Ajustes › Copia de seguridad y restauración › Importar una playlist CSV.</string>
-    <string name="import_playlist_any">Pega el enlace de una lista de Spotify, Apple Music, YouTube Music, JioSaavn, Deezer o Gaana.</string>
-    <string name="import_playlist_paste">Pegar el enlace</string>
-    <string name="import_playlist_how">En la otra app, abre la lista, toca Compartir y luego Copiar enlace. Tiene que ser pública.</string>
-    <string name="import_playlist_found">Enlace de %1$s. Toca Importar para traerla.</string>
-    <string name="import_playlist_unknown">Este no es un enlace de lista ni de álbum de ninguna de estas apps.</string>
-    <string name="import_playlist_checked">%1$d de %2$d revisadas</string>
-    <string name="import_playlist_cut">%1$s solo comparte las primeras %2$d canciones de esta lista, así que las demás no se importaron.</string>
-    <string name="import_playlist_other">Otras apps</string>
-    <string name="import_playlist_other_where">Exporta la lista como archivo CSV desde esa app (o con un sitio como TuneMyMusic) y luego usa Ajustes › Copia de seguridad y restauración › Importar una playlist CSV.</string>
-    <string name="import_playlist_other_desc">Tidal, Amazon Music y otras: exporta la lista como archivo CSV y elígela aquí</string>
-    <string name="festival_greeting_halloween">Feliz Halloween</string>
-    <string name="star_prompt_already">Ya le di una estrella</string>
-    <string name="update_prompt_title">Ya llegó Blazify %s</string>
-    <string name="update_prompt_body">Las novedades y correcciones están listas. Tu música y tu biblioteca se quedan tal como están.</string>
-    <string name="update_prompt_update">Actualizar</string>
-    <string name="spatial_sound">Sonido 3D</string>
-    <string name="spatial_sound_off">Apagado</string>
-    <string name="spatial_sound_surround">Envolvente</string>
-    <string name="spatial_sound_orbit">8D</string>
-    <string name="spatial_sound_desc_off">Apagado. Envolvente coloca la canción a tu alrededor; 8D la hace girar alrededor de tu cabeza. Mejor con audífonos</string>
-    <string name="spatial_sound_desc_surround">Envolvente: la canción sale de bocinas a tu alrededor, con su amplitud y la sala detrás</string>
-    <string name="spatial_sound_desc_orbit">8D: la canción gira despacio alrededor de tu cabeza</string>
-    <string name="search_offline">Buscar canciones en este teléfono…</string>
-    <string name="search_offline_notice">Sin conexión. Se muestran las canciones que se pueden escuchar sin conexión: descargadas, en caché y en este dispositivo.</string>
-    <string name="offline_home_group">Inicio sin conexión</string>
-    <string name="offline_home_cached">Canciones en caché</string>
-    <string name="offline_home_cached_desc">Canciones guardadas completas en la caché de canciones después de reproducirlas</string>
-    <string name="offline_home_downloaded">Canciones descargadas</string>
-    <string name="offline_home_downloaded_desc">Las canciones que descargaste</string>
-    <string name="offline_home_device">Canciones en este dispositivo</string>
-    <string name="offline_home_device_desc">Tus propios archivos de música en este teléfono</string>
-    <string name="whats_new">Novedades</string>
-    <string name="hint_whats_new">Las nuevas funciones, cada una con una breve demostración</string>
-    <string name="whats_new_title">Novedades de %1$s</string>
-    <string name="whats_new_section_new">Nuevo en esta versión</string>
-    <string name="whats_new_section_core">Lo que Blazify puede hacer</string>
-    <string name="whats_new_see_all">Ver todas las funciones</string>
-    <string name="whats_new_see_fewer">Ver menos</string>
-    <string name="whats_new_release_notes">Notas completas de la versión</string>
-    <string name="whats_new_skip">Omitir</string>
-    <string name="whats_new_see_more">Ver más</string>
-    <string name="whats_new_kind_new">Nuevo</string>
-    <string name="whats_new_kind_improved">Mejorado</string>
-    <string name="whats_new_kind_fixed">Corregido</string>
-    <string name="whats_new_card_position">%1$d de %2$d</string>
-    <string name="whats_new_lyric_video_title">Letras <annotation type="accent">en video</annotation></string>
-    <string name="whats_new_lyric_video_desc">Haz un video con la letra: elige la parte y luego da estilo a las palabras o ponlas sobre tus fotos. Toca las palabras para moverlas o cambiar su tamaño.</string>
-    <string name="whats_new_android_auto_title">Mejor en el <annotation type="accent">auto</annotation></string>
-    <string name="whats_new_android_auto_desc">Android Auto se abre en Para ti, muestra tus canciones, álbumes y artistas con portadas y carga al instante. Ya no se queda cargando en algunos teléfonos.</string>
-    <string name="whats_new_wrapped_title">Tu año, <annotation type="accent">Wrapped</annotation></string>
-    <string name="whats_new_wrapped_desc">Tus canciones favoritas suenan como una sola mezcla fluida y cada página se mueve al ritmo. Ábrelo desde la tarjeta de Inicio.</string>
-    <string name="whats_new_year_video_title">Tu año <annotation type="accent">en video</annotation></string>
-    <string name="whats_new_year_video_desc">30 segundos de tus cinco favoritas con su sonido y letra reales. Compártelo desde la tarjeta de saludo.</string>
-    <string name="whats_new_together_page_title">Un nuevo <annotation type="accent">Blaze Together</annotation></string>
-    <string name="whats_new_together_page_desc">Organiza o únete con un solo interruptor, pega un código o enlace y ve de un vistazo quién está escuchando.</string>
-    <string name="whats_new_languages_title"><annotation type="accent">18 idiomas más</annotation></string>
-    <string name="whats_new_languages_desc">Todas las pantallas ahora en sueco, finlandés, noruego, tamil, telugu, malayalam, panyabí, persa, malayo y más.</string>
-    <string name="whats_new_report_title">Reportes que <annotation type="accent">se explican solos</annotation></string>
-    <string name="whats_new_report_desc">Un toque dice qué falló, y el reporte lleva lo necesario para arreglarlo, nada privado.</string>
-    <string name="whats_new_fewer_stops_title"><annotation type="accent">Menos cortes</annotation>, más música</string>
-    <string name="whats_new_fewer_stops_desc">Las descargas conservan sus portadas sin conexión, las copias dañadas se vuelven a descargar y los toques rápidos ya no detienen la canción.</string>
-    <string name="whats_new_spatial_sound_title">El <annotation type="accent">sonido 3D</annotation> mueve la canción a tu alrededor</string>
-    <string name="whats_new_spatial_sound_desc">Envolvente la coloca en bocinas a tu alrededor; 8D gira alrededor de tu cabeza. Está en la configuración del reproductor.</string>
-    <string name="whats_new_offline_search_title">La <annotation type="accent">búsqueda</annotation> funciona sin conexión</string>
-    <string name="whats_new_offline_search_desc">Encuentra tus canciones descargadas, en caché y locales por título, artista o álbum.</string>
-    <string name="whats_new_trending_title"><annotation type="accent">Tendencia</annotation> se adapta a tu país</string>
-    <string name="whats_new_trending_desc">La lista de éxitos y una nueva sección en Inicio muestran lo que es popular donde vives.</string>
-    <string name="whats_new_keeps_playing_title">Lo siguiente <annotation type="accent">va con tu estado de ánimo</annotation></string>
-    <string name="whats_new_keeps_playing_desc">Después de una canción de Inicio vienen más en su idioma y estilo, y la música sigue sonando cuando termina una lista.</string>
-    <string name="whats_new_video_art_finder_title"><annotation type="accent">Video Art</annotation> encuentra el video musical real</string>
-    <string name="whats_new_video_art_finder_desc">Se acabaron los covers, las versiones en vivo y los videos con letra cuando existe el video oficial de la canción.</string>
-    <string name="whats_new_accounts_title"><annotation type="accent">Cambia de cuenta</annotation> con un toque</string>
-    <string name="whats_new_accounts_desc">Las cuentas de Google con las que inicias sesión se guardan para que puedas pasar de una a otra.</string>
-    <string name="whats_new_queue_swipe_title"><annotation type="accent">Desliza a la derecha</annotation> para reproducir una canción a continuación</string>
-    <string name="whats_new_queue_swipe_desc">La cola ya no tiene bloqueo: arrastra para reordenar y desliza a la izquierda para quitar.</string>
-    <string name="whats_new_recognition_wave_title">La <annotation type="accent">identificación de canciones</annotation> escucha con una onda de sonido</string>
-    <string name="whats_new_recognition_wave_desc">Muestra cuándo está escuchando y buscando, con consejos cuando no encuentra una canción.</string>
-    <string name="whats_new_core_downloads_title"><annotation type="accent">Descarga</annotation> canciones para escucharlas sin conexión</string>
-    <string name="whats_new_core_downloads_desc">Toca la flecha de una canción, un álbum o una playlist, y se escuchará sin conexión.</string>
-    <string name="whats_new_core_lyrics_title">Las <annotation type="accent">letras sincronizadas</annotation> se iluminan palabra por palabra</string>
-    <string name="whats_new_core_lyrics_desc">Con traducción y romanización, de las fuentes que elijas.</string>
-    <string name="whats_new_core_player_designs_title"><annotation type="accent">Siete diseños de reproductor</annotation> para elegir</string>
-    <string name="whats_new_core_player_designs_desc">Clásico, Anillo, Portada completa, Vinilo, Casete, Radio y Video Art, con los colores de la canción.</string>
-    <string name="whats_new_core_equalizer_title">Un <annotation type="accent">ecualizador de 10 bandas</annotation> con preajustes</string>
-    <string name="whats_new_core_equalizer_desc">Arrastra cada banda, elige un preajuste o importa un perfil de AutoEQ para tus audífonos.</string>
-    <string name="whats_new_core_sleep_timer_title">El <annotation type="accent">temporizador de apagado</annotation> detiene la música por ti</string>
-    <string name="whats_new_core_sleep_timer_desc">Toca la luna en el reproductor y elige los minutos, o detenla al final de la canción.</string>
-    <string name="whats_new_core_together_title"><annotation type="accent">Blaze Together</annotation> suena sincronizado con tus amigos</string>
-    <string name="whats_new_core_together_desc">Comparte un código de sala y todos escuchan la misma canción en el mismo momento.</string>
-    <string name="whats_new_core_recognition_title"><annotation type="accent">Identifica</annotation> la canción que suena a tu alrededor</string>
-    <string name="whats_new_core_recognition_desc">Toca la onda de sonido en la barra de búsqueda y Blazify te dice qué canción es.</string>
-    <string name="whats_new_core_local_music_title"><annotation type="accent">Tu propia música</annotation> junto al streaming</string>
-    <string name="whats_new_core_local_music_desc">Los archivos de música de tu teléfono comparten la misma biblioteca, cola y reproductor.</string>
-    <string name="whats_new_core_look_and_feel_title"><annotation type="accent">Aspecto</annotation> cambia el estilo de la app</string>
-    <string name="whats_new_core_look_and_feel_desc">Tema, reproductor, mini reproductor, letras e Inicio, con vista previa en vivo mientras ajustas.</string>
-    <string name="whats_new_core_video_art_title"><annotation type="accent">Video Art</annotation> reproduce el video musical</string>
-    <string name="whats_new_core_video_art_desc">El video oficial de la canción se ve detrás del reproductor, silenciado y sincronizado.</string>
-    <string name="whats_new_core_cast_title"><annotation type="accent">Transmite</annotation> a tu TV</string>
-    <string name="whats_new_core_cast_desc">Envía la música a un Chromecast o Google TV desde el reproductor.</string>
-    <string name="player_design_radio">Radio</string>
-    <string name="whats_new_radio_player_title">Un <annotation type="accent">radio antiguo</annotation> reproduce tus canciones</string>
-    <string name="whats_new_radio_player_desc">Un nuevo diseño de reproductor: la portada en su ventana, una aguja del dial que sigue la canción, una perilla para reproducir y pausar y otra para el volumen.</string>
-    <string name="whats_new_import_title">Trae tus listas desde <annotation type="accent">cualquier app</annotation></string>
-    <string name="whats_new_import_desc">Pega un enlace de Spotify, Apple Music, YouTube Music, JioSaavn, Deezer o Gaana. Blazify reconoce la app y encuentra cada canción.</string>
-    <string name="together_tagline">Escucha la misma canción en el mismo momento que tus amigos, estén donde estén.</string>
-    <string name="together_your_name">Tu nombre</string>
-    <string name="together_name_hint">Tus amigos verán este nombre en la sala</string>
-    <string name="together_start_room">Crear sala</string>
-    <string name="together_code_hint">Código de 8 letras del anfitrión</string>
-    <string name="together_host_hint">Tú eliges la música. Obtienes un código, un enlace y un código QR para compartir.</string>
-    <string name="together_join_hint">Pídele al anfitrión su código o abre el enlace de invitación que te envió.</string>
-    <string name="together_paste">Pegar</string>
-    <string name="together_how_title">Cómo funcionan las salas</string>
-    <string name="together_how_sync_title">Siempre sincronizados</string>
-    <string name="together_how_sync_desc">Todos escuchan el mismo segundo de la misma canción. La reproducción, las pausas y los saltos siguen al anfitrión.</string>
-    <string name="together_how_invite_title">Invita como quieras</string>
-    <string name="together_how_invite_desc">Comparte el código, un enlace o un código QR. El anfitrión deja entrar a cada invitado, o a todos automáticamente desde la configuración.</string>
-    <string name="together_how_suggest_title">Todos agregan canciones</string>
-    <string name="together_how_suggest_desc">Los invitados sugieren canciones desde el menú de cualquier canción y el anfitrión decide qué entra en la cola.</string>
-    <string name="together_how_free_title">Gratis y sin cuenta</string>
-    <string name="together_how_free_desc">Solo elige un nombre. Sin iniciar sesión y sin pagar nada.</string>
-    <string name="together_listeners">Oyentes · %d</string>
-    <string name="together_away">Ausente</string>
-    <string name="together_manage_hint">Toca a un oyente para administrarlo</string>
-    <string name="together_now_playing">Reproduciendo ahora</string>
-    <string name="together_playing">Reproduciendo</string>
-    <string name="together_paused">En pausa</string>
-    <string name="together_nothing_playing">Todavía no suena nada</string>
-    <string name="together_nothing_playing_host">Reproduce cualquier canción y todos en la sala la escucharán.</string>
-    <string name="together_nothing_playing_guest">El anfitrión todavía no eligió una canción.</string>
-    <string name="together_up_next">%d a continuación</string>
-    <string name="together_suggested_by">Sugerida por %s</string>
-    <string name="together_share_invite">Compartir</string>
-    <string name="together_invite_text">Escucha conmigo en Blazify. Sala %1$s: %2$s</string>
-    <string name="together_qr">Código QR</string>
-    <string name="together_scan_to_join">Escanea para unirte</string>
-    <string name="together_scan_desc">Apunta la cámara de un celular a este código para abrir la invitación.</string>
-    <string name="wrapped_msg_1_tease">Ojalá no te decepcione...</string>
-    <string name="wrapped_msg_1_reveal">Son **%d minutos**. ¿Apenas calentando?</string>
-    <string name="wrapped_msg_2_tease">Probando el agua, ¿eh?</string>
-    <string name="wrapped_msg_2_reveal">**%d minutos** es un chapuzón rápido en el océano musical.</string>
-    <string name="wrapped_msg_3_tease">¿Año ocupado?</string>
-    <string name="wrapped_msg_3_reveal">**%d minutos**: corto, dulce y al grano.</string>
-    <string name="wrapped_msg_4_tease">Dicen que el silencio es oro...</string>
-    <string name="wrapped_msg_4_reveal">Pero tú preferiste **%d minutos** de ruido.</string>
-    <string name="wrapped_msg_5_tease">Parece que descubriste Blazify hace poco...</string>
-    <string name="wrapped_msg_5_reveal">Y le dedicaste **%d minutos** a la música.</string>
-    <string name="wrapped_msg_6_tease">Tienes vida más allá de la música.</string>
-    <string name="wrapped_msg_6_reveal">**%d minutos** es un equilibrio sano. Lo respetamos.</string>
-    <string name="wrapped_msg_7_tease">Ni muy bajito, ni muy fuerte.</string>
-    <string name="wrapped_msg_7_reveal">La dosis justa de buena vibra durante **%d minutos**.</string>
-    <string name="wrapped_msg_8_tease">Una parada casual en tu camino.</string>
-    <string name="wrapped_msg_8_reveal">Gracias por pasar **%d minutos** por aquí.</string>
-    <string name="wrapped_msg_9_tease">Definitivamente, lo tuyo es la música.</string>
-    <string name="wrapped_msg_9_reveal">**%d minutos** son una gran banda sonora para tu año.</string>
-    <string name="wrapped_msg_10_tease">Te vimos bastante por aquí.</string>
-    <string name="wrapped_msg_10_reveal">Siempre poniendo el ambiente durante **%d minutos**.</string>
-    <string name="wrapped_msg_11_tease">Tus viajes diarios deben ser divertidos.</string>
-    <string name="wrapped_msg_11_reveal">**%d minutos** de melodías.</string>
-    <string name="wrapped_msg_12_tease">Constante. Confiable. Rítmico.</string>
-    <string name="wrapped_msg_12_reveal">Sabes lo que te gusta, durante **%d minutos**.</string>
-    <string name="wrapped_msg_13_tease">¿Alguna vez te quitas los audífonos?</string>
-    <string name="wrapped_msg_13_reveal">**%d minutos** dicen que la música es tu oxígeno.</string>
-    <string name="wrapped_msg_14_tease">Tu batería está pidiendo piedad.</string>
-    <string name="wrapped_msg_14_reveal">Pero tus oídos aman esos **%d minutos**.</string>
-    <string name="wrapped_msg_15_tease">Energía de protagonista detectada.</string>
-    <string name="wrapped_msg_15_reveal">Tu vida fue una película durante **%d minutos**.</string>
-    <string name="wrapped_msg_16_tease">Caminando, trabajando, durmiendo...</string>
-    <string name="wrapped_msg_16_reveal">Siempre había una canción sonando en esos **%d minutos**.</string>
-    <string name="wrapped_msg_17_tease">¿Estás... bien?</string>
-    <string name="wrapped_msg_17_reveal">Literalmente viviste aquí durante **%d minutos**.</string>
-    <string name="wrapped_msg_18_tease">Nos preocupan tus tímpanos.</string>
-    <string name="wrapped_msg_18_reveal">Nivel top 1%%. **%d minutos** es legendario.</string>
-    <string name="wrapped_msg_19_tease">El silencio te da miedo, ¿verdad?</string>
-    <string name="wrapped_msg_19_reveal">Un muro de sonido todo el año: **%d minutos**.</string>
-    <string name="wrapped_msg_20_tease">Probador de estrés certificado.</string>
-    <string name="wrapped_msg_20_reveal">Pusiste a nuestros servidores a hacer horas extra durante **%d minutos**.</string>
-    <string name="wrapped_msg_fallback_tease">¡Parece que perdimos la cuenta!</string>
-    <string name="wrapped_msg_fallback_reveal">Pero seguro escuchaste **%d minutos** de música.</string>
-    <string name="report_problem_what">¿Qué falla?</string>
-    <string name="report_kind_no_sound">Sin sonido</string>
-    <string name="report_kind_wont_play">Las canciones no se reproducen</string>
-    <string name="report_kind_stops">Se detiene o salta sola</string>
-    <string name="report_kind_crash">La app se cierra o se congela</string>
-    <string name="report_kind_other">Otra cosa</string>
-    <string name="report_problem_show">Ver todo lo que se envía</string>
-    <string name="report_problem_hide">Ocultar los detalles</string>
-    <string name="report_problem_copied">Reporte copiado. Pégalo en tu mensaje, no hace falta nada más.</string>
-    <string name="report_problem_paste_in_issue">Reporte copiado. Pégalo en el cuadro de descripción.</string>
-    <string name="whats_new_any_lyrics_title">Un video con <annotation type="accent">cualquier letra</annotation></string>
-    <string name="whats_new_any_lyrics_desc">Las letras sin sincronizar, como las de la mayoría de canciones en nepalí e hindi, también pueden ser un video. Mueve la parte hasta que las palabras coincidan con el canto.</string>
-    <string name="whats_new_wrapped_button_title"><annotation type="accent">Wrapped</annotation> a un toque</string>
-    <string name="whats_new_wrapped_button_desc">El botón Wrapped de la tarjeta de saludo abre tu año, y cerrar la tarjeta de Wrapped ahora pide confirmación.</string>
-    <string name="whats_new_report_language_title">Reporta un problema <annotation type="accent">en tu idioma</annotation></string>
-    <string name="whats_new_report_language_desc">Qué salió mal y qué se envía ya está en 59 idiomas.</string>
-    <string name="whats_new_long_words_title">La biblioteca admite <annotation type="accent">palabras largas</annotation></string>
-    <string name="whats_new_long_words_desc">En ruso y otros idiomas con palabras largas, el botón Importar se acorta para caber y los títulos ya no se cortan a mitad de palabra.</string>
 </resources>

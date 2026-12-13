@@ -1,6 +1,5 @@
 /**
  * Blazify Project (C) 2026
- * Metrolist Project (C) 2026
  * Licensed under GPL-3.0 | See NOTICE for contributors
  */
 
@@ -12,11 +11,17 @@ import androidx.media3.common.PlaybackException
 import com.blazify.innertube.NewPipeExtractor
 import com.blazify.innertube.YouTube
 import com.blazify.innertube.models.YouTubeClient
+import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_CREATOR
+import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_43_32
+import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_61_48
 import com.blazify.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
 import com.blazify.innertube.models.YouTubeClient.Companion.IOS
-import com.blazify.innertube.models.YouTubeClient.Companion.IOS_PRODUCER
-import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY
+import com.blazify.innertube.models.YouTubeClient.Companion.IPADOS
+import com.blazify.innertube.models.YouTubeClient.Companion.MOBILE
+import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5
+import com.blazify.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY_EMBEDDED_PLAYER
 import com.blazify.innertube.models.YouTubeClient.Companion.VISIONOS
+import com.blazify.innertube.models.YouTubeClient.Companion.WEB
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_CREATOR
 import com.blazify.innertube.models.YouTubeClient.Companion.WEB_REMIX
 import com.blazify.innertube.models.response.PlayerResponse
@@ -32,10 +37,7 @@ import com.blazify.music.utils.potoken.PoTokenResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
@@ -44,31 +46,6 @@ import timber.log.Timber
 object YTPlayerUtils {
     private const val logTag = "YTPlayerUtils"
     private const val TAG = "YTPlayerUtils"
-
-    /**
-     * One connection pool for the stream test and the player.
-     *
-     * The test opens a connection to the server that holds the song, and a moment later the
-     * player asked the same server for the same file over a connection of its own — a second
-     * set of handshakes between the tap and the first sound. Sharing the pool lets the player
-     * take the connection the test left open. A connection is only shared when everything about
-     * it matches, which is why both start from this one client, proxy sign-in included.
-     */
-    private val streamPool = okhttp3.ConnectionPool()
-
-    private val proxySignIn = okhttp3.Authenticator { _, response ->
-        YouTube.proxyAuth?.let { auth ->
-            response.request.newBuilder().header("Proxy-Authorization", auth).build()
-        } ?: response.request
-    }
-
-    /** The base for every client that fetches songs: the shared pool, the proxy and its sign-in. */
-    fun streamClientBase(): OkHttpClient =
-        OkHttpClient.Builder()
-            .connectionPool(streamPool)
-            .proxy(YouTube.proxy)
-            .proxyAuthenticator(proxySignIn)
-            .build()
 
     /**
      * Deliberately impatient.
@@ -80,17 +57,11 @@ object YTPlayerUtils {
      * a cipher the app cannot currently extract and is refused every time.
      * Four seconds is longer than a working address has ever needed.
      */
-    private val httpClient = streamClientBase().newBuilder()
+    private val httpClient = OkHttpClient.Builder()
+        .proxy(YouTube.proxy)
         .connectTimeout(4, java.util.concurrent.TimeUnit.SECONDS)
         .readTimeout(4, java.util.concurrent.TimeUnit.SECONDS)
         .callTimeout(6, java.util.concurrent.TimeUnit.SECONDS)
-        .build()
-
-    // The 360p file's first read from the middle often takes YouTube several seconds (then 30 ms
-    // on a repeat), so its test is given longer: at 4 s it failed seven times in thirteen.
-    private val slowTestClient = httpClient.newBuilder()
-        .readTimeout(12, java.util.concurrent.TimeUnit.SECONDS)
-        .callTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
         .build()
 
     private val poTokenGenerator = PoTokenGenerator()
@@ -143,51 +114,10 @@ object YTPlayerUtils {
 
     private const val TRUSTED_UNTIL_KEY = "main_client_trusted_until"
 
-    /**
-     * The other client that last played a song, kept for a few hours and across restarts.
-     *
-     * When the main client is refused, every song used to walk the same list again — clients
-     * that ask to prove we are not a bot, one that is no longer supported — before reaching the
-     * one that works, a second or more each, every time. The one that worked is asked first now.
-     * Kept as name and version, since two clients can share a name.
-     */
-    @Volatile
-    private var preferredFallback: String? = null
-
-    @Volatile
-    private var preferredFallbackAt: Long = 0
-
-    private const val PREFERRED_FALLBACK_KEY = "preferred_fallback"
-    private const val PREFERRED_FALLBACK_AT_KEY = "preferred_fallback_at"
-    private const val PREFERRED_FALLBACK_MS = 6 * 60 * 60 * 1000L
-
-    private fun clientKey(client: YouTubeClient) = "${client.clientName}/${client.clientVersion}"
-
-    private fun notePreferredFallback(client: YouTubeClient) {
-        // The last resort stays last: a song it saved must not make it the first one asked.
-        if (client.progressiveOnly) return
-        val key = clientKey(client)
-        val now = System.currentTimeMillis()
-        if (key == preferredFallback && now - preferredFallbackAt < PREFERRED_FALLBACK_MS / 2) return
-        preferredFallback = key
-        preferredFallbackAt = now
-        streamHealth?.edit()?.putString(PREFERRED_FALLBACK_KEY, key)?.putLong(PREFERRED_FALLBACK_AT_KEY, now)?.apply()
-        Timber.tag(TAG).i("${client.clientName} ${client.clientVersion} played a song: it is asked first among the other clients for now")
-    }
-
-    /** The place in [STREAM_FALLBACK_CLIENTS] of the client that last worked, if still recent. */
-    private fun preferredFallbackIndex(): Int? {
-        val key = preferredFallback ?: return null
-        if (System.currentTimeMillis() - preferredFallbackAt > PREFERRED_FALLBACK_MS) return null
-        return STREAM_FALLBACK_CLIENTS.indexOfFirst { clientKey(it) == key }.takeIf { it >= 0 }
-    }
-
     fun initialize(context: android.content.Context) {
         val prefs = context.getSharedPreferences("stream_health", android.content.Context.MODE_PRIVATE)
         streamHealth = prefs
         mainClientTrustedUntil = prefs.getLong(TRUSTED_UNTIL_KEY, 0L)
-        preferredFallback = prefs.getString(PREFERRED_FALLBACK_KEY, null)
-        preferredFallbackAt = prefs.getLong(PREFERRED_FALLBACK_AT_KEY, 0L)
     }
 
     private fun mainClientTrusted() = System.currentTimeMillis() < mainClientTrustedUntil
@@ -240,29 +170,6 @@ object YTPlayerUtils {
         Timber.tag(logTag).d("Main client refused a stream — resting it for five minutes")
     }
 
-    /** The name of the client whose streams [noteMainClientCutOff] is about. */
-    val mainClientName: String get() = MAIN_CLIENT.clientName
-
-    /**
-     * Until when the main client is left out because one of its streams was refused part way
-     * through a song.
-     *
-     * That is the token failing rather than a link growing old: the same thing happens to the
-     * next song, and the one after. Five minutes' rest put the listener back on it for the
-     * first song after, to stop thirty seconds in again, so it rests for half an hour.
-     */
-    @Volatile
-    private var mainClientCutOffUntil: Long = 0
-
-    private const val MAIN_CLIENT_CUT_OFF_MS = 30 * 60 * 1000L
-
-    /** A stream from the main client was refused while it played: use the others for a while. */
-    fun noteMainClientCutOff() {
-        mainClientCutOffUntil = System.currentTimeMillis() + MAIN_CLIENT_CUT_OFF_MS
-        setMainClientTrustedUntil(0L)
-        Timber.tag(TAG).w("${MAIN_CLIENT.clientName} stream refused while playing: using the other clients for half an hour")
-    }
-
     /**
      * When working out the signature last failed.
      *
@@ -284,8 +191,7 @@ object YTPlayerUtils {
             System.currentTimeMillis() - cipherFailedAt < MAIN_CLIENT_REST_MS
 
     private fun mainClientRefusing(): Boolean =
-        System.currentTimeMillis() < mainClientCutOffUntil ||
-            mainClientRefusedAt > 0 &&
+        mainClientRefusedAt > 0 &&
             System.currentTimeMillis() - mainClientRefusedAt < MAIN_CLIENT_REST_MS
 
     // Fire-and-forget scope for the cipher config self-heal triggered when a cipher client fails
@@ -298,32 +204,23 @@ object YTPlayerUtils {
 
     private val MAIN_CLIENT: YouTubeClient = WEB_REMIX
 
-    // In order:
-    // - VISIONOS: whole songs at full quality with no token and no cipher, signed in or out.
-    // - WEB_CREATOR: signed-in only, full quality, and it plays age-restricted songs. Skipped when
-    //   signed out.
-    // - TVHTML5_SIMPLY: signed out too, full quality, with both browser tokens. Not for explicit
-    //   or age-restricted songs.
-    // - IOS_PRODUCER: the last resort, a 360p file whose sound is lower quality, for when every
-    //   other source has failed. It is never remembered as the preferred source, never cached
-    //   in place of the full song and never downloaded.
-    // Only sources that played whole songs when tried alone are listed (2026-12-11). Left out:
-    // the older TVHTML5 (no usable sound any more); visionOS 1.02 (on a freshly installed app it
-    // was refused part of the time: one song in eight stopped after half a minute and songs
-    // fetched ahead were turned away); a Samsung TV version (not yet tried with an account).
-    //
-    // Taken out 2026-12-11 after each was tried alone on fresh songs (Android 17, signed out),
-    // as every dead client cost a round trip on each song that reached it:
-    // ANDROID_VR (1.43.32, 1.61.48 and no-auth) "Sign in to confirm you're not a bot";
-    // TVHTML5_SIMPLY_EMBEDDED_PLAYER "YouTube is no longer supported in this application or
-    // device"; WEB "The page needs to be reloaded"; MOBILE answered with no stream address;
-    // IOS, IPADOS and ANDROID_CREATOR were already switched off for everyone. Metrolist's client
-    // catalog marks the same ones broken.
+    // VISIONOS first (its CDN URL has no spc throttle gate, so it streams whole songs with no
+    // poToken/cipher — the most reliable fallback), then WEB_CREATOR, TVHTML5, the ANDROID_VR
+    // variants, then TVHTML5_SIMPLY_EMBEDDED_PLAYER (login-free, bypasses age-restriction for
+    // logged-out users), then the spc-gated IOS/IPADOS as last-ditch attempts.
     private val STREAM_FALLBACK_CLIENTS: Array<YouTubeClient> = arrayOf(
         VISIONOS,
         WEB_CREATOR,
-        TVHTML5_SIMPLY,
-        IOS_PRODUCER,
+        TVHTML5,
+        ANDROID_VR_1_43_32,
+        ANDROID_VR_1_61_48,
+        TVHTML5_SIMPLY_EMBEDDED_PLAYER,
+        IOS,
+        IPADOS,
+        ANDROID_CREATOR,
+        ANDROID_VR_NO_AUTH,
+        MOBILE,
+        WEB,
     )
 
     /** Client names disabled by the user in Settings → Stream sources. Updated reactively by MusicService. */
@@ -408,11 +305,6 @@ object YTPlayerUtils {
         val streamClient: String = "unknown",
         /** A broadcast that is on air: the stream URL is a playlist of segments, not a file. */
         val isLive: Boolean = false,
-        /**
-         * The last-resort progressive file (360p picture with lower-quality sound): played, but
-         * never kept as the song's cached copy, download or stored format.
-         */
-        val isProgressive: Boolean = false,
     )
 
     /**
@@ -542,7 +434,7 @@ object YTPlayerUtils {
             unavailableSongs.remove(videoId)
         }
 
-        val first = resolveWithHeadStart(videoId, playlistId, audioQuality, connectivityManager)
+        val first = resolveForPlayback(videoId, playlistId, audioQuality, connectivityManager)
         if (first.isSuccess) return first
         // A fresh identity does not change what YouTube will play in this country.
         if (isSongUnavailable(first.exceptionOrNull())) return first
@@ -551,97 +443,12 @@ object YTPlayerUtils {
         return resolveForPlayback(videoId, playlistId, audioQuality, connectivityManager)
     }
 
-    /** How long the usual way gets before a client that needs no token is asked as well. */
-    private const val HEAD_START_MS = 1_200L
-
-    /**
-     * The usual way, with a second one started beside it when the first is slow.
-     *
-     * A song with the app already running resolves in well under a second. Started from cold —
-     * a shared link, the notification, a car — the main client first waits for its token, which
-     * is seconds of browser work, and measured on a phone the first sound came seven to fourteen
-     * seconds after the tap. So when the usual way has not answered within [HEAD_START_MS], one
-     * client that needs no token is asked too, and whichever brings a stream that passes its test
-     * first is played. The usual way is never skipped and, on a warm start, never joined.
-     */
-    private suspend fun resolveWithHeadStart(
-        videoId: String,
-        playlistId: String?,
-        audioQuality: AudioQuality,
-        connectivityManager: ConnectivityManager,
-    ): Result<PlaybackData> = coroutineScope {
-        val usual = async(Dispatchers.IO) { resolveForPlayback(videoId, playlistId, audioQuality, connectivityManager) }
-        val quickClient = quickClient() ?: return@coroutineScope usual.await()
-        withTimeoutOrNull(HEAD_START_MS) { usual.await() }?.let { return@coroutineScope it }
-
-        Timber.tag(TAG).i("$videoId is slow to resolve: asking ${quickClient.clientName} ${quickClient.clientVersion} as well")
-        val quick = async(Dispatchers.IO) { resolveQuick(videoId, playlistId, quickClient, audioQuality, connectivityManager) }
-        val firstDone = select<Pair<String, Result<PlaybackData>>> {
-            usual.onAwait { "usual" to it }
-            quick.onAwait { "quick" to it }
-        }
-        val result =
-            if (firstDone.second.isSuccess) {
-                firstDone
-            } else if (firstDone.first == "usual") {
-                "quick" to quick.await().let { if (it.isSuccess) it else firstDone.second }
-            } else {
-                "usual" to usual.await()
-            }
-        // The other is no longer wanted. The usual way may be inside the token's browser work,
-        // which finishes on its own and leaves the token warm for the next song.
-        if (result.first == "quick") usual.cancel() else quick.cancel()
-        if (result.first == "quick" && result.second.isSuccess) {
-            Timber.tag(TAG).i("Playback: client=${quickClient.clientName} (asked beside the usual way), videoId=$videoId")
-            notePreferredFallback(quickClient)
-        }
-        result.second
-    }
-
-    /**
-     * The client asked beside the usual way: the one that last worked, or else the first in the
-     * list, as long as it needs no token, no sign-in and no deciphering, and is switched on.
-     */
-    private fun quickClient(): YouTubeClient? {
-        fun usable(c: YouTubeClient) =
-            !c.useWebPoTokens && !c.loginRequired && !c.useSignatureTimestamp && !c.progressiveOnly &&
-                c.clientName !in disabledStreamClients &&
-                c.clientName !in listOf("WEB", "WEB_REMIX", "WEB_CREATOR", "TVHTML5")
-        preferredFallbackIndex()?.let { STREAM_FALLBACK_CLIENTS[it] }?.takeIf(::usable)?.let { return it }
-        return STREAM_FALLBACK_CLIENTS.firstOrNull(::usable)
-    }
-
-    /** One client, its stream tested before it is handed over; anything unusual is left to the usual way. */
-    private suspend fun resolveQuick(
-        videoId: String,
-        playlistId: String?,
-        client: YouTubeClient,
-        audioQuality: AudioQuality,
-        connectivityManager: ConnectivityManager,
-    ): Result<PlaybackData> = runCatching {
-        val response = YouTube.player(videoId, playlistId, client, null, null).getOrThrow()
-        check(response.playabilityStatus.status == "OK") { "${client.clientName}: ${response.playabilityStatus.reason}" }
-        check(response.videoDetails?.isLive != true) { "a live broadcast" }
-        val format = checkNotNull(findFormat(response, audioQuality, connectivityManager)) { "no format" }
-        val url = checkNotNull(format.url) { "no direct address" }
-        check(validateStatus(url, format.contentLength)) { "stream refused" }
-        PlaybackData(
-            audioConfig = response.playerConfig?.audioConfig,
-            videoDetails = response.videoDetails,
-            playbackTracking = response.playbackTracking,
-            format = format,
-            streamUrl = url,
-            streamExpiresInSeconds = checkNotNull(response.streamingData?.expiresInSeconds) { "no expiry" },
-            streamClient = client.clientName,
-        )
-    }.onFailure { Timber.tag(logTag).d("Quick ${client.clientName}: ${it.message}") }
-
     private suspend fun resolveForPlayback(
         videoId: String,
         playlistId: String? = null,
         audioQuality: AudioQuality,
         connectivityManager: ConnectivityManager,
-    ): Result<PlaybackData> = runCatching { coroutineScope {
+    ): Result<PlaybackData> = runCatching {
         Timber.tag(TAG).d("=== PLAYER RESPONSE FOR PLAYBACK ===")
         Timber.tag(TAG).d("videoId: $videoId")
         Timber.tag(TAG).d("playlistId: $playlistId")
@@ -655,29 +462,25 @@ object YTPlayerUtils {
         val isLoggedIn = YouTube.cookie != null
         Timber.tag(TAG).d("Authentication status: ${if (isLoggedIn) "LOGGED_IN" else "ANONYMOUS"}")
 
-        // The signature timestamp and the token need nothing from each other, and on a cold start
-        // the token alone is seconds of browser work: they are fetched side by side, not in turn.
-        val sessionId = YouTube.visitorData
-        val tokenJob =
-            if (MAIN_CLIENT.useWebPoTokens && sessionId != null) {
-                Timber.tag(logTag).d("Generating PoToken for WEB_REMIX with sessionId")
-                poTokenAskedForSong = true
-                async(Dispatchers.IO) {
-                    try {
-                        poTokenGenerator.getWebClientPoToken(videoId, sessionId)?.also {
-                            Timber.tag(logTag).d("PoToken generated successfully")
-                        }
-                    } catch (e: Exception) {
-                        Timber.tag(logTag).e(e, "PoToken generation failed: ${e.message}")
-                        null
-                    }
-                }
-            } else {
-                null
-            }
+        // Get signature timestamp (same as before for normal content)
         val signatureTimestamp = getSignatureTimestampOrNull(videoId)
         Timber.tag(logTag).d("Signature timestamp: ${signatureTimestamp.timestamp}")
-        var poToken: PoTokenResult? = tokenJob?.await()
+
+        // Generate PoToken
+        var poToken: PoTokenResult? = null
+        val sessionId = YouTube.visitorData
+        if (MAIN_CLIENT.useWebPoTokens && sessionId != null) {
+            Timber.tag(logTag).d("Generating PoToken for WEB_REMIX with sessionId")
+            poTokenAskedForSong = true
+            try {
+                poToken = poTokenGenerator.getWebClientPoToken(videoId, sessionId)
+                if (poToken != null) {
+                    Timber.tag(logTag).d("PoToken generated successfully")
+                }
+            } catch (e: Exception) {
+                Timber.tag(logTag).e(e, "PoToken generation failed: ${e.message}")
+            }
+        }
 
         // Try WEB_REMIX with signature timestamp and poToken (same as before)
         Timber.tag(logTag).d("Attempting to get player response using MAIN_CLIENT: ${MAIN_CLIENT.clientName}")
@@ -704,11 +507,7 @@ object YTPlayerUtils {
             // Age-restricted: use WEB_CREATOR directly (no NewPipe needed from here)
             Timber.tag(logTag).d("Age-restricted detected, using WEB_CREATOR")
             Timber.tag(TAG).i("Age-restricted: using WEB_CREATOR for videoId=$videoId")
-            // Without the player's signature timestamp and the token YouTube now answers this
-            // with "The page needs to be reloaded" nearly every time (seen on a signed-in phone,
-            // 2026-12-11): with both it played four songs of four.
-            val creatorResponse =
-                YouTube.player(videoId, playlistId, WEB_CREATOR, signatureTimestamp.timestamp, poToken?.playerRequestPoToken)
+            val creatorResponse = YouTube.player(videoId, playlistId, WEB_CREATOR, null, null)
                 .onFailure {
                     // Distinguish thrown request/parse failures from genuine playability
                     // rejections (both otherwise surface as a null response downstream).
@@ -719,16 +518,6 @@ object YTPlayerUtils {
                 mainPlayerResponse = creatorResponse
                 usedAgeRestrictedClient = WEB_CREATOR
             }
-        }
-
-        // "The page needs to be reloaded" is the main client being turned away, not the song: the
-        // same answer comes for every song for a while. Rest it as when its stream is refused, so
-        // the clients that do work are asked first.
-        if (mainPlayerResponse.playabilityStatus.status == "UNPLAYABLE" &&
-            mainPlayerResponse.playabilityStatus.reason?.contains("reload", ignoreCase = true) == true
-        ) {
-            Timber.tag(TAG).w("${MAIN_CLIENT.clientName} says the page needs to be reloaded")
-            noteMainClientRefused()
         }
 
         // If we still don't have a valid response, throw
@@ -745,7 +534,7 @@ object YTPlayerUtils {
         if (videoDetails?.isLive == true && hlsManifestUrl != null) {
             val playlistUrl = liveManifestUrl(hlsManifestUrl, poToken?.streamingDataPoToken)
             Timber.tag(TAG).i("Live broadcast: playing the segment playlist for videoId=$videoId")
-            return@coroutineScope PlaybackData(
+            return@runCatching PlaybackData(
                 audioConfig = audioConfig,
                 videoDetails = videoDetails,
                 playbackTracking = mainPlayerResponse.playbackTracking,
@@ -783,19 +572,9 @@ object YTPlayerUtils {
         // that round trip was measured at sixteen seconds on a real phone.
         // After it fails, it is left out for a few minutes and the fallbacks —
         // which need no cipher — are asked instead.
-        //
-        // It is left out as well when no streaming token could be made for it. Without one the
-        // content server sends the first megabyte or so of the song and refuses the rest, so the
-        // song stops about thirty seconds in (issue 23, a phone where the token's browser engine
-        // never answered). The other clients need no token and play the whole song.
-        val noStreamingToken = MAIN_CLIENT.useWebPoTokens && poToken?.streamingDataPoToken == null
-        if (noStreamingToken) {
-            Timber.tag(TAG).w("No streaming token for ${MAIN_CLIENT.clientName}: playing $videoId from the other clients")
-        }
         val startIndex = when {
             isAgeRestricted -> 0
             mainClientRefusing() -> 0
-            noStreamingToken -> 0
             else -> -1
         }
 
@@ -808,39 +587,7 @@ object YTPlayerUtils {
 
         val hasHighQuality = mainPlayerResponse.streamingData?.adaptiveFormats?.any { it.audioQuality == "AUDIO_QUALITY_HIGH" } == true
 
-        // Without a token the main client's stream is not dropped, only moved to the back. Where
-        // every other client is refused as well (a network YouTube is asking to prove it is not a
-        // bot, an old phone whose browser engine cannot make the token), its first minute or so
-        // is still more than nothing, which is what the song got before the others were tried.
-        val mainAsLastResort =
-            noStreamingToken && !isAgeRestricted && !mainClientRefusing() &&
-                MAIN_CLIENT.clientName !in disabledStreamClients
-        val baseOrder =
-            if (mainAsLastResort) {
-                STREAM_FALLBACK_CLIENTS.indices + listOf(-1)
-            } else {
-                (startIndex until STREAM_FALLBACK_CLIENTS.size).toList()
-            }
-        // The other client that worked last goes first among the others (after the main client,
-        // when that is still being asked first).
-        val preferred = preferredFallbackIndex()
-        val clientOrder =
-            if (preferred != null && preferred in baseOrder) {
-                val rest = baseOrder.filter { it != preferred }
-                if (rest.firstOrNull() == -1) listOf(-1, preferred) + rest.drop(1) else listOf(preferred) + rest
-            } else {
-                baseOrder
-            }
-        var successIndex: Int? = null
-        var bestFallbackIndex: Int? = null
-
-        // Whether any client was turned away with a bot check. That is the identity being doubted,
-        // not the song being blocked, and a fresh identity clears it; but the last client's answer
-        // is the one reported, and when that was a plain "unavailable" the song was written off
-        // without the identity ever being renewed.
-        var botChecked = false
-
-        for (clientIndex in clientOrder) {
+        for (clientIndex in (startIndex until STREAM_FALLBACK_CLIENTS.size)) {
             // reset for each client
             format = null
             streamUrl = null
@@ -874,22 +621,10 @@ object YTPlayerUtils {
                 }
 
                 Timber.tag(logTag).d("Fetching player response for fallback client: ${client.clientName}")
-                // A client that needs the session-bound token for its player request as well
-                // (TVHTML5_SIMPLY) is refused without it: skip it rather than spend a round trip.
-                if (client.playerTokenFromSession && poToken?.streamingDataPoToken == null) {
-                    Timber.tag(logTag).d("Skipping client ${client.clientName} - no session token")
-                    continue
-                }
                 // Only pass poToken for clients that support it
-                val clientPoToken =
-                    when {
-                        !client.useWebPoTokens -> null
-                        client.playerTokenFromSession -> poToken?.streamingDataPoToken
-                        else -> poToken?.playerRequestPoToken
-                    }
-                // Age-restricted songs need it too: without it WEB_CREATOR was refused with "The
-                // page needs to be reloaded".
-                val clientSigTimestamp = signatureTimestamp.timestamp
+                val clientPoToken = if (client.useWebPoTokens) poToken?.playerRequestPoToken else null
+                // Skip signature timestamp for age-restricted (faster), use it for normal content
+                val clientSigTimestamp = if (wasOriginallyAgeRestricted) null else signatureTimestamp.timestamp
                 streamPlayerResponse =
                     YouTube.player(videoId, playlistId, client, clientSigTimestamp, clientPoToken)
                         .onFailure {
@@ -902,8 +637,7 @@ object YTPlayerUtils {
                 Timber.tag(logTag).d("Player response status OK for client: ${if (clientIndex == -1) MAIN_CLIENT.clientName else STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
 
                 // Skip NewPipe for age-restricted content (NewPipe doesn't use our auth)
-                val progressiveClient = clientIndex >= 0 && STREAM_FALLBACK_CLIENTS[clientIndex].progressiveOnly
-                val responseToUse = if (wasOriginallyAgeRestricted || progressiveClient) {
+                val responseToUse = if (wasOriginallyAgeRestricted) {
                     Timber.tag(logTag).d("Skipping NewPipe for age-restricted content")
                     streamPlayerResponse
                 } else {
@@ -923,15 +657,11 @@ object YTPlayerUtils {
                 }
 
                 format =
-                    if (progressiveClient) {
-                        progressiveFormat(responseToUse)
-                    } else {
-                        findFormat(
-                            responseToUse,
-                            audioQuality,
-                            connectivityManager,
-                        )
-                    }
+                    findFormat(
+                        responseToUse,
+                        audioQuality,
+                        connectivityManager,
+                    )
 
                 if (format == null) {
                     Timber.tag(logTag).d("No suitable format found for client: ${if (clientIndex == -1) MAIN_CLIENT.clientName else STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
@@ -1006,12 +736,8 @@ object YTPlayerUtils {
                             }
                         }
 
-                        // Append pot= parameter with streaming data poToken. The TV client
-                        // swaps the two: its player request carries the session token, so the
-                        // address carries the one made for this song.
-                        val streamToken =
-                            if (currentClient.playerTokenFromSession) poToken?.playerRequestPoToken else poToken?.streamingDataPoToken
-                        val needsPoToken = currentClient.useWebPoTokens && streamToken != null
+                        // Append pot= parameter with streaming data poToken
+                        val needsPoToken = currentClient.useWebPoTokens && poToken?.streamingDataPoToken != null
                         Timber.tag(TAG).d("PoToken decision:")
                         Timber.tag(TAG).d("  needsPoToken: $needsPoToken")
                         Timber.tag(TAG).d("  hasStreamingDataPoToken: ${poToken?.streamingDataPoToken != null}")
@@ -1019,7 +745,7 @@ object YTPlayerUtils {
                         if (needsPoToken) {
                             Timber.tag(TAG).d("Appending pot= parameter to stream URL")
                             val separator = if ("?" in streamUrl) "&" else "?"
-                            streamUrl = "${streamUrl}${separator}pot=${Uri.encode(streamToken)}"
+                            streamUrl = "${streamUrl}${separator}pot=${Uri.encode(poToken.streamingDataPoToken)}"
                             Timber.tag(TAG).d("  Final URL length (with pot): ${streamUrl.length}")
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {
@@ -1054,9 +780,7 @@ object YTPlayerUtils {
                     else -> 0
                 }
 
-                // Never for the 360p last resort: it is kept only after its own test (below), as a stub of it
-                // played untested sat loading for a minute and a half.
-                if (audioQuality == AudioQuality.HIGH && format.audioQuality != "AUDIO_QUALITY_HIGH" && hasHighQuality && !currentClient.progressiveOnly) {
+                if (audioQuality == AudioQuality.HIGH && format.audioQuality != "AUDIO_QUALITY_HIGH" && hasHighQuality) {
                     val isBetter = bestFallbackFormat == null ||
                         compareValuesBy(
                             format, bestFallbackFormat,
@@ -1072,62 +796,38 @@ object YTPlayerUtils {
                         bestFallbackExpiry = streamExpiresInSeconds
                         bestFallbackResponse = streamPlayerResponse
                         bestFallbackClient = currentClient.clientName
-                        bestFallbackIndex = clientIndex
                     }
                     continue
                 }
 
-                // The 360p last resort is tested all the same: YouTube sometimes keeps only a stub
-                // of that file (76 KB of a three-minute song, then "not found"), and played
-                // untested the song sat loading for a minute and a half before failing.
-                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1 && !currentClient.progressiveOnly) {
+                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1) {
                     /** skip [validateStatus] for last client */
                     Timber.tag(logTag).d("Using last fallback client without validation: ${STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
                     Timber.tag(TAG)
                         .i("Playback: client=${currentClient.clientName}, videoId=$videoId")
                     successClient = currentClient.clientName
-                    successIndex = clientIndex
                     break
                 }
 
                 // Private uploads and age-restricted songs keep their test: those are exactly the
                 // cases where the main client's address can look fine and still be refused.
                 val isMainClient = currentClient.clientName == MAIN_CLIENT.clientName
-                // Reached without a token only as the last resort, whose stream is known to fail a
-                // test late in the file: it is played for the part it has.
                 val playWithoutTest =
-                    isMainClient && (mainClientTrusted() || noStreamingToken) && !isUploadedTrack && !wasOriginallyAgeRestricted
-                if (playWithoutTest && noStreamingToken) {
-                    Timber.tag(TAG).w("Every other client refused $videoId: playing ${MAIN_CLIENT.clientName} without a token")
-                } else if (playWithoutTest) {
+                    isMainClient && mainClientTrusted() && !isUploadedTrack && !wasOriginallyAgeRestricted
+                if (playWithoutTest) {
                     Timber.tag(logTag).d("Main client trusted — playing its stream without a test request")
                 }
-                // A progressive file comes without its size: the test goes halfway through what
-                // its length and bitrate add up to, well inside a whole file and far past a stub.
-                val testLength = format.contentLength ?: if (currentClient.progressiveOnly) {
-                    format.approxDurationMs?.toLongOrNull()?.let { ms -> (format.averageBitrate ?: format.bitrate).toLong() * ms / 8000 * 2 / 3 }
-                } else {
-                    null
-                }
-                if (playWithoutTest || validateStatus(streamUrl, testLength, slow = currentClient.progressiveOnly)) {
+                if (playWithoutTest || validateStatus(streamUrl)) {
                     if (isMainClient && !playWithoutTest) trustMainClient()
                     // working stream found
                     Timber.tag(logTag).d("Stream validated successfully with client: ${currentClient.clientName}")
                     // Log for release builds
                     Timber.tag(TAG).i("Playback: client=${currentClient.clientName}, videoId=$videoId")
                     successClient = currentClient.clientName
-                    successIndex = clientIndex
                     break
                 } else {
                     Timber.tag(logTag).d("Stream validation failed for client: ${currentClient.clientName}")
                     if (currentClient.clientName == MAIN_CLIENT.clientName) noteMainClientRefused()
-                    // Whatever fails every test is still handed to the player from the last client
-                    // asked. Not a 360p file that failed: it is a stub, the player retried it
-                    // without end, and it would have been kept as if it were the full song.
-                    if (currentClient.progressiveOnly) {
-                        format = null
-                        streamUrl = null
-                    }
                     // A cipher client failing validation can mean a wrong-but-non-throwing signature
                     // from a stale/wrong player config — caught here at resolution, so it never
                     // reaches ExoPlayer and MusicService's 403 handler never fires. Ask the cipher to
@@ -1140,9 +840,6 @@ object YTPlayerUtils {
                 }
             } else {
                 Timber.tag(logTag).d("Player response status not OK: ${streamPlayerResponse?.playabilityStatus?.status}, reason: ${streamPlayerResponse?.playabilityStatus?.reason}")
-                if (streamPlayerResponse?.playabilityStatus?.reason?.contains("not a bot", ignoreCase = true) == true) {
-                    botChecked = true
-                }
             }
         }
 
@@ -1153,7 +850,6 @@ object YTPlayerUtils {
             streamExpiresInSeconds = bestFallbackExpiry
             streamPlayerResponse = bestFallbackResponse
             successClient = bestFallbackClient
-            successIndex = bestFallbackIndex
         }
 
         if (streamPlayerResponse == null) {
@@ -1174,7 +870,7 @@ object YTPlayerUtils {
             }
             // Only a plain refusal is final. A sign-in or bot check can clear up with a fresh
             // identity or a moment's wait, so those keep the old error and its retries.
-            val refused = streamPlayerResponse.playabilityStatus.status in setOf("UNPLAYABLE", "ERROR") && !botChecked
+            val refused = streamPlayerResponse.playabilityStatus.status in setOf("UNPLAYABLE", "ERROR")
             if (refused) unavailableSongs[videoId] = System.currentTimeMillis()
             throw PlaybackException(
                 errorReason,
@@ -1199,7 +895,6 @@ object YTPlayerUtils {
         }
 
         Timber.tag(logTag).d("Successfully obtained playback data with format: ${format.mimeType}, bitrate: ${format.bitrate}")
-        successIndex?.takeIf { it >= 0 }?.let { notePreferredFallback(STREAM_FALLBACK_CLIENTS[it]) }
         if (isUploadedTrack) {
             println("[PLAYBACK_DEBUG] SUCCESS: Got playback data for uploaded track - format=${format.mimeType}, streamUrl=${streamUrl.take(100)}...")
         }
@@ -1211,9 +906,8 @@ object YTPlayerUtils {
             streamUrl,
             streamExpiresInSeconds,
             streamClient = successClient ?: "unknown",
-            isProgressive = successIndex?.takeIf { it >= 0 }?.let { STREAM_FALLBACK_CLIENTS[it].progressiveOnly } == true,
         )
-    } }.onFailure { e ->
+    }.onFailure { e ->
         println("[PLAYBACK_DEBUG] EXCEPTION during playback for videoId=$videoId: ${e::class.simpleName}: ${e.message}")
         e.printStackTrace()
     }
@@ -1238,13 +932,6 @@ object YTPlayerUtils {
             .onSuccess { Timber.tag(logTag).d("Successfully fetched metadata player response") }
             .onFailure { Timber.tag(logTag).e(it, "Failed to fetch metadata player response") }
     }
-
-    /** The progressive file of the last-resort client: itag 18 (360p, AAC sound) when offered. */
-    private fun progressiveFormat(playerResponse: PlayerResponse): PlayerResponse.StreamingData.Format? =
-        playerResponse.streamingData?.formats
-            ?.filter { it.url != null && it.mimeType.contains("mp4a") }
-            ?.let { formats -> formats.firstOrNull { it.itag == 18 } ?: formats.minByOrNull { it.bitrate } }
-            ?.also { Timber.tag(logTag).d("Progressive format: itag=${it.itag}, ${it.mimeType}") }
 
     private fun findFormat(
         playerResponse: PlayerResponse,
@@ -1346,20 +1033,13 @@ object YTPlayerUtils {
      * failures through the player — a whole failed load, a cache clear and a
      * re-resolve, thirteen seconds of silence, where one round trip would have
      * moved on to the next client in four.
-     *
-     * The two bytes come from three quarters of the way in, not the start. An
-     * address the content server only half accepts — the main client's without
-     * a working token — serves its first megabyte or so and refuses everything
-     * after it, so a test at the start passed and the song then stopped about
-     * thirty seconds in (issue 23). Late in the file, the test sees the refusal.
      */
-    private fun validateStatus(url: String, contentLength: Long?, slow: Boolean = false): Boolean {
+    private fun validateStatus(url: String): Boolean {
         Timber.tag(logTag).d("Validating stream URL status")
         try {
-            val probeAt = contentLength?.takeIf { it > 2 }?.let { it * 3 / 4 } ?: 0L
             val requestBuilder = okhttp3.Request.Builder()
                 .get()
-                .header("Range", "bytes=$probeAt-${probeAt + 1}")
+                .header("Range", "bytes=0-1")
                 .url(url)
 
             // Add authentication cookie for privately owned tracks
@@ -1368,7 +1048,7 @@ object YTPlayerUtils {
                 println("[PLAYBACK_DEBUG] Added cookie to validation request")
             }
 
-            (if (slow) slowTestClient else httpClient).newCall(requestBuilder.build()).execute().use { response ->
+            httpClient.newCall(requestBuilder.build()).execute().use { response ->
                 val isSuccessful = response.isSuccessful
                 Timber.tag(logTag).d("Stream URL validation result: ${if (isSuccessful) "Success" else "Failed"} (${response.code})")
                 return isSuccessful

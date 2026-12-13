@@ -1,6 +1,5 @@
 package com.blazify.innertube
 
-import com.blazify.innertube.models.AccountChannel
 import com.blazify.innertube.models.AccountInfo
 import com.blazify.innertube.models.AlbumItem
 import com.blazify.innertube.models.Artist
@@ -52,7 +51,6 @@ import com.blazify.innertube.pages.ArtistItemsContinuationPage
 import com.blazify.innertube.pages.ArtistItemsPage
 import com.blazify.innertube.pages.ArtistPage
 import com.blazify.innertube.pages.BrowseResult
-import com.blazify.innertube.models.body.BrowseBody
 import com.blazify.innertube.pages.ChartsPage
 import com.blazify.innertube.pages.ExplorePage
 import com.blazify.innertube.pages.HistoryPage
@@ -73,9 +71,6 @@ import com.blazify.innertube.pages.SearchResult
 import com.blazify.innertube.pages.SearchSuggestionPage
 import com.blazify.innertube.pages.SearchSummary
 import com.blazify.innertube.pages.SearchSummaryPage
-import com.blazify.innertube.videoart.MusicVideoRow
-import com.blazify.innertube.videoart.VideoArtRows
-import com.blazify.innertube.videoart.WebVideoRow
 import io.ktor.client.call.body
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.async
@@ -341,20 +336,6 @@ object YouTube {
                 items = searchItems.distinctBy { it.id },
                 continuation = searchContinuation,
             )
-        }
-
-    /** YouTube Music's video rows for [query], for Video Art, read as plain rows. */
-    suspend fun videoArtMusicRows(query: String): Result<List<MusicVideoRow>> =
-        runCatching {
-            val answer = innerTube.videoArtMusicSearch(WEB_REMIX, query, VideoArtRows.MUSIC_VIDEO_PARAMS).bodyAsText()
-            VideoArtRows.music(Json.parseToJsonElement(answer))
-        }
-
-    /** Everyday YouTube's videos for [query] (youtube.com, not YouTube Music), for Video Art. */
-    suspend fun videoArtWebRows(query: String): Result<List<WebVideoRow>> =
-        runCatching {
-            val answer = innerTube.webSearch(WEB, query).bodyAsText()
-            VideoArtRows.web(Json.parseToJsonElement(answer))
         }
 
     suspend fun searchContinuation(continuation: String): Result<SearchResult> =
@@ -1559,27 +1540,6 @@ object YouTube {
             }
 
             val response = innerTube.browse(WEB_REMIX, browseId = "FEmusic_home", params = params).body<BrowseResponse>()
-            homeFrom(response)
-        }
-
-    /** The home page and the answer it was read from, so the next start can show it straight away. */
-    suspend fun homeToKeep(): Result<Pair<HomePage, String>> =
-        runCatching {
-            val text = innerTube.browse(WEB_REMIX, browseId = "FEmusic_home").bodyAsText()
-            homeFrom(keptHomeJson.decodeFromString<BrowseResponse>(text)) to text
-        }
-
-    /** The home page again from an answer kept earlier. */
-    fun homeFromKept(text: String): Result<HomePage> =
-        runCatching { homeFrom(keptHomeJson.decodeFromString<BrowseResponse>(text)) }
-
-    private val keptHomeJson =
-        kotlinx.serialization.json.Json {
-            ignoreUnknownKeys = true
-            explicitNulls = false
-        }
-
-    private fun homeFrom(response: BrowseResponse): HomePage {
             Timber.d("home() response received")
             val continuation =
                 response.contents
@@ -1615,8 +1575,8 @@ object YouTube {
                     ?.chips
                     ?.mapNotNull { HomePage.Chip.fromChipCloudChipRenderer(it) }
             Timber.d("home() chips: ${chips?.size ?: 0}")
-            return HomePage(chips, sections, continuation)
-    }
+            HomePage(chips, sections, continuation)
+        }
 
     private suspend fun homeContinuation(continuation: String): Result<HomePage> =
         runCatching {
@@ -1999,12 +1959,7 @@ object YouTube {
             )
         }
 
-    /**
-     * YouTube's charts for [country] (the content country by default). Without a country they
-     * are the Global charts whatever the region; a country without charts of its own (Nepal,
-     * for one) gets the Global ones too.
-     */
-    suspend fun getChartsPage(continuation: String? = null, country: String? = locale.gl): Result<ChartsPage> =
+    suspend fun getChartsPage(continuation: String? = null): Result<ChartsPage> =
         runCatching {
             val response =
                 innerTube
@@ -2013,8 +1968,6 @@ object YouTube {
                         browseId = "FEmusic_charts",
                         params = "ggMGCgQIgAQ%3D",
                         continuation = continuation,
-                        formData = country?.takeIf { continuation == null && it.length == 2 }
-                            ?.let { BrowseBody.FormData(listOf(it.uppercase())) },
                     ).body<BrowseResponse>()
 
             val sections = mutableListOf<ChartsPage.ChartSection>()
@@ -3404,41 +3357,6 @@ object YouTube {
                 .header
                 ?.activeAccountHeaderRenderer
                 ?.toAccountInfo()!!
-        }
-
-    /**
-     * The channels of the account signed in to. Each item is looked for wherever it is in the
-     * answer, rather than along one exact path: this answer is not the one the app reads daily, so
-     * a rearranged wrapper shouldn't cost anybody the list.
-     */
-    suspend fun accountChannels(): Result<List<AccountChannel>> =
-        runCatching {
-            fun read(text: String): List<AccountChannel> {
-                val found = mutableListOf<AccountChannel>()
-
-                fun walk(element: kotlinx.serialization.json.JsonElement) {
-                    when (element) {
-                        is kotlinx.serialization.json.JsonArray -> element.forEach(::walk)
-                        is kotlinx.serialization.json.JsonObject -> {
-                            val item = (element["accountItem"] ?: element["accountItemRenderer"])
-                                as? kotlinx.serialization.json.JsonObject
-                            if (item != null) {
-                                AccountChannel.from(item)?.let(found::add)
-                            } else {
-                                element.values.forEach(::walk)
-                            }
-                        }
-                        else -> {}
-                    }
-                }
-                walk(kotlinx.serialization.json.Json.parseToJsonElement(text))
-                return found.distinctBy { it.id }
-            }
-
-            // The music site first, as it is the one the rest of the app talks to. Some accounts
-            // are only answered in full by the main site, so an empty answer gets a second try.
-            val music = runCatching { read(innerTube.accountsList(WEB_REMIX).bodyAsText()) }.getOrDefault(emptyList())
-            music.ifEmpty { read(innerTube.accountsList(YouTubeClient.WEB.copy(loginSupported = true)).bodyAsText()) }
         }
 
     suspend fun feedback(tokens: List<String>): Result<Boolean> =

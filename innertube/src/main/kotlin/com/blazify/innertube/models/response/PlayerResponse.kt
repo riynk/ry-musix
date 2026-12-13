@@ -26,7 +26,7 @@ data class PlayerResponse(
 
     @Serializable
     data class PlayerConfig(
-        val audioConfig: AudioConfig? = null,
+        val audioConfig: AudioConfig,
     ) {
         @Serializable
         data class AudioConfig(
@@ -38,8 +38,7 @@ data class PlayerResponse(
     @Serializable
     data class StreamingData(
         val formats: List<Format>?,
-        /** Missing from clients that only hand out single files with sound and picture together. */
-        val adaptiveFormats: List<Format> = emptyList(),
+        val adaptiveFormats: List<Format>,
         val expiresInSeconds: Int,
         /** Live broadcasts are served as a playlist of segments; the ordinary formats stay empty. */
         val hlsManifestUrl: String? = null,

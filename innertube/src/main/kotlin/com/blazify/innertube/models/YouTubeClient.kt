@@ -22,10 +22,6 @@ data class YouTubeClient(
     val useSignatureTimestamp: Boolean = false,
     val isEmbedded: Boolean = false,
     val useWebPoTokens: Boolean = false,
-    /** The player request's token is bound to the session (visitorData), not to the song. */
-    val playerTokenFromSession: Boolean = false,
-    /** Only offers a progressive file (sound and picture together), never sound alone. */
-    val progressiveOnly: Boolean = false,
 ) {
     fun toContext(locale: YouTubeLocale, visitorData: String?, dataSyncId: String?) = Context(
         client = Context.Client(
@@ -38,7 +34,7 @@ data class YouTubeClient(
             androidSdkVersion = androidSdkVersion,
             gl = locale.gl,
             hl = locale.hl,
-            visitorData = visitorData,
+            visitorData = visitorData
         ),
         user = Context.User(
             onBehalfOfUser = if (loginSupported) dataSyncId else null
@@ -51,9 +47,6 @@ data class YouTubeClient(
         const val ORIGIN_YOUTUBE_MUSIC = "https://music.youtube.com"
         const val REFERER_YOUTUBE_MUSIC = "$ORIGIN_YOUTUBE_MUSIC/"
         const val API_URL_YOUTUBE_MUSIC = "$ORIGIN_YOUTUBE_MUSIC/youtubei/v1/"
-
-        /** Everyday YouTube, for the searches YouTube Music cannot answer. */
-        const val ORIGIN_YOUTUBE = "https://www.youtube.com"
 
         val WEB = YouTubeClient(
             clientName = "WEB",
@@ -107,41 +100,6 @@ data class YouTubeClient(
             loginRequired = false,
             useSignatureTimestamp = true,
             isEmbedded = true,
-        )
-
-        /**
-         * The TV app's "simply" profile. Needs two tokens from the browser (the player request's,
-         * bound to the session, and the stream's) and the web cipher; the media is read in pieces
-         * of 512 KiB, as every stream here already is. Explicit and age-restricted songs are
-         * refused. (Profile from Metrolist's InnerTubeX catalog.)
-         */
-        val TVHTML5_SIMPLY = YouTubeClient(
-            clientName = "TVHTML5_SIMPLY",
-            clientVersion = "1.0",
-            clientId = "75",
-            userAgent = "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/25.lts.30.1034943-gold (unlike Gecko), Unknown_TV_Unknown_0/Unknown (Unknown, Unknown)",
-            useSignatureTimestamp = true,
-            useWebPoTokens = true,
-            playerTokenFromSession = true,
-        )
-
-        /**
-         * The last resort: YouTube's iOS producer app hands out one progressive file (itag 18,
-         * 360p picture with AAC sound) with no token and no cipher, for songs without a video too.
-         * Lower quality, so it is only asked when every other source has failed, and never kept
-         * as the song's cached copy or download.
-         */
-        val IOS_PRODUCER = YouTubeClient(
-            clientName = "IOS_PRODUCER",
-            clientVersion = "0.10",
-            clientId = "92",
-            userAgent = "com.google.ios.youtubeproducer/0.10 (iPhone16,2; U; CPU iOS 18_6_2 like Mac OS X;)",
-            osName = "iPhone",
-            osVersion = "18.6.2.22G100",
-            deviceMake = "Apple",
-            deviceModel = "iPhone16,2",
-            friendlyName = "iOS Producer",
-            progressiveOnly = true,
         )
 
         val IOS = YouTubeClient(

@@ -12,7 +12,6 @@ import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -65,7 +64,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -94,7 +92,6 @@ import com.blazify.music.LocalListenTogetherManager
 import com.blazify.music.LocalPlayerAwareWindowInsets
 import com.blazify.music.LocalPlayerConnection
 import com.blazify.music.R
-import com.blazify.music.extensions.isInternetConnected
 import com.blazify.music.constants.AppBarHeight
 import com.blazify.music.constants.HideExplicitKey
 import com.blazify.music.constants.ShowArtistDescriptionKey
@@ -154,15 +151,6 @@ fun ArtistScreen(
     val artistPage = viewModel.artistPage
     val libraryArtist by viewModel.libraryArtist.collectAsStateWithLifecycle()
     val librarySongs by viewModel.librarySongs.collectAsStateWithLifecycle()
-    val yourSongs by viewModel.yourSongs.collectAsStateWithLifecycle()
-    // Their newest single or album: YouTube lists newest first, so the first of the latest year.
-    val latestRelease = remember(artistPage) {
-        artistPage?.sections
-            ?.flatMap { it.items }
-            ?.filterIsInstance<AlbumItem>()
-            ?.filter { it.year != null }
-            ?.maxByOrNull { it.year!! }
-    }
     val libraryAlbums by viewModel.libraryAlbums.collectAsStateWithLifecycle()
     val isChannelSubscribed by viewModel.isChannelSubscribed.collectAsStateWithLifecycle()
     val hideExplicit by rememberPreference(key = HideExplicitKey, defaultValue = false)
@@ -206,30 +194,7 @@ fun ArtistScreen(
             state = lazyListState,
             contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
         ) {
-            if (artistPage == null && !showLocal && viewModel.loadFailed) {
-                item(key = "load_failed") {
-                    val context = androidx.compose.ui.platform.LocalContext.current
-                    Column(
-                        modifier = Modifier
-                            .fillParentMaxSize()
-                            .padding(32.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (context.isInternetConnected()) R.string.error_unknown else R.string.error_no_internet,
-                            ),
-                            style = MaterialTheme.typography.bodyLarge,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        )
-                        Spacer(Modifier.height(16.dp))
-                        androidx.compose.material3.TextButton(onClick = { viewModel.fetchArtistsFromYTM() }) {
-                            Text(stringResource(R.string.retry))
-                        }
-                    }
-                }
-            } else if (artistPage == null && !showLocal) {
+            if (artistPage == null && !showLocal) {
                 item(key = "shimmer") {
                     ShimmerHost(
                         modifier =
@@ -250,7 +215,7 @@ fun ArtistScreen(
                                     Modifier
                                         .fillMaxSize()
                                         .shimmer()
-                                        .background(com.blazify.music.ui.component.shimmer.skeletonBlockColor)
+                                        .background(MaterialTheme.colorScheme.onSurface)
                                         .fadingEdge(
                                             top = systemBarsTopPadding + AppBarHeight,
                                             bottom = 200.dp,
@@ -308,7 +273,7 @@ fun ArtistScreen(
                                                 .size(48.dp)
                                                 .shimmer()
                                                 .background(
-                                                    com.blazify.music.ui.component.shimmer.skeletonBlockColor,
+                                                    MaterialTheme.colorScheme.onSurface,
                                                     RoundedCornerShape(24.dp),
                                                 ),
                                     )
@@ -481,56 +446,6 @@ fun ArtistScreen(
                     }
                 }
 
-                // Latest release: their newest single or album, first on the page.
-                if (!showLocal && latestRelease != null) {
-                    val release = latestRelease!!
-                    item(key = "latest_release") {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier =
-                                Modifier
-                                    .animateItem()
-                                    .padding(horizontal = 16.dp)
-                                    .padding(bottom = 16.dp)
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceContainer)
-                                    .clickable { navController.navigate("album/${release.id}") }
-                                    .padding(10.dp),
-                        ) {
-                            AsyncImage(
-                                model = release.thumbnail,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(10.dp)),
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.artist_latest_release).uppercase(),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontWeight = FontWeight.Bold,
-                                    letterSpacing = 1.sp,
-                                )
-                                Text(
-                                    text = release.title,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Text(
-                                    text = release.year.toString(),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Icon(painterResource(R.drawable.navigate_next), contentDescription = null)
-                        }
-                    }
-                }
-
                 // About Artist Section
                 if (!showLocal && (showArtistDescription || showArtistSubscriberCount || showMonthlyListeners)) {
                     val description = artistPage?.description
@@ -603,68 +518,6 @@ fun ArtistScreen(
                                 }
                             }
                         }
-                    }
-                }
-
-                // You and this artist: your own songs by them, from this phone, so it shows
-                // offline too.
-                if (!showLocal && yourSongs.isNotEmpty()) {
-                    item(key = "you_and_title") {
-                        NavigationTitle(
-                            title = stringResource(
-                                R.string.artist_you_and,
-                                artistPage?.artist?.title ?: libraryArtist?.artist?.name.orEmpty(),
-                            ),
-                            modifier = Modifier.animateItem(),
-                        )
-                    }
-                    itemsIndexed(
-                        items = yourSongs,
-                        key = { _, item -> "your_song_${item.id}" },
-                    ) { index, song ->
-                        SongListItem(
-                            song = song,
-                            showInLibraryIcon = true,
-                            isActive = song.id == mediaMetadata?.id,
-                            isPlaying = isPlaying,
-                            trailingContent = {
-                                IconButton(
-                                    onClick = {
-                                        menuState.show {
-                                            SongMenu(originalSong = song, onDismiss = menuState::dismiss)
-                                        }
-                                    },
-                                ) {
-                                    Icon(painter = painterResource(R.drawable.more_vert), contentDescription = null)
-                                }
-                            },
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .combinedClickable(
-                                        onClick = {
-                                            if (!isGuest) {
-                                                if (song.id == mediaMetadata?.id) {
-                                                    playerConnection.togglePlayPause()
-                                                } else {
-                                                    playerConnection.playQueue(
-                                                        ListQueue(
-                                                            title = artistPage?.artist?.title ?: libraryArtist?.artist?.name ?: "",
-                                                            items = yourSongs.map { it.toMediaItem() },
-                                                            startIndex = index,
-                                                        ),
-                                                    )
-                                                }
-                                            }
-                                        },
-                                        onLongClick = {
-                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            menuState.show {
-                                                SongMenu(originalSong = song, onDismiss = menuState::dismiss)
-                                            }
-                                        },
-                                    ).animateItem(),
-                        )
                     }
                 }
 
@@ -1005,13 +858,7 @@ fun ArtistScreen(
         }
 
         val isScrollingUp = lazyListState.isScrollingUp()
-        // The round buttons float over whatever is under them; over the About text they covered
-        // the words. They stay away while it is on screen (play and shuffle are in the header
-        // and the top bar meanwhile) and come back once it has scrolled past.
-        val aboutOnScreen by remember {
-            derivedStateOf { lazyListState.layoutInfo.visibleItemsInfo.any { it.key == "about_artist" } }
-        }
-        val showLocalFab = librarySongs.isNotEmpty() && libraryArtist?.artist?.isLocal != true && !aboutOnScreen
+        val showLocalFab = librarySongs.isNotEmpty() && libraryArtist?.artist?.isLocal != true
 
         // Library/Local Toggle FAB
         HideOnScrollFAB(
@@ -1037,7 +884,7 @@ fun ArtistScreen(
 
         if (canPlayAll) {
             androidx.compose.animation.AnimatedVisibility(
-                visible = isScrollingUp && !aboutOnScreen,
+                visible = isScrollingUp,
                 enter = androidx.compose.animation.slideInVertically { it * 2 },
                 exit = androidx.compose.animation.slideOutVertically { it * 2 },
                 modifier =
@@ -1173,29 +1020,6 @@ fun ArtistScreen(
             }
         },
         actions = {
-            // Once the header has scrolled away, play and shuffle stay at hand up here.
-            if (!transparentAppBar && !isGuest) {
-                val topSongs = viewModel.artistPage?.sections?.firstOrNull()?.items?.filterIsInstance<SongItem>().orEmpty()
-                if (topSongs.isNotEmpty()) {
-                    IconButton(
-                        onClick = {
-                            playerConnection.playQueue(
-                                ListQueue(
-                                    title = viewModel.artistPage?.artist?.title ?: "",
-                                    items = topSongs.map { it.toMediaItem() },
-                                ),
-                            )
-                        },
-                    ) {
-                        Icon(painterResource(R.drawable.play), contentDescription = stringResource(R.string.play))
-                    }
-                }
-                viewModel.artistPage?.artist?.shuffleEndpoint?.let { shuffleEndpoint ->
-                    IconButton(onClick = { playerConnection.playQueue(YouTubeQueue(shuffleEndpoint)) }) {
-                        Icon(painterResource(R.drawable.shuffle), contentDescription = stringResource(R.string.shuffle))
-                    }
-                }
-            }
             IconButton(
                 onClick = {
                     viewModel.artistPage?.artist?.shareLink?.let { link ->

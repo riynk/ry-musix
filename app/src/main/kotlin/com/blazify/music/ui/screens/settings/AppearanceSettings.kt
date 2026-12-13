@@ -46,7 +46,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -98,21 +97,6 @@ import com.blazify.music.ui.utils.backToMain
 import com.blazify.music.utils.rememberEnumPreference
 import com.blazify.music.utils.rememberPreference
 import kotlin.math.roundToInt
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import com.blazify.music.ui.player.MiniPlayerAction
-import com.blazify.music.ui.player.miniPlayerButtonsKey
-import com.blazify.music.ui.player.rememberMiniPlayerActions
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.zIndex
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -944,230 +928,6 @@ internal fun MiniPlayerDesignPicker(
     }
 }
 
-/**
- * The buttons on the mini-player, for the design in use: up to four, in the order they are
- * tapped, and tapped again to take one off. The real mini-player below changes as they are.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun MiniPlayerButtonsPicker(design: MiniPlayerDesign) {
-    // rememberPreference keeps the first key it is given, so each design gets its own.
-    key(design) { MiniPlayerButtonsPickerFor(design) }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun MiniPlayerButtonsPickerFor(design: MiniPlayerDesign) {
-    val (text, onTextChange) = rememberPreference(miniPlayerButtonsKey(design), "")
-    val chosen = remember(text, design) { MiniPlayerAction.decode(text, design) }
-    val isOwn = chosen == MiniPlayerAction.defaultsFor(design)
-    // The place a pick goes into; it moves on after each pick, so three taps fill the bar.
-    var slot by remember { mutableIntStateOf(0) }
-    // A place being dragged sideways to a new position, and how far it has moved.
-    var dragging by remember { mutableIntStateOf(-1) }
-    var dragX by remember { mutableFloatStateOf(0f) }
-    var slotStep by remember { mutableFloatStateOf(0f) }
-    val haptic = LocalHapticFeedback.current
-    val gapPx = with(LocalDensity.current) { 8.dp.toPx() }
-    val dropAt = if (dragging >= 0 && slotStep > 0f) {
-        (dragging + (dragX / slotStep).roundToInt()).coerceIn(0, MiniPlayerAction.COUNT - 1)
-    } else {
-        -1
-    }
-
-    fun put(action: MiniPlayerAction) {
-        val next = chosen.toMutableList()
-        val from = next.indexOf(action)
-        // Already in another place: the two swap, which is also how the order is changed.
-        if (from >= 0) next[from] = next[slot]
-        next[slot] = action
-        onTextChange(MiniPlayerAction.encode(next))
-        slot = (slot + 1) % MiniPlayerAction.COUNT
-    }
-
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.mini_player_buttons),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(R.string.mini_player_buttons_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (!isOwn) {
-                TextButton(
-                    onClick = {
-                        onTextChange("")
-                        slot = 0
-                    },
-                ) {
-                    Text(stringResource(R.string.mini_player_buttons_reset))
-                }
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-
-        // The three places, left to right as on the mini-player. Drag one sideways to move it.
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            chosen.forEachIndexed { index, action ->
-                val selected = index == slot
-                val isDragged = index == dragging
-                // The others step aside as the dragged one passes them.
-                val shift =
-                    when {
-                        isDragged || dropAt < 0 -> 0f
-                        index in (dragging + 1)..dropAt -> -slotStep
-                        index in dropAt until dragging -> slotStep
-                        else -> 0f
-                    }
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .onSizeChanged { slotStep = it.width + gapPx }
-                            .zIndex(if (isDragged) 1f else 0f)
-                            .graphicsLayer {
-                                translationX = if (isDragged) dragX else shift
-                                val grow = if (isDragged) 1.06f else 1f
-                                scaleX = grow
-                                scaleY = grow
-                            }.pointerInput(chosen) {
-                                detectHorizontalDragGestures(
-                                    onDragStart = {
-                                        dragging = index
-                                        dragX = 0f
-                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    },
-                                    onHorizontalDrag = { change, amount ->
-                                        change.consume()
-                                        dragX += amount
-                                    },
-                                    onDragEnd = {
-                                        // Worked out here, from where the finger let go: this
-                                        // block outlives the composition that set it up.
-                                        val to =
-                                            if (slotStep > 0f) {
-                                                (index + (dragX / slotStep).roundToInt()).coerceIn(0, MiniPlayerAction.COUNT - 1)
-                                            } else {
-                                                index
-                                            }
-                                        if (to != index) {
-                                            val next = chosen.toMutableList()
-                                            next.add(to, next.removeAt(index))
-                                            onTextChange(MiniPlayerAction.encode(next))
-                                            slot = to
-                                        }
-                                        dragging = -1
-                                        dragX = 0f
-                                    },
-                                    onDragCancel = {
-                                        dragging = -1
-                                        dragX = 0f
-                                    },
-                                )
-                            }.clip(RoundedCornerShape(16.dp))
-                            .background(
-                                if (selected) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            ).border(
-                                if (selected) 2.dp else 1.dp,
-                                if (selected) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                                RoundedCornerShape(16.dp),
-                            ).clickable { slot = index }
-                            .padding(vertical = 12.dp, horizontal = 6.dp),
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    if (selected) MaterialTheme.colorScheme.primary
-                                    else MaterialTheme.colorScheme.surfaceContainerHighest,
-                                ),
-                    ) {
-                        Icon(
-                            painter = painterResource(action.iconRes),
-                            contentDescription = null,
-                            tint = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = stringResource(action.labelRes),
-                        style = MaterialTheme.typography.labelMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-            }
-        }
-        Spacer(Modifier.height(14.dp))
-
-        // Everything that can go in the selected place.
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            MiniPlayerAction.entries.forEach { action ->
-                val place = chosen.indexOf(action)
-                val inUse = place >= 0
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier =
-                        Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(
-                                if (inUse) MaterialTheme.colorScheme.secondaryContainer
-                                else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            ).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), RoundedCornerShape(50))
-                            .clickable { put(action) }
-                            .padding(start = 10.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
-                ) {
-                    if (inUse) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.size(20.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondary),
-                        ) {
-                            Text(
-                                text = "${place + 1}",
-                                color = MaterialTheme.colorScheme.onSecondary,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                    } else {
-                        Icon(
-                            painter = painterResource(action.iconRes),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                    Text(
-                        text = stringResource(action.labelRes),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (inUse) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-            }
-        }
-    }
-}
-
 @Composable
 private fun MiniPlayerDesignCard(
     design: MiniPlayerDesign,
@@ -1275,16 +1035,24 @@ private fun MiniPlayerDesignPreview(design: MiniPlayerDesign) {
                 Box(Modifier.fillMaxWidth(0.46f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(barFill.copy(alpha = 0.7f)))
             }
             Spacer(Modifier.width(6.dp))
-            // The buttons chosen for this design, or its own.
-            rememberMiniPlayerActions(design).forEachIndexed { i, action ->
-                if (i > 0) Spacer(Modifier.width(if (action == MiniPlayerAction.PLAY_PAUSE || design == MiniPlayerDesign.FLAT) 2.dp else 5.dp))
-                if (action == MiniPlayerAction.PLAY_PAUSE && design != MiniPlayerDesign.FLAT) {
+            when (design) {
+                MiniPlayerDesign.ROUNDED -> {
+                    MockGlyph(R.drawable.skip_previous, onColor, 12)
+                    Spacer(Modifier.width(2.dp))
                     Box(
                         Modifier.size(18.dp).clip(CircleShape).background(onColor.copy(alpha = 0.92f)),
                         contentAlignment = Alignment.Center,
                     ) { MockGlyph(R.drawable.play, Color.Black, 11) }
-                } else {
-                    MockGlyph(action.iconRes, onColor.copy(alpha = 0.9f), 12)
+                    Spacer(Modifier.width(2.dp))
+                    MockGlyph(R.drawable.skip_next, onColor, 12)
+                }
+                MiniPlayerDesign.FLAT -> {
+                    MockGlyph(R.drawable.favorite_border, onColor, 13)
+                }
+                else -> {
+                    MockGlyph(R.drawable.playlist_add, onColor.copy(alpha = 0.9f), 13)
+                    Spacer(Modifier.width(6.dp))
+                    MockGlyph(R.drawable.favorite_border, onColor.copy(alpha = 0.9f), 13)
                 }
             }
         }

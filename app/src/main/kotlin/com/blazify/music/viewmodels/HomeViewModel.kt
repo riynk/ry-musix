@@ -14,9 +14,6 @@ import com.blazify.innertube.models.AlbumItem
 import com.blazify.innertube.models.Artist
 import com.blazify.innertube.models.ArtistItem
 import com.blazify.innertube.models.PlaylistItem
-import com.blazify.music.constants.ContentCountryKey
-import com.blazify.music.constants.SYSTEM_DEFAULT
-import com.blazify.music.festival.festivalCountry
 import com.blazify.innertube.models.SongItem
 import com.blazify.music.models.toMediaMetadata
 import com.blazify.music.ui.screens.wrapped.WrappedConstants
@@ -32,11 +29,6 @@ import com.blazify.innertube.pages.ExplorePage
 import com.blazify.innertube.pages.HomePage
 import com.blazify.innertube.utils.completed
 import com.blazify.music.constants.HideExplicitKey
-import com.blazify.music.constants.OfflineHomeCachedKey
-import com.blazify.music.constants.OfflineHomeDeviceKey
-import com.blazify.music.constants.OfflineHomeDownloadedKey
-import com.blazify.music.utils.OfflineKinds
-import com.blazify.music.utils.OfflineSongs
 import com.blazify.music.constants.HiddenSongIdsKey
 import com.blazify.music.constants.BlockedArtistsKey
 import com.blazify.music.constants.HideVideoSongsKey
@@ -51,7 +43,6 @@ import com.blazify.music.db.entities.Album
 import com.blazify.music.db.entities.LocalItem
 import com.blazify.music.db.entities.Song
 import com.blazify.music.db.entities.SpeedDialItem
-import com.blazify.music.extensions.filterExplicit
 import com.blazify.music.extensions.filterVideoSongs
 import com.blazify.music.extensions.filterBlockedArtists
 import com.blazify.music.extensions.toEnum
@@ -68,18 +59,14 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -139,33 +126,7 @@ class HomeViewModel @Inject constructor(
     val syncUtils: SyncUtils,
     val wrappedManager: WrappedManager,
     private val wrappedAudioService: WrappedAudioService,
-    private val offlineSongs: OfflineSongs,
 ) : ViewModel() {
-    /**
-     * Every song that plays with no connection: downloaded, kept whole in the song cache, or one
-     * of the listener's own files, less the kinds switched off in Settings › Content › Home when
-     * offline. Home's shuffle and the greeting card's buttons play these when there is no
-     * connection, instead of asking YouTube for a radio that cannot come. Read when a button is
-     * pressed rather than kept up to date, since most days nobody asks.
-     */
-    suspend fun songsOnPhone(): List<Song> =
-        withContext(Dispatchers.IO) {
-            val kinds =
-                OfflineKinds(
-                    cached = context.dataStore.get(OfflineHomeCachedKey, true),
-                    downloaded = context.dataStore.get(OfflineHomeDownloadedKey, true),
-                    device = context.dataStore.get(OfflineHomeDeviceKey, true),
-                )
-            val hideExplicit = context.dataStore.get(HideExplicitKey, false)
-            offlineSongs
-                .all()
-                .filter { kinds.allows(it.sources) }
-                .map { it.song }
-                // A shuffle of music, so podcast episodes kept for later are left to their own page.
-                .filterNot { it.song.isEpisode }
-                .filterExplicit(hideExplicit)
-        }
-
     val isRefreshing = MutableStateFlow(false)
     val isLoading = MutableStateFlow(false)
 
@@ -184,8 +145,6 @@ class HomeViewModel @Inject constructor(
     val similarRecommendations = MutableStateFlow<List<SimilarRecommendation>?>(null)
     val accountPlaylists = MutableStateFlow<List<PlaylistItem>?>(null)
     val homePage = MutableStateFlow<HomePage?>(null)
-    /** What is trending in this person's country, from YouTube's charts; null where none. */
-    val trendingHere = MutableStateFlow<HomePage.Section?>(null)
     val explorePage = MutableStateFlow<ExplorePage?>(null)
     val communityPlaylists = MutableStateFlow<List<CommunityPlaylistItem>?>(null)
     val selectedChip = MutableStateFlow<HomePage.Chip?>(null)
@@ -393,11 +352,6 @@ class HomeViewModel @Inject constructor(
         WrappedConstants.isSeason() && (!seen || showWrappedPref)
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
 
-    // The greeting card's year-video button: its own season, and only with five songs to show.
-    val showWrappedVideoButton: StateFlow<Boolean> = wrappedManager.state.map { state ->
-        WrappedConstants.isVideoSeason() && state.isDataReady && state.topSongs.size >= 5
-    }.stateIn(viewModelScope, SharingStarted.Lazily, false)
-
     val wrappedSeen: StateFlow<Boolean> = context.dataStore.data.map { prefs ->
         prefs[WrappedSeenYearKey] == WrappedConstants.year()
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
@@ -414,15 +368,10 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    /**
-     * The card's ✕: the card goes for this year and Settings › Content › Show Wrapped card reads
-     * off, so the switch and the card always agree and the switch brings it back.
-     */
-    fun hideWrappedCard() {
+    fun markWrappedAsSeen() {
         viewModelScope.launch(Dispatchers.IO) {
             context.safeDataStoreEdit {
                 it[WrappedSeenYearKey] = WrappedConstants.year()
-                it[ShowWrappedCardKey] = false
             }
         }
     }
@@ -565,47 +514,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    /**
-     * YouTube's shelves follow where the connection comes from, not the country chosen in
-     * Settings, and a phone set to "English (United States)" says nothing about where its owner
-     * is. The charts take a country, so this shelf is the one that follows the chosen country,
-     * else the mobile network's. Its "Trending 20 <country>" list is used; countries without
-     * charts of their own (Nepal, for one) get none, and no shelf.
-     */
-    private suspend fun loadTrendingHere(
-        hideExplicit: Boolean,
-        hideVideoSongs: Boolean,
-        hiddenSongIds: Set<String>,
-        blockedArtists: Set<String>,
-    ) {
-        val chosen = context.dataStore.get(ContentCountryKey, SYSTEM_DEFAULT).takeUnless { it == SYSTEM_DEFAULT }
-        val country = festivalCountry(context, chosen) ?: return
-        val chart =
-            YouTube.getChartsPage(country = country).getOrNull()
-                ?.sections?.flatMap { it.items }
-                ?.filterIsInstance<PlaylistItem>()
-                // The trending list is the one YouTube Music builds itself (OLAK5uy_…); the others
-                // are music-video charts.
-                ?.firstOrNull { it.id.startsWith("OLAK5uy_") }
-                ?: return
-        val songs =
-            YouTube.playlist(chart.id).getOrNull()?.songs
-                ?.filterExplicit(hideExplicit)
-                ?.filterVideoSongs(hideVideoSongs)
-                ?.filter { it.id !in hiddenSongIds && it.artists.none { a -> BlockedArtists.isBlocked(blockedArtists, a.id, a.name) } }
-                ?.distinctBy { it.id }
-                ?.takeIf { it.size >= 4 }
-                ?: return
-        trendingHere.value =
-            HomePage.Section(
-                title = chart.title,
-                label = null,
-                thumbnail = null,
-                endpoint = BrowseEndpoint(browseId = "VL${chart.id}"),
-                items = songs,
-            )
-    }
-
     private suspend fun getCommunityPlaylists() {
         val fromTimeStamp = LocalDateTime.now().minusWeeks(4)
         val artistSeeds = database.mostPlayedArtists(fromTimeStamp, limit = 10).first()
@@ -692,36 +600,8 @@ class HomeViewModel @Inject constructor(
 
         // Phase 1: Load essential sections in parallel — local DB (fast) + YouTube home page.
         // isLoading is set to false as soon as all Phase 1 tasks complete so the UI appears quickly.
-        fun forShowing(page: HomePage) =
-            page.copy(
-                sections = page.sections.mapNotNull { section ->
-                    val filtered = section.items
-                        .filterOutNulls()
-                        .filterExplicit(hideExplicit)
-                        .filterVideoSongs(hideVideoSongs)
-                        .filterYoutubeShorts(hideYoutubeShorts)
-                    if (filtered.isEmpty()) null else section.copy(items = filtered)
-                }
-            )
-
-        var showingKept = false
-
         coroutineScope {
             launch(Dispatchers.IO) { getQuickPicks() }
-
-            // Last time's home page right away, so opening the app shows music rather than
-            // placeholders while YouTube answers. Its next-page token may have run out, so it
-            // goes without one; the fresh page brings its own.
-            launch(Dispatchers.IO) {
-                val kept = com.blazify.music.utils.KeptHome.read(context) ?: return@launch
-                YouTube.homeFromKept(kept).onSuccess { page ->
-                    if (homePage.value == null) {
-                        page.chips?.let { YouTubeBrowseViewModel.rememberChips(it) }
-                        homePage.value = forShowing(page).copy(continuation = null)
-                        showingKept = com.blazify.music.utils.KeptHome.isRecent(context)
-                    }
-                }
-            }
 
             launch(Dispatchers.IO) {
                 forgottenFavorites.value = forgottenSongs()
@@ -739,20 +619,20 @@ class HomeViewModel @Inject constructor(
             }
 
             launch(Dispatchers.IO) {
-                YouTube.homeToKeep().onSuccess { (page, text) ->
+                YouTube.home().onSuccess { page ->
                     // Mood pages pick their placeholder by these; known from here, the first
                     // one opened is drawn in the right shape too.
                     page.chips?.let { YouTubeBrowseViewModel.rememberChips(it) }
-                    // Swapped in under someone's thumb, the shelves would jump just as they reach
-                    // for one. A recent page stays until the next start or a pull to refresh;
-                    // the fresh one is what those will show.
-                    homePage.value =
-                        if (showingKept) {
-                            homePage.value?.copy(continuation = page.continuation)
-                        } else {
-                            forShowing(page)
+                    homePage.value = page.copy(
+                        sections = page.sections.mapNotNull { section ->
+                            val filtered = section.items
+                                .filterOutNulls()
+                                .filterExplicit(hideExplicit)
+                                .filterVideoSongs(hideVideoSongs)
+                                .filterYoutubeShorts(hideYoutubeShorts)
+                            if (filtered.isEmpty()) null else section.copy(items = filtered)
                         }
-                    com.blazify.music.utils.KeptHome.write(context, text)
+                    )
                 }.onFailure { reportException(it) }
             }
 
@@ -770,8 +650,6 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) { getDailyDiscover() }
 
         viewModelScope.launch(Dispatchers.IO) { getCommunityPlaylists() }
-
-        viewModelScope.launch(Dispatchers.IO) { loadTrendingHere(hideExplicit, hideVideoSongs, hiddenSongIds, blockedArtists) }
 
         viewModelScope.launch(Dispatchers.IO) {
             YouTube.explore().onSuccess { page ->
@@ -1017,41 +895,21 @@ class HomeViewModel @Inject constructor(
 
         // Prepare wrapped data in background
         viewModelScope.launch(Dispatchers.IO) {
-            // The card needs the data, and so does the greeting card's video button, which stays
-            // when the Wrapped card is closed.
-            showWrappedCard.map { it || WrappedConstants.isVideoSeason() }.distinctUntilChanged().collect { shouldShow ->
+            showWrappedCard.collect { shouldShow ->
                 if (shouldShow && !wrappedManager.state.value.isDataReady) {
                     try {
                         wrappedManager.prepare()
                         val state = wrappedManager.state.first { it.isDataReady }
-                        // Only the first songs' streams and chorus points are looked up here, no
-                        // audio, so Wrapped's music starts the moment it opens.
-                        wrappedAudioService.warm(state.trackMap.values.filterNotNull().distinct().take(2))
+                        val trackMap = state.trackMap
+                        if (trackMap.isNotEmpty()) {
+                            val firstTrackId = trackMap.entries.first().value
+                            wrappedAudioService.prepareTrack(firstTrackId)
+                        }
                     } catch (e: Exception) {
                         reportException(e)
                     }
                 }
             }
-        }
-
-        // Songs played since the year was counted: count again a little after the plays settle,
-        // so the Wrapped card and the year-video button follow without reopening the app.
-        viewModelScope.launch(Dispatchers.IO) {
-            val year = WrappedConstants.year()
-            database
-                .getTotalPlayTimeInRange(WrappedConstants.start(year), WrappedConstants.end(year))
-                .distinctUntilChanged()
-                .drop(1)
-                .collectLatest {
-                    delay(3_000)
-                    if (wrappedManager.state.value.isDataReady) {
-                        try {
-                            wrappedManager.prepare(again = true)
-                        } catch (e: Exception) {
-                            reportException(e)
-                        }
-                    }
-                }
         }
 
         // Listen for cookie changes and reload account data
@@ -1102,36 +960,6 @@ class HomeViewModel @Inject constructor(
 
     private var isHomeDataLoaded = false
 
-    /** Returns once the phone's network is up and Android has checked it reaches the internet. */
-    private suspend fun awaitWorkingInternet() {
-        val manager = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return
-        fun works() =
-            manager.getNetworkCapabilities(manager.activeNetwork)
-                ?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
-        if (works()) return
-        kotlinx.coroutines.suspendCancellableCoroutine { continuation ->
-            val callback =
-                object : android.net.ConnectivityManager.NetworkCallback() {
-                    override fun onCapabilitiesChanged(
-                        network: android.net.Network,
-                        capabilities: android.net.NetworkCapabilities,
-                    ) {
-                        if (capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) &&
-                            continuation.isActive
-                        ) {
-                            runCatching { manager.unregisterNetworkCallback(this) }
-                            continuation.resume(Unit) { _, _, _ -> }
-                        }
-                    }
-                }
-            if (runCatching { manager.registerDefaultNetworkCallback(callback) }.isFailure) {
-                continuation.resume(Unit) { _, _, _ -> }
-                return@suspendCancellableCoroutine
-            }
-            continuation.invokeOnCancellation { runCatching { manager.unregisterNetworkCallback(callback) } }
-        }
-    }
-
     fun loadHomeData() {
         if (isHomeDataLoaded) return
         viewModelScope.launch(Dispatchers.IO) {
@@ -1147,16 +975,6 @@ class HomeViewModel @Inject constructor(
 
                 isHomeDataLoaded = true
                 load()
-                // Opened without a connection (or before the phone had one, right after it
-                // started): nothing loaded, and nothing tried again once the connection came,
-                // so Home stayed blank until a pull to refresh. Try again when it is back.
-                var tries = 0
-                while (homePage.value == null && tries < 3) {
-                    awaitWorkingInternet()
-                    kotlinx.coroutines.delay(1500L * (tries + 1))
-                    tries++
-                    if (homePage.value == null && !isRefreshing.value) load()
-                }
             } catch (e: Exception) {
                 isHomeDataLoaded = false
                 Timber.e(e, "Failed to load home data")
