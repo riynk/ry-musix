@@ -33,20 +33,20 @@ jobs:
 
           BRANCHES = ["main", "player-configs", "release/9.17.0", "weblate-blazify-app"]
           TERM_RE = re.compile(r"blazify|blaze", re.I)
-          URL_RE = re.compile(r"https?://[^\\s<>\\"'\x60)]+", re.I)
-          EMAIL_RE = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", re.I)
-          GITHUB_RE = re.compile(r"(?:https?://)?(?:www\\.)?github\\.com/([A-Za-z0-9_.-]+)(?:/([A-Za-z0-9_.-]+))?", re.I)
+          URL_RE = re.compile(r"""https?://[^\s<>"'\x60)]+""", re.I)
+          EMAIL_RE = re.compile(r"""[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}""", re.I)
+          GITHUB_RE = re.compile(r"""(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9_.-]+)(?:/([A-Za-z0-9_.-]+))?""", re.I)
 
           def git(*args):
               return subprocess.run(["git", *args], check=True, stdout=subprocess.PIPE).stdout
 
           def classify(path, line):
               p, s = path.lower(), line.lower()
-              if re.search(r"applicationid|namespace|package\\s|rootproject\\.name|buildconfig|discord_app_id", s):
+              if re.search(r"""applicationid|namespace|package\s|rootproject\.name|buildconfig|discord_app_id""", s):
                   return "package / app identifier"
-              if re.search(r"implementation\\(|api\\(|compileonly|jitpack|extractor|dependency|maven|artifact", s) or "gradle" in p:
+              if re.search(r"""implementation\(|api\(|compileonly|jitpack|extractor|dependency|maven|artifact""", s) or "gradle" in p:
                   return "dependency / build configuration"
-              if re.search(r"https?://|github\\.com|discord\\.(gg|com)|play\\.google|mailto:|url\\s*[:=]", s):
+              if re.search(r"""https?://|github\.com|discord\.(gg|com)|play\.google|mailto:|url\s*[:=]""", s):
                   return "URL / profile / contact"
               if re.search(r"app_name|android:label|title|brand|publisher|copyright|website|support|about", s):
                   return "visible name / metadata"
@@ -66,7 +66,7 @@ jobs:
 
           for branch in BRANCHES:
               git("checkout", "--force", "--detach", f"origin/{branch}")
-              raw_paths = git("ls-files", "-z").split(b"\\0")
+              raw_paths = git("ls-files", "-z").split(b"\0")
               paths = [x.decode("utf-8", "replace") for x in raw_paths if x]
               hits = []
               url_locations = defaultdict(list)
@@ -80,6 +80,8 @@ jobs:
               binary_hits = []
 
               for rel in paths:
+                  if rel == ".github/workflows/identity-audit.yml":
+                      continue  # exclude this self-auditing helper from the results
                   path = Path(rel)
                   name_matches = list(TERM_RE.finditer(rel))
                   if name_matches:
@@ -91,7 +93,7 @@ jobs:
 
                   try:
                       text = data.decode("utf-8")
-                      is_text = b"\\0" not in data
+                      is_text = b"\0" not in data
                   except UnicodeDecodeError:
                       text, is_text = "", False
 
@@ -239,7 +241,7 @@ jobs:
           report.append("- Git history, deleted files, release attachments, GitHub repository metadata, and remote service account settings are outside branch working-tree scans.")
           report.append("- A legacy package namespace or dependency name is not automatically a user-facing brand. Review categories before changing technical identifiers.")
 
-          Path("identity-audit.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+          Path("identity-audit.md").write_text("\n".join(report) + "\n", encoding="utf-8")
           payload = {
               "branches": results,
               "github_accounts_or_repositories": {k: v for k, v in combined_gh.items()},
