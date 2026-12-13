@@ -1,0 +1,54 @@
+name: Verify Rymusix Android debug build
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/rymusix-build-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Create temporary CI signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -noprompt \
+            -keystore "$RUNNER_TEMP/rymusix-debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Rymusix CI, OU=Build, O=Rymusix, C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
+      - name: Build FOSS debug APK
+        shell: bash
+        env:
+          RYMUSIX_DEBUG_KEYSTORE_PATH: ${{ runner.temp }}/rymusix-debug.keystore
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew :app:assembleFossDebug --no-daemon --stacktrace
+
+      - name: Upload APK verification artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rymusix-foss-debug
+          path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
