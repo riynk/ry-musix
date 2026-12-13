@@ -274,7 +274,7 @@ jobs:
       - name: Upload complete location inventory
         uses: actions/upload-artifact@v4
         with:
-          name: rymusix-blazify-identity-audit
+          name: rymusix-identity-audit
           path: |
             identity-audit.md
             identity-audit.json
