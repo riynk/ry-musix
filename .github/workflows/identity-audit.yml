@@ -1,0 +1,275 @@
+name: Audit legacy Blazify identities
+
+on:
+  push:
+    paths:
+      - ".github/workflows/identity-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout all destination branches
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan all branches and build inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+          cat > "$RUNNER_TEMP/audit_identity.py" <<'PY'
+          import json
+          import re
+          import subprocess
+          from collections import Counter, defaultdict
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          BRANCHES = ["main", "player-configs", "release/9.17.0", "weblate-blazify-app"]
+          TERM_RE = re.compile(r"blazify|blaze", re.I)
+          URL_RE = re.compile(r"https?://[^\\s<>\\"'\x60)]+", re.I)
+          EMAIL_RE = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", re.I)
+          GITHUB_RE = re.compile(r"(?:https?://)?(?:www\\.)?github\\.com/([A-Za-z0-9_.-]+)(?:/([A-Za-z0-9_.-]+))?", re.I)
+
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, stdout=subprocess.PIPE).stdout
+
+          def classify(path, line):
+              p, s = path.lower(), line.lower()
+              if re.search(r"applicationid|namespace|package\\s|rootproject\\.name|buildconfig|discord_app_id", s):
+                  return "package / app identifier"
+              if re.search(r"implementation\\(|api\\(|compileonly|jitpack|extractor|dependency|maven|artifact", s) or "gradle" in p:
+                  return "dependency / build configuration"
+              if re.search(r"https?://|github\\.com|discord\\.(gg|com)|play\\.google|mailto:|url\\s*[:=]", s):
+                  return "URL / profile / contact"
+              if re.search(r"app_name|android:label|title|brand|publisher|copyright|website|support|about", s):
+                  return "visible name / metadata"
+              if any(x in p for x in ("readme", "license", "notice", "migration", "roadmap", "changelog")):
+                  return "documentation"
+              return "source / configuration / other"
+
+          def clean_url(value):
+              return value.rstrip(".,;:!?]}")
+
+          results = []
+          report = []
+          combined_hits = []
+          combined_urls = defaultdict(list)
+          combined_emails = defaultdict(list)
+          combined_gh = defaultdict(list)
+
+          for branch in BRANCHES:
+              git("checkout", "--force", "--detach", f"origin/{branch}")
+              raw_paths = git("ls-files", "-z").split(b"\\0")
+              paths = [x.decode("utf-8", "replace") for x in raw_paths if x]
+              hits = []
+              url_locations = defaultdict(list)
+              email_locations = defaultdict(list)
+              gh_locations = defaultdict(list)
+              category_counts = Counter()
+              term_counts = Counter()
+              term_line_counts = Counter()
+              file_counts = Counter()
+              filename_hits = []
+              binary_hits = []
+
+              for rel in paths:
+                  path = Path(rel)
+                  name_matches = list(TERM_RE.finditer(rel))
+                  if name_matches:
+                      filename_hits.append({"path": rel, "matches": [m.group(0) for m in name_matches]})
+                  try:
+                      data = path.read_bytes()
+                  except (OSError, IsADirectoryError):
+                      continue
+
+                  try:
+                      text = data.decode("utf-8")
+                      is_text = b"\\0" not in data
+                  except UnicodeDecodeError:
+                      text, is_text = "", False
+
+                  if not is_text:
+                      raw_matches = list(TERM_RE.finditer(data.decode("latin-1")))
+                      if raw_matches:
+                          binary_hits.append({"path": rel, "occurrences": len(raw_matches),
+                                              "terms": [m.group(0) for m in raw_matches]})
+                      continue
+
+                  for line_no, line in enumerate(text.splitlines(), 1):
+                      matches = list(TERM_RE.finditer(line))
+                      if matches:
+                          terms = [m.group(0) for m in matches]
+                          counts = Counter("Blazify" if m.group(0).lower() == "blazify" else "Blaze" for m in matches)
+                          for term, amount in counts.items():
+                              term_counts[term] += amount
+                              term_line_counts[term] += 1
+                          category = classify(rel, line)
+                          category_counts[category] += len(matches)
+                          file_counts[rel] += len(matches)
+                          hit = {
+                              "branch": branch, "path": rel, "line": line_no,
+                              "terms": terms, "count": len(matches),
+                              "category": category, "text": line.strip()[:240]
+                          }
+                          hits.append(hit)
+                          combined_hits.append(hit)
+
+                      for raw_url in URL_RE.findall(line):
+                          url = clean_url(raw_url)
+                          if not url:
+                              continue
+                          location = f"{rel}:{line_no}"
+                          url_locations[url].append(location)
+                          parsed = urlparse(url)
+                          host = (parsed.netloc or "").lower()
+                          if host.endswith("github.com") or host.endswith("discord.com") or host.endswith("discord.gg") or host.endswith("play.google.com") or host.endswith("youtube.com") or host.endswith("youtu.be") or host.endswith("t.me") or host.endswith("telegram.me") or host.endswith("twitter.com") or host.endswith("x.com") or host.endswith("instagram.com") or host.endswith("facebook.com") or "blazify" in host:
+                              combined_urls[url].append({"branch": branch, "location": location})
+
+                      for email in EMAIL_RE.findall(line):
+                          email_locations[email].append(f"{rel}:{line_no}")
+                          combined_emails[email].append({"branch": branch, "location": f"{rel}:{line_no}"})
+
+                      for match in GITHUB_RE.finditer(line):
+                          owner, repo = match.group(1), match.group(2)
+                          account = owner if not repo else f"{owner}/{repo}"
+                          gh_locations[account].append(f"{rel}:{line_no}")
+                          combined_gh[account].append({"branch": branch, "location": f"{rel}:{line_no}"})
+
+              result = {
+                  "branch": branch, "tracked_files": len(paths),
+                  "text_files_scanned": len(paths) - sum(1 for _ in binary_hits),
+                  "blazify_occurrences": term_counts["Blazify"],
+                  "blaze_occurrences": term_counts["Blaze"],
+                  "total_text_occurrences": sum(term_counts.values()),
+                  "blazify_hit_lines": term_line_counts["Blazify"],
+                  "blaze_hit_lines": term_line_counts["Blaze"],
+                  "files_with_hits": len(file_counts),
+                  "filename_hits": len(filename_hits),
+                  "binary_file_hits": sum(x["occurrences"] for x in binary_hits),
+                  "categories": dict(category_counts),
+                  "top_files": file_counts.most_common(25),
+                  "hits": hits, "filename_hits_detail": filename_hits, "binary_hits": binary_hits,
+                  "urls": {u: loc for u, loc in url_locations.items()},
+                  "emails": {u: loc for u, loc in email_locations.items()},
+                  "github_refs": {u: loc for u, loc in gh_locations.items()}
+              }
+              results.append(result)
+
+          report.append("# Rymusix / Blazify identity audit")
+          report.append("")
+          report.append("Scope: current destination branch snapshots; case-insensitive search for `Blazify` and `Blaze` in every tracked UTF-8 text file, plus tracked filenames and detectable raw strings in binary files. Counts are literal text occurrences, not unique identifiers.")
+          report.append("")
+          report.append("## Summary by branch")
+          report.append("")
+          report.append("| Branch | Tracked files | Text occurrences | Blazify | Blaze | Hit lines | Files with hits | Filename hits | Binary hits |")
+          report.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+          for r in results:
+              report.append(f"| `{r['branch']}` | {r['tracked_files']} | {r['total_text_occurrences']} | {r['blazify_occurrences']} | {r['blaze_occurrences']} | {r['blazify_hit_lines'] + r['blaze_hit_lines']} | {r['files_with_hits']} | {r['filename_hits']} | {r['binary_file_hits']} |")
+          report.append("")
+          report.append("## Exact locations")
+          report.append("")
+          for r in results:
+              report.append(f"### `{r['branch']}`")
+              report.append("")
+              report.append(f"Occurrences: **{r['total_text_occurrences']}**; categories: " + ", ".join(f"{k}: {v}" for k, v in sorted(r["categories"].items())))
+              report.append("")
+              if r["hits"]:
+                  report.append("| Path | Line | Match | Category | Source line (truncated to 240 chars) |")
+                  report.append("|---|---:|---|---|---|")
+                  for h in r["hits"]:
+                      terms = ", ".join(h["terms"])
+                      snippet = h["text"].replace("|", "\\|")
+                      report.append(f"| `{h['path']}` | {h['line']} | {terms} | {h['category']} | `{snippet}` |")
+              else:
+                  report.append("No text matches.")
+              report.append("")
+              if r["filename_hits_detail"]:
+                  report.append("Filename matches: " + "; ".join(f"`{x['path']}` ({', '.join(x['matches'])})" for x in r["filename_hits_detail"]))
+                  report.append("")
+              if r["binary_hits"]:
+                  report.append("Raw binary string matches: " + "; ".join(f"`{x['path']}` ({x['occurrences']})" for x in r["binary_hits"]))
+                  report.append("")
+
+          report.append("## URLs / profiles / public destinations")
+          report.append("")
+          all_url_locations = defaultdict(list)
+          for r in results:
+              for url, locations in r["urls"].items():
+                  all_url_locations[url].extend([f"{r['branch']}:{loc}" for loc in locations])
+          if all_url_locations:
+              report.append("| URL | Branch and locations |")
+              report.append("|---|---|")
+              for url, locs in sorted(all_url_locations.items()):
+                  report.append(f"| <{url}> | {', '.join(sorted(set(locs)))} |")
+          else:
+              report.append("No matching public URL patterns found.")
+          report.append("")
+
+          report.append("## GitHub accounts and repository references")
+          report.append("")
+          if combined_gh:
+              report.append("| Account / repository | Locations |")
+              report.append("|---|---|")
+              for account, locs in sorted(combined_gh.items()):
+                  report.append(f"| `{account}` | {', '.join(sorted(set(x['branch'] + ':' + x['location'] for x in locs)))} |")
+          else:
+              report.append("No GitHub profile/repository URLs found.")
+          report.append("")
+
+          report.append("## Email addresses")
+          report.append("")
+          if combined_emails:
+              report.append("| Email | Locations |")
+              report.append("|---|---|")
+              for email, locs in sorted(combined_emails.items()):
+                  report.append(f"| `{email}` | {', '.join(sorted(set(x['branch'] + ':' + x['location'] for x in locs)))} |")
+          else:
+              report.append("No email addresses found.")
+          report.append("")
+          report.append("## Audit caveats")
+          report.append("")
+          report.append("- Binary assets are checked for raw uncompressed ASCII strings only; compressed image pixels/logos are not OCR-scanned.")
+          report.append("- Git history, deleted files, release attachments, GitHub repository metadata, and remote service account settings are outside branch working-tree scans.")
+          report.append("- A legacy package namespace or dependency name is not automatically a user-facing brand. Review categories before changing technical identifiers.")
+
+          Path("identity-audit.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+          payload = {
+              "branches": results,
+              "github_accounts_or_repositories": {k: v for k, v in combined_gh.items()},
+              "emails": {k: v for k, v in combined_emails.items()},
+              "urls": {k: v for k, v in combined_urls.items()}
+          }
+          Path("identity-audit.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+          total = sum(r["total_text_occurrences"] for r in results)
+          print(f"IDENTITY_AUDIT_SUMMARY total_text_occurrences={total}")
+          for r in results:
+              print(f"BRANCH {r['branch']}: files={r['tracked_files']} matches={r['total_text_occurrences']} Blazify={r['blazify_occurrences']} Blaze={r['blaze_occurrences']} hit_files={r['files_with_hits']}")
+          print("URL_COUNT", len(payload["urls"]), "GITHUB_REF_COUNT", len(combined_gh), "EMAIL_COUNT", len(combined_emails))
+          PY
+          python3 "$RUNNER_TEMP/audit_identity.py"
+
+          {
+            echo "## Blazify / Blaze identity audit"
+            echo
+            sed -n '/## Summary by branch/,/## Exact locations/p' identity-audit.md
+            echo
+            sed -n '/## URLs \/ profiles \/ public destinations/,/## Audit caveats/p' identity-audit.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload complete location inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: rymusix-blazify-identity-audit
+          path: |
+            identity-audit.md
+            identity-audit.json
+          if-no-files-found: error
+          retention-days: 30
