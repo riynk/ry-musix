@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.innertube"
+    namespace = "com.rymusix.innertube"
     compileSdk = 37
 
     defaultConfig {

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.lastfm"
+    namespace = "com.rymusix.lastfm"
     compileSdk = 37
 
     defaultConfig {

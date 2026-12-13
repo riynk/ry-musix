@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.Blazify" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.Rymusix" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowMinWidthMinor">100%</item>
@@ -13,18 +13,18 @@
     </style>
 
     <!-- Cold-start theme: shows the branded window background until the activity
-         draws, then MainActivity swaps back to Theme.Blazify. -->
-    <style name="Theme.Blazify.Splash" parent="Theme.Blazify">
+         draws, then MainActivity swaps back to Theme.Rymusix. -->
+    <style name="Theme.Rymusix.Splash" parent="Theme.Rymusix">
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
 
     <!-- Widget Theme with Material 3 colors fallback for API < 31 -->
-    <style name="Theme.Widget.Blazify" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <style name="Theme.Widget.Rymusix" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:colorBackground">#E6E1E5</item>
     </style>
 
     <!-- Transparent theme for Music Recognizer Tile Service -->
-    <style name="Theme.Blazify.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar">
+    <style name="Theme.Rymusix.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowIsFloating">false</item>
@@ -33,7 +33,7 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
-    <style name="BlazifyPlaylistWidgetCard">
+    <style name="RymusixPlaylistWidgetCard">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
@@ -41,12 +41,12 @@
         <item name="android:gravity">center_horizontal</item>
     </style>
 
-    <style name="BlazifyPlaylistWidgetArtworkFrame">
+    <style name="RymusixPlaylistWidgetArtworkFrame">
         <item name="android:layout_width">64dp</item>
         <item name="android:layout_height">64dp</item>
     </style>
 
-    <style name="BlazifyPlaylistWidgetArtwork">
+    <style name="RymusixPlaylistWidgetArtwork">
         <item name="android:layout_width">64dp</item>
         <item name="android:layout_height">64dp</item>
         <item name="android:scaleType">centerCrop</item>
@@ -54,7 +54,7 @@
         <item name="android:contentDescription">@string/widget_playlists</item>
     </style>
 
-    <style name="BlazifyPlaylistWidgetCardPlayButton">
+    <style name="RymusixPlaylistWidgetCardPlayButton">
         <item name="android:layout_width">26dp</item>
         <item name="android:layout_height">26dp</item>
         <item name="android:layout_gravity">bottom|end</item>
@@ -63,7 +63,7 @@
         <item name="android:background">@drawable/widget_play_button_circular</item>
     </style>
 
-    <style name="BlazifyPlaylistWidgetCardPlayIcon">
+    <style name="RymusixPlaylistWidgetCardPlayIcon">
         <item name="android:layout_width">15dp</item>
         <item name="android:layout_height">15dp</item>
         <item name="android:layout_gravity">center</item>
@@ -71,7 +71,7 @@
         <item name="android:contentDescription">@string/play</item>
     </style>
 
-    <style name="BlazifyPlaylistWidgetCardTitle">
+    <style name="RymusixPlaylistWidgetCardTitle">
         <item name="android:layout_width">68dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">5dp</item>

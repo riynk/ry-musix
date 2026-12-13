@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.lrclib"
+    namespace = "com.rymusix.lrclib"
     compileSdk = 37
 
     defaultConfig {

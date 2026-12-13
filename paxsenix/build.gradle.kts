@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.blazify.paxsenix"
+    namespace = "com.rymusix.paxsenix"
     compileSdk = 37
 
     defaultConfig {

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="discord_error_not_configured">Discord integration is not configured for this Rymusix build yet.</string>
+</resources>

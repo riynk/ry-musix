@@ -21,10 +21,10 @@ if (localPropertiesFile.exists()) {
 }
 
 val baseApplicationId = "com.rymusix.music"
-val applicationIdOverride = System.getenv("BLAZIFY_APPLICATION_ID")?.takeIf { it.isNotBlank() }
-val appNameOverride = System.getenv("BLAZIFY_APP_NAME")?.takeIf { it.isNotBlank() }
-val debugKeystorePathOverride = System.getenv("BLAZIFY_DEBUG_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
-val debugKeystorePassword = System.getenv("BLAZIFY_DEBUG_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+val applicationIdOverride = System.getenv("RYMUSIX_APPLICATION_ID")?.takeIf { it.isNotBlank() }
+val appNameOverride = System.getenv("RYMUSIX_APP_NAME")?.takeIf { it.isNotBlank() }
+val debugKeystorePathOverride = System.getenv("RYMUSIX_DEBUG_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+val debugKeystorePassword = System.getenv("RYMUSIX_DEBUG_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
 
 /**
  * Release signing credentials, from the environment or local.properties.
@@ -38,8 +38,8 @@ fun releaseSecret(name: String): String? =
 val releaseStorePassword = releaseSecret("STORE_PASSWORD")
 val releaseKeyAlias = releaseSecret("KEY_ALIAS")
 val releaseKeyPassword = releaseSecret("KEY_PASSWORD")
-val debugKeyAlias = System.getenv("BLAZIFY_DEBUG_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
-val debugKeyPassword = System.getenv("BLAZIFY_DEBUG_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+val debugKeyAlias = System.getenv("RYMUSIX_DEBUG_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
+val debugKeyPassword = System.getenv("RYMUSIX_DEBUG_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
 val persistentDebugKeystoreFile = file("persistent-debug.keystore")
 val workflowDebugKeystoreFile = debugKeystorePathOverride?.let(::file)
 
@@ -101,7 +101,7 @@ abstract class GenerateProtoTask : DefaultTask() {
 }
 
 android {
-    namespace = "com.blazify.music"
+    namespace = "com.rymusix.music"
     compileSdk = 37
 
     defaultConfig {

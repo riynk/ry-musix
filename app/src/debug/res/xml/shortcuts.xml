@@ -7,9 +7,9 @@
         android:shortcutId="search"
         android:shortcutShortLabel="@string/search">
         <intent
-            android:action="com.blazify.music.action.SEARCH"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music.debug" />
+            android:action="com.rymusix.music.action.SEARCH"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music.debug" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -17,8 +17,8 @@
         android:shortcutId="library"
         android:shortcutShortLabel="@string/filter_library">
         <intent
-            android:action="com.blazify.music.action.LIBRARY"
-            android:targetClass="com.blazify.music.MainActivity"
-            android:targetPackage="com.blazify.music.debug" />
+            android:action="com.rymusix.music.action.LIBRARY"
+            android:targetClass="com.rymusix.music.MainActivity"
+            android:targetPackage="com.rymusix.music.debug" />
     </shortcut>
 </shortcuts>
