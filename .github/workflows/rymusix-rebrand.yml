@@ -1,0 +1,417 @@
+name: Apply Rymusix identity across Android branches
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/rymusix-rebrand.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Rebrand every branch in this repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "riynk"
+          git config user.email "riynkazis@gmail.com"
+          git fetch origin --prune
+
+          python3 - <<'PY'
+          import re
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          BRANCHES = ["main", "weblate-blazify-app", "release/9.17.0", "player-configs"]
+          RENAMED_BRANCHES = {"weblate-blazify-app": "weblate-rymusix-app"}
+          REPO = "https://github.com/riynk/ry-musix"
+          API = "https://api.github.com/repos/riynk/ry-musix"
+          RAW_MANIFEST = "https://raw.githubusercontent.com/riynk/ry-musix/main/update-manifest.json"
+
+          def git(*args):
+              return subprocess.run(
+                  ["git", *args], check=True, stdout=subprocess.PIPE,
+                  stderr=subprocess.PIPE
+              ).stdout.decode("utf-8", "replace")
+
+          def brand_token(match):
+              value = match.group(0)
+              if value.isupper():
+                  return "RYMUSIX" if value.lower() == "blazify" else "RYM"
+              if value.islower():
+                  return "rymusix" if value == "blazify" else "rym"
+              return "Rymusix" if value.lower() == "blazify" else "Rym"
+
+          def transform_text(text, path):
+              keep = "__RYMUSIX_EXTERNAL_EXTRACTOR_COORDINATE__"
+              text = text.replace("com.github.rajendra7169:BlazifyExtractor", keep)
+
+              url_replacements = [
+                  ("https://gitlab.com/hackerraja7169/blazify/-/raw/player-configs/player_configs.json",
+                   "https://raw.githubusercontent.com/riynk/ry-musix/player-configs/player_configs.json"),
+                  ("https://cdn.jsdelivr.net/gh/rajendra7169/blazify@player-configs/player_configs.json",
+                   "https://cdn.jsdelivr.net/gh/riynk/ry-musix@player-configs/player_configs.json"),
+                  ("https://api.github.com/repos/rajendra7169/blazify", API),
+                  ("https://raw.githubusercontent.com/rajendra7169/blazify", "https://raw.githubusercontent.com/riynk/ry-musix"),
+                  ("https://github.com/BlazifyGroup/Blazify", REPO),
+                  ("https://github.com/rajendra7169/blazify", REPO),
+                  ("https://github.com/rajendra7169", "https://github.com/riynk"),
+                  ("https://www.rajendrapandey.info.np/", REPO),
+                  ("https://rajendrapandey.info.np/blazify/home.json", RAW_MANIFEST),
+                  ("rajendrapandey.info.np", "github.com/riynk/ry-musix"),
+                  ("rajendrapandey199971@gmail.com", "riynkazis@gmail.com"),
+                  ("https://www.instagram.com/raja.indra7169", "https://github.com/riynk"),
+              ]
+              for old, new in url_replacements:
+                  text = text.replace(old, new)
+
+              text = re.sub(
+                  r"(?im)^(\s*\*\s*)Blazify Project \(C\) 2026\s*$",
+                  r"\1Rymusix Android version; upstream attribution is retained in NOTICE.",
+                  text,
+              )
+              text = re.sub(r"(?i)blazify|blaze", brand_token, text)
+              text = text.replace(keep, "com.github.rajendra7169:BlazifyExtractor")
+
+              if path.endswith("Updater.kt"):
+                  text = re.sub(r'internal var primaryApi = ".*?"',
+                                f'internal var primaryApi = "{API}"', text)
+                  text = re.sub(r'internal var backupHome = ".*?"',
+                                f'internal var backupHome = "{RAW_MANIFEST}"', text)
+                  text = text.replace(
+                      'lastSource = "github.com/riynk/ry-musix"',
+                      'lastSource = "Rymusix repository manifest"'
+                  )
+                  text = text.replace(
+                      "Where updates come from: two places, tried in order.",
+                      "Where updates come from: the Rymusix Releases API, with a repository manifest as its fallback."
+                  )
+              elif path.endswith("PlayerConfigStore.kt"):
+                  text = text.replace(
+                      "https://gitlab.com/hackerraja7169/rymusix/-/raw/player-configs/player_configs.json",
+                      "https://raw.githubusercontent.com/riynk/ry-musix/player-configs/player_configs.json"
+                  )
+                  text = text.replace(
+                      "[OWN] is our copy on the player-configs branch on GitLab, kept in step with the upstream",
+                      "[OWN] is the Rymusix copy on this repository's player-configs branch, kept in step with the upstream"
+                  )
+                  text = text.replace(
+                      "[MIRROR] is the older copy on GitHub, through a CDN: no job updates it",
+                      "[MIRROR] is the same Rymusix branch served through jsDelivr as a CDN fallback"
+                  )
+              elif path.endswith("DiscordDefaults.kt"):
+                  text = text.replace('"Visit Rymusix"', '"Visit Rymusix on GitHub"')
+                  text = text.replace('const val BUTTON2_URL = "https://github.com/riynk/ry-musix"',
+                                      f'const val BUTTON2_URL = "{REPO}"')
+              elif path.endswith("OpenRouterService.kt") or path.endswith("OpenRouterStreamingService.kt"):
+                  text = text.replace('"https://github.com/BlazifyGroup/Blazify"', f'"{REPO}"')
+                  text = text.replace('"Blazify"', '"Rymusix"')
+              elif path.endswith("AboutScreen.kt"):
+                  text = re.sub(r'private const val WEBSITE_URL = ".*?"',
+                                f'private const val WEBSITE_URL = "{REPO}"', text)
+                  text = re.sub(r'private const val GITHUB_URL = ".*?"',
+                                'private const val GITHUB_URL = "https://github.com/riynk"', text)
+                  text = re.sub(r'private const val PROJECT_URL = ".*?"',
+                                f'private const val PROJECT_URL = "{REPO}"', text)
+                  text = re.sub(r'private const val LICENSE_URL = ".*?"',
+                                f'private const val LICENSE_URL = "{REPO}/blob/main/LICENSE"', text)
+                  text = re.sub(r'^\s*private const val INSTAGRAM_URL = ".*?"\n', '', text, flags=re.M)
+                  text = re.sub(r'private const val GITHUB_AVATAR = ".*?"',
+                                'private const val GITHUB_AVATAR = "https://github.com/riynk.png"', text)
+                  text = text.replace('"Rajendra Pandey"', '"riynk"')
+                  text = re.sub(r'^\s*SocialButton\(Modifier\.weight\(1f\), R\.drawable\.instagram,.*\n', '', text, flags=re.M)
+                  text = re.sub(r'^\s*var showCoffeeDialog by remember \{ mutableStateOf\(false\) \}\n', '', text, flags=re.M)
+                  text = re.sub(r'(?ms)^\s*Button\(\n\s*onClick = \{ showCoffeeDialog = true \},.*?^\s*}\n', '', text, count=1)
+                  text = re.sub(r'(?ms)^\s*if \(showCoffeeDialog\) \{\n\s*CoffeeQrDialog\(onDismiss = \{ showCoffeeDialog = false \}\)\n\s*}\n', '', text)
+                  text = re.sub(r'(?ms)^@Composable\nprivate fun CoffeeQrDialog\(.*\Z', '', text)
+              elif path.endswith("app/build.gradle.kts"):
+                  text = text.replace(
+                      'buildConfigField("Long", "DISCORD_APP_ID", "1564500874733297664L")',
+                      'buildConfigField("Long", "DISCORD_APP_ID", "0L")'
+                  )
+                  text = text.replace(
+                      '// Rymusix\'s own Discord application, so friends see "Rymusix" in your status',
+                      '// No Rymusix Discord application is registered yet; the integration stays disabled.'
+                  )
+              elif path.endswith("DiscordAuth.kt"):
+                  text = text.replace(
+                      '    class NoBrowser(message: String = "No browser available") : DiscordAuthException(message)\n',
+                      '    class NoBrowser(message: String = "No browser available") : DiscordAuthException(message)\n'
+                      '    class NotConfigured : DiscordAuthException("Discord integration is not configured for this build")\n'
+                  )
+                  text = text.replace(
+                      "    suspend fun authorize(activity: Activity): DiscordAuthResult {\n",
+                      "    suspend fun authorize(activity: Activity): DiscordAuthResult {\n"
+                      "        if (BuildConfig.DISCORD_APP_ID <= 0L) throw DiscordAuthException.NotConfigured()\n"
+                  )
+              elif path.endswith("DiscordRpcManager.kt"):
+                  text = text.replace(
+                      "        DiscordTokenStore.init(context.applicationContext)\n",
+                      "        DiscordTokenStore.init(context.applicationContext)\n"
+                      "        if (appId.toLongOrNull() == null || appId.toLong() <= 0L) {\n"
+                      "            initialized = true\n"
+                      "            _connectionStatus.value = Status.Disconnected\n"
+                      "            _lastError.value = \"discord_error_not_configured\"\n"
+                      "            scope.launch { DiscordTokenStore.clear() }\n"
+                      "            return\n"
+                      "        }\n"
+                  )
+                  text = text.replace(
+                      "            } catch (e: DiscordAuthException.NoBrowser) {\n",
+                      "            } catch (e: DiscordAuthException.NotConfigured) {\n"
+                      "                Timber.tag(TAG).i(\"authorize: Discord app is not configured for this build\")\n"
+                      "                _lastError.value = \"discord_error_not_configured\"\n"
+                      "                _connectionStatus.value = Status.Disconnected\n"
+                      "                completeWith(false)\n"
+                      "            } catch (e: DiscordAuthException.NoBrowser) {\n"
+                  )
+              elif path.endswith("DiscordSettings.kt"):
+                  text = text.replace(
+                      '            "discord_error_no_browser" -> R.string.discord_error_no_browser\n',
+                      '            "discord_error_no_browser" -> R.string.discord_error_no_browser\n'
+                      '            "discord_error_not_configured" -> R.string.discord_error_not_configured\n'
+                  )
+                  text = text.replace(
+                      "rememberPreference(EnableDiscordRPCKey, true)",
+                      "rememberPreference(EnableDiscordRPCKey, false)"
+                  )
+
+              if path.endswith("blazify_strings.xml") or path.endswith("rymusix_strings.xml"):
+                  text = text.replace(
+                      '<string name="developer_name" translatable="false">Rajendra Pandey</string>',
+                      '<string name="developer_name" translatable="false">riynk</string>'
+                  )
+                  text = text.replace("Builds Rymusix, from Kathmandu", "Maintains Rymusix")
+                  text = text.replace("Developer, Kathmandu", "Project maintainer")
+                  text = text.replace(
+                      "I build Rymusix on my own, in the open. It began because I wanted a music player that looked the way I thought one should, and people kept asking me for a copy. What goes into each version is mostly what people tell me is broken or missing.",
+                      "I maintain Rymusix as an open-source Android music player. The project is being adapted and verified under the Rymusix identity."
+                  )
+                  text = text.replace(
+                      "I'm Rajendra Pandey, an independent app developer from Nepal who loves turning ideas into polished, everyday experiences. Rymusix is my take on music streaming: fast, beautiful and personal, crafted from the ground up with Kotlin and Jetpack Compose. I care about the little details that make an app feel effortless, and I'm always tinkering to make it better. Thanks for being here and letting my work be part of your day.",
+                      "Rymusix is an open-source Android music player maintained by riynk. This version is being rebranded and tested; some external services are not available yet."
+                  )
+                  text = re.sub(
+                      r'<string name="made_with_love">.*?</string>',
+                      '<string name="made_with_love">Made with ❤️ by riynk</string>',
+                      text
+                  )
+                  text = re.sub(
+                      r'<string name="social_website">.*?</string>',
+                      '<string name="social_website">Repository</string>',
+                      text
+                  )
+                  if 'name="discord_error_not_configured"' not in text:
+                      text = text.replace(
+                          "</resources>",
+                          '    <string name="discord_error_not_configured">Discord integration is not configured for this Rymusix build yet.</string>\n</resources>'
+                      )
+
+              return text
+
+          readme = """# Rymusix
+
+          Rymusix is an Android music-player project maintained by **riynk**.
+
+          This repository contains the Android source adapted from an existing open-source music-player codebase. The application identity, package namespace, internal resources, branch references, and repository URLs are being migrated to Rymusix. Original license terms and upstream notices remain in [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+          ## Repository
+
+          - Main source: https://github.com/riynk/ry-musix
+          - Maintainer: https://github.com/riynk
+          - Player configuration data: the player-configs branch
+          - Translation work: the weblate-rymusix-app branch (translation service is not connected yet)
+          - Release source: GitHub Releases for this repository
+
+          ## Current availability
+
+          - Android source code: available in this repository.
+          - APK downloads and public releases: **Belum tersedia**.
+          - Public website: **Belum tersedia**.
+          - Hosted update service: **Belum tersedia**; the updater is pointed at this repository's Releases API and becomes useful after a Rymusix release is published.
+          - Community/support channel: **Belum tersedia**.
+          - Translation portal: **Belum tersedia**.
+          - Discord application/OAuth identity: **Belum tersedia**; Discord login is disabled until a Rymusix application is configured.
+          - Public player-config feed: available from the player-configs branch in this repository.
+
+          ## Build
+
+          Requirements: JDK 21 and Android SDK as required by the Gradle Android plugin.
+
+          Build the FOSS debug variant with:
+
+              ./gradlew :app:assembleFossDebug
+
+          The application source is organized into Gradle modules. Build from one branch at a time; Git branches are alternative source snapshots, not modules that are automatically combined into one APK.
+
+          ## Branches
+
+          - main: primary Android source.
+          - weblate-rymusix-app: source snapshot reserved for translation changes.
+          - release/9.17.0: older release-source snapshot, retained for reference.
+          - player-configs: data-only player configuration and registry files; it is not an Android Gradle module.
+
+          ## Upstream and license
+
+          This project retains the upstream attribution and notices required by the original source and its dependencies. See [NOTICE](NOTICE) and [LICENSE](LICENSE). Changes made for Rymusix do not remove the rights or notices of upstream authors.
+          """
+
+          player_readme = """# Rymusix player configurations
+
+          This is a data-only branch of the single riynk/ry-musix repository. It is not a separate application or Gradle module.
+
+          - player_configs.json: player signature and function configuration consumed by the Android source.
+          - player-registry.json: metadata about known player versions.
+
+          The Android app reads the owned feed from this branch:
+          https://raw.githubusercontent.com/riynk/ry-musix/player-configs/player_configs.json
+
+          A CDN mirror serves the same branch:
+          https://cdn.jsdelivr.net/gh/riynk/ry-musix@player-configs/player_configs.json
+          """
+
+          for source_branch in BRANCHES:
+              git("fetch", "origin", f"refs/heads/{source_branch}:refs/remotes/origin/{source_branch}")
+              git("switch", "--force-create", "rym-rebrand-work", f"refs/remotes/origin/{source_branch}")
+
+              tracked_raw = subprocess.run(
+                  ["git", "ls-files", "-z"], check=True, stdout=subprocess.PIPE
+              ).stdout
+              tracked = [x.decode("utf-8", "replace") for x in tracked_raw.split(b"\0") if x]
+              rename_pairs = []
+
+              for rel in tracked:
+                  path = Path(rel)
+                  if rel == ".github/workflows/rymusix-import.yml":
+                      path.unlink(missing_ok=True)
+                      continue
+                  if rel == ".github/workflows/rymusix-rebrand.yml":
+                      if source_branch == "main":
+                          path.unlink(missing_ok=True)
+                      continue
+                  if path.name.lower().startswith(("license", "notice")):
+                      continue
+
+                  if rel.endswith(".github/workflows/identity-audit.yml"):
+                      content = path.read_text(encoding="utf-8")
+                      content = content.replace("Audit legacy Blazify identities", "Audit Rymusix identity")
+                      content = content.replace('"weblate-blazify-app"', '"weblate-rymusix-app"')
+                      content = content.replace("# Rymusix / Blazify identity audit", "# Rymusix identity audit")
+                      content = content.replace("## Blazify / Blaze identity audit", "## Rymusix identity audit")
+                      path.write_text(content, encoding="utf-8")
+                  elif rel == "README.md":
+                      path.write_text(player_readme if source_branch == "player-configs" else readme, encoding="utf-8")
+                  else:
+                      try:
+                          raw = path.read_bytes()
+                          content = raw.decode("utf-8")
+                          if b"\0" in raw:
+                              continue
+                      except (UnicodeDecodeError, OSError):
+                          content = None
+                      if content is not None:
+                          path.write_text(transform_text(content, rel), encoding="utf-8")
+
+                  new_rel = re.sub(r"(?i)blazify|blaze", brand_token, rel)
+                  if new_rel != rel:
+                      rename_pairs.append((rel, new_rel))
+
+              for old, new in rename_pairs:
+                  source = Path(old)
+                  target = Path(new)
+                  if not source.exists():
+                      continue
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  if target.exists():
+                      if target.read_bytes() == source.read_bytes():
+                          source.unlink()
+                          continue
+                      raise RuntimeError(f"Rename collision: {old} -> {new}")
+                  shutil.move(str(source), str(target))
+
+              if source_branch != "player-configs":
+                  Path("update-manifest.json").write_text(
+                      '{\n  "releases": "https://api.github.com/repos/riynk/ry-musix"\n}\n',
+                      encoding="utf-8"
+                  )
+
+              git("add", "-A")
+              if git("status", "--porcelain"):
+                  git("commit", "-m", "Rebrand Android sources as Rymusix")
+                  target_branch = RENAMED_BRANCHES.get(source_branch, source_branch)
+                  git("push", "origin", f"HEAD:refs/heads/{target_branch}")
+              elif source_branch in RENAMED_BRANCHES:
+                  git("push", "origin", f"HEAD:refs/heads/{RENAMED_BRANCHES[source_branch]}")
+
+              if source_branch in RENAMED_BRANCHES:
+                  git("push", "origin", "--delete", source_branch)
+
+              print(f"Rebranded {source_branch} -> {RENAMED_BRANCHES.get(source_branch, source_branch)}")
+
+          git("fetch", "origin", "--prune")
+          PY
+
+      - name: Build the primary Android APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git switch --force-create rymusix-build-check origin/main
+          chmod +x ./gradlew
+          ./gradlew :app:assembleFossDebug --no-daemon --stacktrace
+
+      - name: Verify remaining legacy terms
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin --prune
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          branches = ["main", "weblate-rymusix-app", "release/9.17.0", "player-configs"]
+          term = re.compile(r"blazify|blaze", re.I)
+          for branch in branches:
+              subprocess.run(["git", "switch", "--force-create", "rym-check", f"origin/{branch}"], check=True)
+              paths = subprocess.run(["git", "ls-files", "-z"], check=True, stdout=subprocess.PIPE).stdout.split(b"\0")
+              hits = []
+              for raw_path in paths:
+                  if not raw_path:
+                      continue
+                  path = raw_path.decode("utf-8", "replace")
+                  if path.endswith(".github/workflows/identity-audit.yml"):
+                      continue
+                  if Path(path).name.lower().startswith(("license", "notice")):
+                      continue
+                  try:
+                      data = Path(path).read_bytes()
+                      text = data.decode("utf-8")
+                      if b"\0" in data:
+                          continue
+                  except (OSError, UnicodeDecodeError):
+                      continue
+                  text = text.replace("BlazifyExtractor", "")
+                  if term.search(path) or term.search(text):
+                      hits.append(path)
+              print(f"{branch}: {len(hits)} files with remaining legacy-name matches")
+              if hits:
+                  print("\n".join(hits[:60]))
+          PY
